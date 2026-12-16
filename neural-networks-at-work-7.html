@@ -2684,6 +2684,111 @@ function pickWord(p, greedy) {
   let r = Math.random(), k = 0; for (; k < p.length - 1; k++) { r -= p[k]; if (r <= 0) break; } return k;
 }
 
+// ---------- Chat views: the same model, seen where people meet it every day ----------
+// Next word: a phone keyboard's suggestion bar. Complete a sentence: a chat assistant writing its reply word by word.
+// Both read the chapter's own state each frame, so they move in step with the network animation beside them.
+const CHAT_CSS = `
+.chat-card { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 18px 28px; align-items: start; }
+.chat-card .cc-text h3 { margin-top: 10px; } .chat-card .cc-status { margin-top: 14px; font: 500 13px var(--mono, monospace); color: var(--ink); min-height: 1.4em; }
+.chat-card .cc-status small { display: block; font: 400 12px var(--sans, system-ui); color: var(--muted); margin-top: 4px; }
+.phone { width: 100%; max-width: 380px; justify-self: center; position: relative; border-radius: 34px; padding: 12px; background: linear-gradient(160deg, #20242c, #0c0e12); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6), inset 0 0 0 1.5px rgba(255,255,255,.08); }
+.phone-in { border-radius: 24px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; min-height: 440px; }
+.ph-bar { display: flex; align-items: center; gap: 10px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 92%, transparent); }
+.ph-av { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font: 600 13px var(--sans, system-ui); color: #fff; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #6a5cff)); flex: none; }
+.ph-name { font: 500 14px var(--sans, system-ui); color: var(--ink); line-height: 1.2; } .ph-name small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.ph-thread { flex: 1; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; justify-content: flex-end; }
+.bub { max-width: 82%; padding: 9px 13px; border-radius: 18px; font: 400 14.5px/1.4 var(--sans, system-ui); box-shadow: 0 2px 8px -4px rgba(0,0,0,.35); word-wrap: break-word; }
+.bub.in { align-self: flex-start; background: color-mix(in srgb, var(--panel) 85%, var(--ink) 6%); color: var(--ink); border-bottom-left-radius: 6px; }
+.bub.out { align-self: flex-end; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #3d7bff)); color: #061214; border-bottom-right-radius: 6px; }
+.bub .w { display: inline; transition: opacity .25s; } .bub .w.pop { animation: wpop .45s cubic-bezier(.2,.8,.2,1.2); display: inline-block; }
+.bub .w.lowp { text-decoration: underline dotted color-mix(in srgb, currentColor 50%, transparent); text-underline-offset: 3px; }
+@keyframes wpop { from { opacity: 0; transform: translateY(6px) scale(.92); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+.typing { display: inline-flex; gap: 4px; padding: 3px 2px; } .typing i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; opacity: .35; animation: tdot 1.1s infinite; } .typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes tdot { 0%, 60%, 100% { opacity: .25; transform: none; } 30% { opacity: .9; transform: translateY(-3px); } }
+.ph-compose { margin: 0 10px 8px; padding: 10px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); font: 400 14.5px/1.4 var(--sans, system-ui); color: var(--ink); min-height: 42px; }
+.ph-compose .new { color: var(--accent); font-weight: 500; animation: wpop .45s cubic-bezier(.2,.8,.2,1.2); display: inline-block; }
+.ph-caret { display: inline-block; width: 2px; height: 1.1em; vertical-align: -2px; margin-left: 2px; background: var(--accent); animation: blink 1s steps(1) infinite; } @keyframes blink { 50% { opacity: 0; } }
+.ph-sug { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 80%, var(--bg)); }
+.ph-sug button { all: unset; cursor: pointer; text-align: center; padding: 9px 4px 7px; font: 500 14px var(--sans, system-ui); color: var(--ink); position: relative; transition: background .2s; min-height: 40px; }
+.ph-sug button + button { border-left: 1px solid var(--line); } .ph-sug button small { display: block; font: 400 10.5px var(--mono, monospace); color: var(--muted); margin-top: 1px; }
+.ph-sug button.on { background: color-mix(in srgb, var(--accent) 22%, transparent); } .ph-sug button.on small { color: var(--accent); }
+.ph-sug button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ph-sug .shim { display: block; height: 10px; margin: 6px auto 4px; width: 60%; border-radius: 5px; background: linear-gradient(90deg, var(--line), color-mix(in srgb, var(--accent) 35%, var(--line)), var(--line)); background-size: 200% 100%; animation: shim 1.1s linear infinite; }
+@keyframes shim { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.ph-keys { padding: 8px 5px 12px; display: grid; gap: 7px; background: color-mix(in srgb, var(--panel) 70%, var(--bg)); }
+.ph-keys div { display: flex; justify-content: center; gap: 5px; } .ph-keys span { flex: 0 1 30px; height: 36px; border-radius: 7px; display: grid; place-items: center; font: 400 14px var(--sans, system-ui); color: var(--ink); background: var(--panel); box-shadow: 0 1px 0 rgba(0,0,0,.25); transition: background .15s, transform .15s; }
+.ph-keys span.hit { background: var(--accent); color: #061214; transform: translateY(-2px); } .ph-keys span.wide { flex-basis: 160px; font-size: 12px; color: var(--muted); }
+.as-alt { display: flex; gap: 6px; flex-wrap: wrap; padding: 0 12px 12px; } .as-alt span { font: 400 12px var(--mono, monospace); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.as-alt span.on { border-color: var(--accent); color: var(--ink); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+.as-stop { align-self: center; font: 400 11px var(--sans, system-ui); color: var(--muted); padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--panel) 80%, transparent); }
+@media (max-width: 760px) { .chat-card { grid-template-columns: minmax(0, 1fr); } .phone { max-width: 360px; margin: 0 auto; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bub .w.pop, .ph-compose .new { animation: none; } .typing i, .ph-caret, .ph-sug .shim { animation: none; } }
+`;
+const KEY_ROWS = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
+const keysHTML = () => `<div class="ph-keys" aria-hidden="true">${KEY_ROWS.map(r => `<div>${[...r].map(k => `<span data-k="${k}">${k}</span>`).join("")}</div>`).join("")}<div><span class="wide">space</span></div></div>`;
+class ChatKeyboard {
+  constructor(ch) {
+    this.ch = ch; this.key = "";
+    ch.q(".bench").insertAdjacentHTML("afterend", `<section class="card chat-card">
+      <div class="cc-text"><span class="cap-label">In a messaging app</span><h3>The same prediction, as your phone's keyboard suggestions</h3>
+        <p>Predictive text on a phone does exactly this: it reads what you have typed and offers the most likely next words. This is the network above, running in step: while it reads and attends, the suggestion bar waits; when the probabilities arrive, the top three appear; then the chosen word is typed. Tap a suggestion to add it and predict again.</p>
+        <div class="cc-status" aria-live="polite"></div></div>
+      <div class="phone"><div class="phone-in">
+        <div class="ph-bar"><div class="ph-av">S</div><div class="ph-name">Sam<small>online</small></div></div>
+        <div class="ph-thread"><div class="bub in">Morning! Quick question for you 🙂</div><div class="bub in">How would you finish this one?</div></div>
+        <div class="ph-compose" aria-label="Message being typed"></div>
+        <div class="ph-sug" role="group" aria-label="Suggested next words"><button type="button"></button><button type="button"></button><button type="button"></button></div>
+        ${keysHTML()}
+      </div></div></section>`);
+    this.el = ch.q(".chat-card"); this.sug = [...this.el.querySelectorAll(".ph-sug button")];
+    this.sug.forEach(b => b.onclick = () => { const w = b.dataset.w; if (!w) return; ch.run(ch.words.join(" ") + " " + w, true); ch.tp.playing = true; ch.tp.sync(); });
+  }
+  update() {
+    const ch = this.ch, tp = ch.tp, pi = tp.pi, V = ch.lm.vocab; if (!ch.p) return;
+    const top = ch.p.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 3), stage = pi <= 1 ? 0 : pi <= 5 ? 1 : pi === 6 ? 2 : pi === 7 ? 3 : 4;
+    const key = `${ch.words.join(" ")}|${stage}|${ch.choice}|${ch.temp}|${ch.greedy}`; if (key === this.key) return; this.key = key;
+    const typed = ch.words.filter(w => w !== ".").join(" "), chosen = V[ch.choice];
+    this.el.querySelector(".ph-compose").innerHTML = `${esc(typed)}${stage >= 4 ? ` <span class="new">${esc(chosen)}</span>` : ""}<span class="ph-caret"></span>`;
+    this.sug.forEach((b, i) => {
+      if (stage < 3) { b.innerHTML = `<span class="shim"></span>`; b.dataset.w = ""; b.classList.remove("on"); b.disabled = true; return; }
+      const [p, id] = top[i]; b.dataset.w = V[id]; b.disabled = false; b.innerHTML = `${esc(V[id])}<small>${pct(p, 0)}</small>`; b.classList.toggle("on", stage >= 4 && id === ch.choice);
+    });
+    // the chosen word's first letter lights up on the keyboard, as if just typed
+    this.el.querySelectorAll(".ph-keys span[data-k]").forEach(s => s.classList.toggle("hit", stage >= 4 && s.dataset.k === (chosen || "")[0]));
+    const msg = [["Reading what you typed", `${ch.ctx.length} tokens, each turned into 32 numbers`], ["Thinking", "two layers of attention look back over your words"], ["Scoring every word", `${V.length} words get a score`], ["Suggesting", "the three most likely words fill the bar"], [`Typed “${chosen}”`, `${pct(ch.p[ch.choice], 0)} · ${ch.greedy ? "the most likely word" : "sampled"}`]][stage];
+    this.el.querySelector(".cc-status").innerHTML = `${esc(msg[0])}<small>${esc(msg[1])}</small>`;
+  }
+}
+class ChatStream {
+  constructor(ch) {
+    this.ch = ch; this.key = ""; this.shown = 0;
+    ch.q(".bench").insertAdjacentHTML("afterend", `<section class="card chat-card">
+      <div class="cc-text"><span class="cap-label">In a chat assistant</span><h3>The same loop, as an assistant writing its reply</h3>
+        <p>A chat assistant streams its answer one word at a time because that is how it is made: predict a word, append it, run the network again. This reply is written by the model above, in step with the animation. Dotted words were less likely choices; the chips show the alternatives it weighed for the newest word.</p>
+        <div class="cc-status" aria-live="polite"></div></div>
+      <div class="phone"><div class="phone-in">
+        <div class="ph-bar"><div class="ph-av">✦</div><div class="ph-name">Tiny assistant<small>167-word transformer, in your browser</small></div></div>
+        <div class="ph-thread"></div>
+        <div class="as-alt" aria-label="Alternatives for the newest word"></div>
+      </div></div></section>`);
+    this.el = ch.q(".chat-card");
+  }
+  update() {
+    const ch = this.ch, tp = ch.tp, ph = tp.ph, V = ch.lm.vocab; if (!ph || !ch.steps) return;
+    const k = ph.k, t = ph.t === "gen" ? tp.pt : 1, n = Math.min(ch.steps.length, k + (t > 0.45 ? 1 : 0)), done = tp.pi >= ch.steps.length;
+    const key = `${ch.text}|${ch.steps.length}|${n}|${done}`; if (key === this.key) return;
+    const fresh = this.key.split("|")[0] !== ch.text; this.key = key;
+    const prompt = ch.start.map(i => V[i]).filter(w => w !== ".").join(" ");
+    const words = ch.steps.slice(0, n).map((s, i) => `<span class="w${i === n - 1 && !done ? " pop" : ""}${s.p < 0.35 ? " lowp" : ""}" title="${pct(s.p, 0)}">${esc(V[s.c])}</span>`).join(" ");
+    this.el.querySelector(".ph-thread").innerHTML = `<div class="bub out">Finish this sentence: “${esc(prompt)} …”</div>
+      <div class="bub in">${n ? `<b style="font-weight:500">${esc(prompt)}</b> ${words}` : ""}${done ? "" : ` <span class="typing"><i></i><i></i><i></i></span>`}</div>${done ? `<div class="as-stop">Stopped: ${esc(ch.why)}</div>` : ""}`;
+    const st = ch.steps[Math.max(0, n - 1)];
+    this.el.querySelector(".as-alt").innerHTML = n ? st.top.map(([p, i]) => `<span class="${i === st.c ? "on" : ""}">${esc(V[i])} ${pct(p, 0)}</span>`).join("") : "";
+    this.el.querySelector(".cc-status").innerHTML = done ? `Finished in ${ch.steps.length} passes<small>the network ran once per word, each time on a slightly longer text</small>` : `Writing word ${Math.min(k + 1, ch.steps.length)}<small>${n > k ? `chose “${esc(V[ch.steps[k].c])}” at ${pct(ch.steps[k].p, 0)}` : "running the transformer on the text so far"}</small>`;
+  }
+}
+
+(() => { const st = document.createElement("style"); st.textContent = CHAT_CSS; document.head.appendChild(st); })();
 class NextTokenChapter {
   constructor(sec, lm) {
     this.sec = sec; this.lm = lm; this.greedy = true; this.temp = 1; this.pi = 0;
@@ -2691,6 +2796,7 @@ class NextTokenChapter {
     this.q = s => $(s, sec);
     this.tp = new Transport($(".bench", sec), { begin: ph => this.begin(ph), end: () => {}, done: () => (this.custom ? this.run(this.text, true) : this.run(NEXT_PROMPTS[this.pi = (this.pi + 1) % NEXT_PROMPTS.length], false)), stopAtEnd: () => this.custom });
     this.bind();
+    this.chat = new ChatKeyboard(this);
     this.run(NEXT_PROMPTS[0], false);
   }
   markup() {
@@ -2818,7 +2924,7 @@ class NextTokenChapter {
     if (h) this.q(".maths").innerHTML = h;
   }
   resize() { this.N = fitCanvas(this.q(".c-net")); }
-  frame(dt) { this.tp.tick(dt); this.draw(); }
+  frame(dt) { this.tp.tick(dt); this.draw(); if (this.chat) this.chat.update(); }
   draw() {
     const { ctx, w, h } = this.N, tp = this.tp, ph = tp.ph, t = tp.pt, tr = this.tr, T = this.ctx.length, V = this.lm.vocab, pi = tp.pi;
     ctx.clearRect(0, 0, w, h);
@@ -2900,6 +3006,7 @@ class CompleteChapter {
     this.q = s => $(s, sec);
     this.tp = new Transport($(".bench", sec), { begin: ph => this.begin(ph), end: () => {}, done: () => (this.custom ? this.gen(this.text, true) : this.gen(START_PROMPTS[this.si = (this.si + 1) % START_PROMPTS.length], false)), stopAtEnd: () => this.custom });
     this.bind();
+    this.chat = new ChatStream(this);
     this.gen(START_PROMPTS[0], false);
   }
   markup() {
@@ -3007,7 +3114,7 @@ class CompleteChapter {
   }
   resize() {}
   frame(dt) {
-    this.tp.tick(dt);
+    this.tp.tick(dt); if (this.chat) this.chat.update();
     const tp = this.tp, ph = tp.ph, V = this.lm.vocab; if (!ph) return;
     const k = ph.k, t = ph.t === "gen" ? tp.pt : 1, shown = this.steps.slice(0, k + (t > 0.45 ? 1 : 0));
     const key = `${k}|${shown.length}|${Math.round(t * 20)}`;
