@@ -4,7 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Twelve classical machine-learning algorithms explained step by step, with honest training, validation and test scores.">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}/* linked views: one shared moment, several perspectives (3D, real world, mechanics) */
+.linked { position: relative; margin-top: 16px; border: 1px solid var(--line); border-radius: 18px; background: radial-gradient(ellipse 70% 60% at 18% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 70%), linear-gradient(115deg, color-mix(in srgb, var(--panel) 88%, transparent), color-mix(in srgb, var(--panel) 40%, transparent)); }
+.linked::before { content: ""; position: absolute; inset: -1px; border-radius: 18px; padding: 1px; pointer-events: none; opacity: .75; background: linear-gradient(125deg, color-mix(in srgb, var(--accent) 60%, transparent), transparent 32%, transparent 68%, color-mix(in srgb, var(--c2) 45%, transparent)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.lk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 32px; flex-wrap: wrap; padding: 24px 26px 4px; }
+.lk-head .cap-label { display: inline-flex; align-items: center; gap: 8px; }
+.lk-head h3 { margin: 10px 0 0; font-size: clamp(21px, 2.5vw, 28px); line-height: 1.12; font-weight: 500; letter-spacing: -0.025em; text-wrap: balance; }
+.lk-head p { margin: 0; max-width: 54ch; color: var(--muted); font-size: 13px; }
+.lk-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 12px; padding: 16px 26px 4px; }
+.lk-pane { position: relative; margin: 0; min-width: 0; border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 8px; background: color-mix(in srgb, var(--bg) 30%, var(--panel)); }
+.lk-pane.span { grid-row: span 2; }
+.lk-pane.is3d { background: radial-gradient(ellipse 80% 70% at 50% 35%, color-mix(in srgb, var(--glow) 70%, var(--panel)), color-mix(in srgb, var(--bg) 40%, var(--panel))); }
+.lk-pane .ph { margin-bottom: 4px; }
+.lk-pane .lk-tag { text-transform: none; letter-spacing: .02em; font-family: var(--mono); font-size: 10px; color: var(--faint); }
+.lk-pane { display: flex; flex-direction: column; }
+.lk-cv { display: block; width: 100%; height: var(--h, 230px); }
+.lk-fill { position: relative; flex: 1 1 auto; min-height: 460px; }
+.lk-fill .lk-cv { position: absolute; inset: 0; height: 100%; }
+.lk-hint { position: absolute; right: 14px; bottom: 10px; font-size: 10.5px; color: var(--faint); pointer-events: none; }
+.lk-cap { margin: 0; padding: 14px 26px 4px; color: var(--muted); font-size: 13px; max-width: 110ch; }
+.lk-cap b { color: var(--ink); font-weight: 500; } .lk-cap b.acc { color: var(--accent); } .lk-cap b.neg { color: var(--neg); }
+.lk-bar { position: sticky; bottom: 10px; z-index: 3; display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; margin: 12px 26px 22px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--panel) 84%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 14px 34px -20px rgba(0, 0, 0, .6); }
+.lk-scrub { flex: 1 1 220px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.lk-scrub input { width: 100%; }
+.lk-scrub output { font: 500 12.5px var(--mono); min-width: 10ch; text-align: right; color: var(--ink); }
+.lk-cases { display: flex; gap: 6px; }
+.lk-play { min-width: 128px; }
+@media (max-width: 760px) {
+  .lk-head { padding: 18px 16px 2px; } .lk-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 10px 2px; }
+  .lk-pane { padding: 8px 8px 6px; } .lk-pane.span { grid-row: auto; } .lk-fill { flex: none; height: 380px; min-height: 0; }
+  .lk-cv { height: var(--hm, 220px); }
+  .lk-cap { padding: 12px 16px 2px; } .lk-bar { margin: 10px 10px 14px; padding: 8px 10px; gap: 8px; } .lk-play { min-width: 0; flex: 1 1 auto; } .lk-scrub { flex-basis: 100%; order: -1; }
+}
+</style>
 <title>Classical Machine Learning</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1507,8 +1539,8 @@ class Chap {
     this.dirty = true;
   }
   beginPhase(ph) { this.ph = ph; this.dirty = true; const h = this.maths(ph); if (h) this.q(".maths").innerHTML = h; if (this.onPhase) this.onPhase(ph); }
-  resize() { const E = fitCanvas(this.cv); this.E = E; this.plot.setSize(E.w, E.h); this.regionKey = null; this.dirty = true; if (this.redrawCards) this.redrawCards(); }
-  frame(dt) { this.tp.tick(dt); if (this.tp.playing || this.dirty) { this.dirty = false; const { ctx, w, h } = this.E; ctx.clearRect(0, 0, w, h); this.draw(ctx, this.tp.ph, this.tp.pt); } }
+  resize() { const E = fitCanvas(this.cv); this.E = E; this.plot.setSize(E.w, E.h); this.regionKey = null; this.dirty = true; if (this.redrawCards) this.redrawCards(); if (this.LK) this.LK.resize(); }
+  frame(dt) { this.tp.tick(dt); if (this.tp.playing || this.dirty) { this.dirty = false; const { ctx, w, h } = this.E; ctx.clearRect(0, 0, w, h); this.draw(ctx, this.tp.ph, this.tp.pt); } if (this.LK) this.LK.frame(dt); }
 }
 // A small line chart for training-vs-validation curves
 function lossChart(cv, series, o = {}) {
@@ -1577,6 +1609,186 @@ class ClsChap extends Chap {
     return `<div class="sel-h">A new point</div><span class="seen-badge unseen">New · never seen</span>${this.probsHTML(pr)}${extra}`;
   }
 }
+
+// ---------- Linked views: one shared moment, seen from several perspectives at once ----------
+// LinkedState holds what every view agrees on (the selected example, a threshold, a boosting round...).
+// LinkedPanel lays out views that all read that state, eases numeric keys so every view moves in step,
+// and adds one scrubber, Play, and previous/next case. A chapter plugs in by passing views {draw, hit}.
+class LinkedState {
+  constructor(init) { this.s = { ...init }; this.subs = []; }
+  set(patch, src) {
+    const changed = {}; let any = false;
+    for (const k in patch) if (this.s[k] !== patch[k]) { this.s[k] = patch[k]; changed[k] = patch[k]; any = true; }
+    if (any) for (const fn of this.subs) fn(this.s, changed, src);
+  }
+  on(fn) { this.subs.push(fn); return fn; }
+}
+const lkText = (ctx, s, x, y, o = {}) => { ctx.font = o.font || FONT(400, 11); ctx.fillStyle = rgba(o.col || C.muted, o.a === undefined ? 1 : o.a); ctx.textAlign = o.align || "left"; ctx.textBaseline = o.base || "alphabetic"; ctx.fillText(s, x, y); return ctx.measureText(s).width; };
+// A label in a soft pill, used for call-outs that must stay readable over busy pictures
+function lkTag(ctx, s, x, y, o = {}) {
+  ctx.font = o.font || FONT(500, 11.5); const tw = ctx.measureText(s).width, pw = tw + 16, ph = 22;
+  let bx = o.align === "right" ? x - pw : o.align === "center" ? x - pw / 2 : x; bx = Math.max(2, Math.min(bx, (o.maxX || 1e9) - pw - 2)); const by = y - ph / 2;
+  ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 12; roundRect(ctx, bx, by, pw, ph, 11); ctx.fillStyle = rgba(C.panel, 0.94); ctx.fill(); ctx.restore();
+  roundRect(ctx, bx, by, pw, ph, 11); ctx.strokeStyle = rgba(o.col || C.accent, 0.9); ctx.lineWidth = 1; ctx.stroke();
+  ctx.fillStyle = rgba(o.ink || C.ink); ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(s, bx + 8, by + ph / 2 + 0.5);
+  return { x: bx, y: by, w: pw, h: ph };
+}
+
+class LinkedPanel {
+  // o: { kicker, title, lead, aria, state, tween: [keys], scrub: {key, label, toU, fromU, fmt, snap},
+  //      play: {dur, label}, cases: () => [ids], views: [{kicker, tag, span, cam, aria, draw(ctx, w, h, V, api) -> animating?, hit(px, py, V) -> patch}],
+  //      caption: state -> html, onInvalidate }
+  constructor(ch, o) {
+    this.ch = ch; this.o = o; this.st = o.state; this.V = { ...this.st.s }; this.dirty = true; this.t = 0; this.selAge = 9; this.visible = true; this.playing = false; this.u = 1;
+    const el = document.createElement("section"); el.className = "linked"; el.setAttribute("aria-label", o.aria || o.title);
+    const L = "ABCDEF";
+    el.innerHTML = `<header class="lk-head"><div><span class="cap-label"><span class="dot"></span>Linked views · ${esc(o.kicker)}</span><h3>${o.title}</h3></div><p>${o.lead}</p></header>
+      <div class="lk-grid lk-n${o.views.length}">${o.views.map((v, i) => `<figure class="lk-pane${v.span ? " span" : ""}${v.cam ? " is3d" : ""}"><figcaption class="ph"><span class="cap-label">${L[i]} / ${esc(v.kicker)}</span><span class="cap-label lk-tag">${v.tag || ""}</span></figcaption>${v.span ? `<div class="lk-fill"><canvas class="lk-cv" role="img" tabindex="0"></canvas></div>` : `<canvas class="lk-cv" role="img" tabindex="0" style="--h:${(v.h || [230, 220])[0]}px;--hm:${(v.h || [230, 220])[1]}px"></canvas>`}${v.cam ? `<span class="lk-hint">${matchMedia("(pointer: coarse)").matches ? "Swipe sideways to turn" : "Drag to turn"} · tap to pick</span>` : ""}</figure>`).join("")}</div>
+      <p class="lk-cap" aria-live="polite"></p>
+      <div class="lk-bar">
+        <button type="button" class="primary lk-play">${esc(o.play.label)}</button>
+        <label class="lk-scrub"><span class="cap-label">${esc(o.scrub.label)}</span><input type="range" min="0" max="1000" step="1" aria-label="${esc(o.scrub.label)}"><output></output></label>
+        <div class="lk-cases"><button type="button" class="lk-prev" aria-label="Previous case">‹ Case</button><button type="button" class="lk-next" aria-label="Next case">Case ›</button></div>
+      </div>`;
+    ch.q(".bench").insertAdjacentElement("afterend", el); this.el = el;
+    this.cap = $(".lk-cap", el); this.inp = $(".lk-scrub input", el); this.out = $(".lk-scrub output", el); this.btn = $(".lk-play", el);
+    const figs = $$(".lk-pane", el);
+    this.panes = o.views.map((v, i) => ({ v, fig: figs[i], cv: $("canvas", figs[i]) }));
+    for (const P of this.panes) this.bindPane(P);
+    this.inp.addEventListener("input", () => { this.stopPlay(true); this.scrubbing = true; const sc = o.scrub, v = sc.fromU(+this.inp.value / 1000); this.st.set({ [sc.key]: sc.snap ? sc.snap(v) : v }, "scrub"); this.scrubbing = false; });
+    this.btn.onclick = () => (this.playing ? this.stopPlay() : this.startPlay());
+    $(".lk-prev", el).onclick = () => this.step(-1); $(".lk-next", el).onclick = () => this.step(1);
+    this.st.on((s, ch2) => { if ("sel" in ch2) this.selAge = 0; this.syncBar(); this.dirty = true; });
+    themeListeners.push(() => { this.dirty = true; if (o.onTheme) o.onTheme(); });
+    if ("IntersectionObserver" in window) new IntersectionObserver(es => { this.visible = es[es.length - 1].isIntersecting; if (this.visible) this.dirty = true; }, { rootMargin: "120px" }).observe(el);
+    this.syncBar();
+  }
+  bindPane(P) {
+    const cv = P.cv, v = P.v, at = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    if (v.cam) v.cam.bind(cv, () => { this.dirty = true; });
+    cv.addEventListener("pointermove", e => {
+      if (v.cam && v.cam.down) return; const [x, y] = at(e), hit = v.hit ? v.hit(x, y, this.V) : null, id = hit ? hit.sel : null;
+      if (this.st.s.hov !== id) this.st.set({ hov: id }, "panel");
+      cv.style.cursor = id !== null && id !== undefined ? "pointer" : v.cam ? "grab" : "default";
+    });
+    cv.addEventListener("pointerleave", () => this.st.set({ hov: null }, "panel"));
+    cv.addEventListener("click", e => { if (v.cam && v.cam.wasDrag()) return; const [x, y] = at(e), hit = v.hit ? v.hit(x, y, this.V) : null; if (hit) this.st.set(hit, "panel"); });
+    cv.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { this.step(1); e.preventDefault(); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { this.step(-1); e.preventDefault(); }
+    });
+  }
+  step(d) {
+    const ids = this.o.cases(); if (!ids.length) return; const k = ids.indexOf(this.st.s.sel);
+    this.st.set({ sel: ids[k < 0 ? 0 : (k + d + ids.length) % ids.length] }, "panel");
+  }
+  startPlay() { const sc = this.o.scrub; this.u = sc.toU(this.st.s[sc.key]); if (this.u > 0.995) this.u = 0; this.playing = true; this.btn.textContent = "Pause"; this.dirty = true; }
+  stopPlay(quiet) {
+    if (!this.playing) return; this.playing = false; this.btn.textContent = this.o.play.label;
+    const sc = this.o.scrub; if (!quiet && sc.snap) this.st.set({ [sc.key]: sc.snap(this.st.s[sc.key]) }, "panel");
+  }
+  invalidate() { if (this.o.onInvalidate) this.o.onInvalidate(); this.syncBar(); this.dirty = true; }
+  syncBar() {
+    const sc = this.o.scrub, v = this.st.s[sc.key];
+    if (!this.scrubbing) this.inp.value = Math.round(sc.toU(v) * 1000);
+    this.out.textContent = sc.fmt(v);
+    this.cap.innerHTML = this.o.caption(this.st.s);
+    const plain = this.cap.textContent; this.panes.forEach(P => P.cv.setAttribute("aria-label", `${P.v.aria}. ${plain}`));
+  }
+  resize() { for (const P of this.panes) P.E = fitCanvas(P.cv); this.dirty = true; }
+  frame(dt) {
+    if (!this.visible || !this.panes[0].E || !this.panes[0].E.w) return;
+    this.t += dt; this.selAge += dt;
+    const sc = this.o.scrub;
+    if (this.playing) { this.u = Math.min(1, this.u + dt / this.o.play.dur); this.st.set({ [sc.key]: sc.fromU(this.u) }, "play"); if (this.u >= 1) this.stopPlay(); }
+    let anim = this.playing || this.selAge < 1.4;
+    const k = REDUCED ? 1 : 1 - Math.exp(-dt * 9), tw = this.o.tween || [];
+    for (const key in this.st.s) {
+      const b = this.st.s[key], a = this.V[key];
+      if (tw.includes(key) && typeof a === "number" && typeof b === "number" && Math.abs(b - a) > 1e-4 * (1 + Math.abs(b))) { this.V[key] = a + (b - a) * k; anim = true; }
+      else this.V[key] = b;
+    }
+    for (const P of this.panes) if (P.v.cam && P.v.cam.tick(dt)) anim = true;
+    if (!anim && !this.dirty) return;
+    this.dirty = false;
+    const api = { t: this.t, selAge: this.selAge, dt };
+    for (const P of this.panes) { const { ctx, w, h } = P.E; ctx.clearRect(0, 0, w, h); if (P.v.draw(ctx, w, h, this.V, api)) this.dirty = true; }
+  }
+}
+
+// ---------- Tiny 3D: an orbit camera and a painter's-algorithm renderer on canvas 2D (no libraries) ----------
+// World axes: x to the right, y away from the viewer, z up. Scenes sit roughly in [-1, 1] × [-1, 1] × [0, 1].
+class Orbit3D {
+  constructor(o = {}) {
+    this.yaw = o.yaw ?? -0.55; this.pitch = o.pitch ?? 0.6; this.D = o.D ?? 4.6; this.zc = o.zc ?? 0.3; this.bounds = o.bounds || [[-1, 1], [-1, 1], [0, 1]]; this.pad = o.pad || [20, 20, 20, 20];
+    this.base = this.yaw; this.idleT = 0; this.user = false; this.down = false; this.moved = 0; this.lastDrag = 0; this.vel = 0;
+    this.L = (() => { const l = [-0.42, -0.58, 0.7], n = Math.hypot(...l); return l.map(v => v / n); })();
+  }
+  // fit the scene's bounding box to the canvas for every possible turn, so the zoom never changes while it rotates
+  frame(w, h) {
+    this.ce = Math.cos(this.pitch); this.se = Math.sin(this.pitch);
+    const [bx, by, bz] = this.bounds, [pl, pr, pt, pb] = this.pad; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    this.cx = 0; this.cy = 0; this.S = 1;
+    for (let k = 0; k < 16; k++) {
+      const a = k / 16 * Math.PI * 2; this.ca = Math.cos(a); this.sa = Math.sin(a);
+      for (const x of bx) for (const y of by) for (const z of bz) { const q = this.p(x, y, z); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    }
+    const iw = Math.max(40, w - pl - pr), ih = Math.max(40, h - pt - pb);
+    this.S = Math.min(iw / (x1 - x0), ih / (y1 - y0)); this.cx = pl + iw / 2 - this.S * (x0 + x1) / 2; this.cy = pt + ih / 2 - this.S * (y0 + y1) / 2;
+    this.ca = Math.cos(this.yaw); this.sa = Math.sin(this.yaw);
+  }
+  // project a world point -> [screen x, screen y, depth (bigger = nearer the camera), scale]
+  p(x, y, z) {
+    z -= this.zc; const x1 = x * this.ca - y * this.sa, y1 = x * this.sa + y * this.ca;
+    const up = y1 * this.se + z * this.ce, d = -y1 * this.ce + z * this.se, k = this.D / (this.D - d);
+    return [this.cx + x1 * k * this.S, this.cy - up * k * this.S, d, k];
+  }
+  // a gentle sway for the first seconds on screen, so the eye reads depth; stops for good once the user takes over
+  tick(dt) {
+    if (this.down) return true;
+    if (Math.abs(this.vel) > 1e-3) { this.yaw += this.vel; this.vel *= Math.pow(0.02, dt); return true; }
+    if (this.user || REDUCED || this.idleT > 22) return false;
+    this.idleT += dt; this.yaw = this.base + 0.26 * Math.sin(this.idleT * Math.PI * 2 / 22); return true;
+  }
+  wasDrag() { return performance.now() - this.lastDrag < 250; }
+  bind(cv, onChange) {
+    let px = 0, py = 0, id = null;
+    cv.style.touchAction = "pan-y";
+    cv.addEventListener("pointerdown", e => { this.down = true; this.moved = 0; px = e.clientX; py = e.clientY; id = e.pointerId; this.vel = 0; });
+    cv.addEventListener("pointermove", e => {
+      if (!this.down || e.pointerId !== id) return; const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY;
+      this.moved += Math.abs(dx) + Math.abs(dy); if (this.moved < 4) return;
+      if (!this.user) { this.user = true; try { cv.setPointerCapture(id); } catch (_) {} }
+      this.yaw += dx * 0.0085; this.vel = dx * 0.0085 * 0.5;
+      if (e.pointerType === "mouse") this.pitch = Math.max(0.16, Math.min(1.32, this.pitch + dy * 0.006));
+      onChange();
+    });
+    const up = () => { if (this.down && this.moved >= 4) this.lastDrag = performance.now(); this.down = false; };
+    cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", () => { this.down = false; this.vel = 0; });
+  }
+  shade(col, n, amb = 0.5) { const l = Math.max(0, n[0] * this.L[0] + n[1] * this.L[1] + n[2] * this.L[2]); return col.map(c => Math.min(255, c * (amb + (1 - amb) * l) + 18 * l)); }
+}
+// project a polygon into a drawable item (depth = mean depth of its corners)
+function poly3(cam, pts, fill, o = {}) {
+  const s = pts.map(q => cam.p(q[0], q[1], q[2])); let d = 0; for (const q of s) d += q[2];
+  return { s, d: d / s.length + (o.bias || 0), fill, a: o.a ?? 1, stroke: o.stroke, lw: o.lw, cull: o.cull };
+}
+const area2 = s => { let a = 0; for (let i = 0; i < s.length; i++) { const p = s[i], q = s[(i + 1) % s.length]; a += p[0] * q[1] - q[0] * p[1]; } return a; };
+function paint3(ctx, items) {
+  items.sort((a, b) => a.d - b.d);
+  for (const it of items) {
+    if (it.draw) { it.draw(ctx); continue; }
+    if (it.cull && area2(it.s) > 0) continue;
+    ctx.beginPath(); it.s.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath();
+    ctx.globalAlpha = it.a; ctx.fillStyle = rgba(it.fill); ctx.fill();
+    // a hairline in the fill colour hides the seams between neighbouring polygons
+    ctx.strokeStyle = it.stroke ? rgba(it.stroke) : rgba(it.fill); ctx.lineWidth = it.lw || 0.7; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+// A smooth sequential colour ramp (cool = low, warm = high) that reads on both light and dark surfaces
+const RAMP = ["#28408f", "#2c74b6", "#2aa3a7", "#6cc38a", "#d9c65a", "#ec9250", "#d9574a"].map(hexToRgb);
+function rampAt(t) { t = clamp01(t) * (RAMP.length - 1); const i = Math.min(RAMP.length - 2, Math.floor(t)); return mix(RAMP[i], RAMP[i + 1], t - i); }
 
 // ---------- 01 Linear regression: diabetes, BMI -> disease progression ----------
 const LR_RATES = [0.01, 0.03, 0.1, 0.3, 0.9, 1.05];
@@ -1690,16 +1902,16 @@ class LogRegChapter extends ClsChap {
     });
     this.initPoints(D.cancer); this.lam = LG_LAMS[2]; this.thr = 0.5;
     this.plot.setDomain(6, 29, -0.005, 0.21);
-    this.fit(); this.loadPhases(!REDUCED);
+    this.fit(); this.loadPhases(!REDUCED); this.initLinked();
   }
   bind() {
     bindSlider(this.sec, "s-lam", v => { this.lam = LG_LAMS[v]; this.settingChanged(); this.fit(); this.loadPhases(true); }, v => LG_LAMS[v]);
-    bindSlider(this.sec, "s-thr", (v, fin) => { this.thr = v; if (fin) this.settingChanged(); this.score(); this.regionKey = null; this.dirty = true; this.redrawCards(); if (this.selP !== undefined) this.reselect(); }, v => pct(v, 0), true);
+    bindSlider(this.sec, "s-thr", (v, fin) => this.applyThr(v, fin), v => pct(v, 0), true);
   }
   fit() {
     this.sc = fitScaler(this.S.train.map(p => [p.x, p.y]));
     const Z = this.S.train.map(p => this.sc.t([p.x, p.y])), y = this.S.train.map(p => p.cls);
-    this.m = logregFit(Z, y, this.lam, 0.5, 3000, LG_SNAPS); this.ver++; this.score();
+    this.m = logregFit(Z, y, this.lam, 0.5, 3000, LG_SNAPS); this.ver++; this.score(); if (this.LK) this.LK.invalidate();
   }
   prob(x, y, m = this.m) { return logregProb(m, this.sc.t([x, y])); }
   score() {
@@ -1740,7 +1952,7 @@ class LogRegChapter extends ClsChap {
     const chk = ph && ph.t === "check";
     this.drawPoints(ctx, { alpha: p => (chk && p.split === "train" ? 0.25 : 1) }); ctx.restore();
   }
-  onClick(px, py) { const p = this.nearest(this.P, px, py); this.selP = p || (this.plot.inside(px, py) ? { nx: this.plot.ix(px), ny: this.plot.iy(py) } : undefined); this.sel = p; this.reselect(); }
+  onClick(px, py) { const p = this.nearest(this.P, px, py); this.selP = p || (this.plot.inside(px, py) ? { nx: this.plot.ix(px), ny: this.plot.iy(py) } : undefined); this.sel = p; this.reselect(); if (p && this.LS) this.LS.set({ sel: p.id }, "chapter"); }
   reselect() {
     const s = this.selP; if (!s) return; const x = s.nx !== undefined ? s.nx : s.x, y = s.ny !== undefined ? s.ny : s.y, pm = this.prob(x, y);
     const extra = `<div class="kv"><span>Decision at ${pct(this.thr, 0)}</span><strong class="${pm >= this.thr ? "neg" : "acc"}">${pm >= this.thr ? "Refer as malignant" : "Benign"}</strong></div>`;
@@ -1768,6 +1980,255 @@ class LogRegChapter extends ClsChap {
     for (const p of this.S.train) { const z = this.sc.t([p.x, p.y]), s = Math.max(-8, Math.min(8, this.m.b + this.m.w[0] * z[0] + this.m.w[1] * z[1])), yy = p.cls ? 0.93 + 0.05 * r() : 0.02 + 0.05 * r(); marker(ctx, X(s), Y(yy), p.cls, "train", 2.8); }
   }
 }
+
+// ---------- 02 Linked views: one biopsy in 3D, under the microscope, in the clinic, and on the sigmoid ----------
+LogRegChapter.prototype.applyThr = function (v, fin) {
+  this.thr = v; if (fin) this.settingChanged(); this.score(); this.regionKey = null; this.dirty = true; this.redrawCards();
+  if (this.selP !== undefined) this.reselect();
+  if (this.LS) this.LS.set({ thr: v }, "chapter");
+};
+LogRegChapter.prototype.initLinked = function () {
+  const ch = this, val = ch.S.val, B = C, OUT = { tp: "Cancer caught", fn: "Missed cancer", fp: "False alarm", tn: "Correctly cleared" };
+  const pAt = (x, y) => ch.prob(x, y);
+  let pv = null, grid = null;
+  const X0 = 6.5, X1 = 28.5, Y0 = 0, Y1 = 0.21, N = 30, HZ = 0.95;
+  const wx = x => (x - X0) / (X1 - X0) * 2 - 1, wy = y => (y - Y0) / (Y1 - Y0) * 2 - 1;
+  const prep = () => {
+    grid = []; for (let j = 0; j <= N; j++) { const row = []; for (let i = 0; i <= N; i++) row.push(pAt(X0 + (X1 - X0) * i / N, Y0 + (Y1 - Y0) * j / N)); grid.push(row); }
+    pv = new Map(ch.P.map(p => [p.id, pAt(p.x, p.y)]));
+  };
+  prep();
+  const scoreOf = p => { const z = ch.sc.t([p.x, p.y]); return ch.m.b + ch.m.w[0] * z[0] + ch.m.w[1] * z[1]; };
+  const outcome = (p, thr) => { const r = pv.get(p.id) >= thr; return p.cls ? (r ? "tp" : "fn") : (r ? "fp" : "tn"); };
+  const pick = () => { let best = val[0], bd = 9; for (const p of val) if (p.cls === 1) { const d = Math.abs(pv.get(p.id) - 0.66); if (d < bd) { bd = d; best = p; } } return best.id; };
+  const st = this.LS = new LinkedState({ sel: pick(), hov: null, thr: this.thr });
+  const visible = p => p && (p.split !== "test" || ch.revealed);
+  // boundary P = thr as a polyline in the raw measurement box (a straight line, since the score is linear)
+  const boundary = thr => {
+    const lg = Math.log(thr / (1 - thr)), m = ch.m, sc = ch.sc, out = [];
+    if (Math.abs(m.w[1]) < 1e-9) return out;
+    for (let k = 0; k <= 80; k++) { const x = X0 + (X1 - X0) * k / 80, z1 = (x - sc.mu[0]) / sc.sd[0], z2 = (lg - m.b - m.w[0] * z1) / m.w[1], y = sc.mu[1] + sc.sd[1] * z2; if (y >= Y0 && y <= Y1) out.push([x, y]); }
+    return out;
+  };
+
+  // ----- A: the probability surface in 3D -----
+  const cam = new Orbit3D({ yaw: -0.62, pitch: 0.56, zc: 0.36, bounds: [[-1.05, 1.05], [-1.05, 1.05], [0, 0.95]], pad: [34, 16, 26, 22] });
+  let heads = [];
+  const view3d = {
+    kicker: "In 3D", tag: "height = P(malignant)", span: true, cam,
+    aria: "Three-dimensional probability surface over mean radius and mean concave points. Validation biopsies rest on it at their predicted probability, and a glass plane marks the threshold",
+    draw(ctx, w, h, V, api) {
+      cam.frame(w, h); const thr = V.thr, items = [], cB = B.c1, cM = B.c2;
+      // floor: the decision at this threshold, the same map as the 2D chart above
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const pa = (grid[j][i] + grid[j][i + 1] + grid[j + 1][i] + grid[j + 1][i + 1]) / 4, ref = pa >= thr;
+        const a = -1 + 2 * i / N, b = -1 + 2 * (i + 1) / N, c = -1 + 2 * j / N, d = -1 + 2 * (j + 1) / N, s = [cam.p(a, c, 0), cam.p(b, c, 0), cam.p(b, d, 0), cam.p(a, d, 0)];
+        const col = mix(B.panel, ref ? cM : cB, 0.12 + 0.16 * Math.abs(pa - thr) / Math.max(thr, 1 - thr));
+        ctx.beginPath(); s.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); ctx.fillStyle = rgba(col); ctx.fill(); ctx.strokeStyle = rgba(col); ctx.lineWidth = 0.7; ctx.stroke();
+      }
+      // floor frame, ticks and labels
+      ctx.strokeStyle = rgba(B.line); ctx.lineWidth = 1; ctx.beginPath(); [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].forEach((q, k) => { const s = cam.p(q[0], q[1], 0); k ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.stroke();
+      for (const v of [10, 15, 20, 25]) { const s = cam.p(wx(v), -1.09, 0); lkText(ctx, v, s[0], s[1], { font: FONT(400, 10, true), align: "center", base: "middle" }); }
+      for (const v of [0, 0.05, 0.1, 0.15, 0.2]) { const s = cam.p(-1.1, wy(v), 0); lkText(ctx, v.toFixed(2), s[0], s[1], { font: FONT(400, 10, true), align: "right", base: "middle" }); }
+      { const s = cam.p(0, -1.26, 0); lkText(ctx, "Mean radius", s[0], s[1], { font: FONT(400, 11), align: "center", base: "middle" }); const t = cam.p(-1.36, 0.05, 0); lkText(ctx, "Concave points", t[0], t[1], { font: FONT(400, 11), align: "right", base: "middle" }); }
+      // training biopsies as faint dots on the floor (the surface was learned from these)
+      for (const p of ch.S.train) { const s = cam.p(wx(p.x), wy(Math.min(Y1, p.y)), 0); ctx.fillStyle = rgba(p.cls ? cM : cB, 0.35); ctx.beginPath(); ctx.arc(s[0], s[1], 1.5 * s[3], 0, 7); ctx.fill(); }
+      const bnd = boundary(thr);
+      if (bnd.length > 1) { ctx.setLineDash([5, 4]); ctx.strokeStyle = rgba(B.ink, 0.55); ctx.lineWidth = 1.2; ctx.beginPath(); bnd.forEach((q, k) => { const s = cam.p(wx(q[0]), wy(q[1]), 0); k ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.stroke(); ctx.setLineDash([]); }
+      // the surface: each quad shaded by its slope, coloured from benign blue to malignant orange
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const a = -1 + 2 * i / N, b = -1 + 2 * (i + 1) / N, c = -1 + 2 * j / N, d = -1 + 2 * (j + 1) / N;
+        const z00 = grid[j][i] * HZ, z10 = grid[j][i + 1] * HZ, z11 = grid[j + 1][i + 1] * HZ, z01 = grid[j + 1][i] * HZ;
+        const ux = b - a, vy = d - c, nx = -(z10 - z00 + z11 - z01) / 2 * vy, ny = -(z01 - z00 + z11 - z10) / 2 * ux, nz = ux * vy, nn = Math.hypot(nx, ny, nz);
+        const pa = (z00 + z10 + z11 + z01) / (4 * HZ), base = mix(cB, cM, pa * pa * (3 - 2 * pa));
+        items.push(poly3(cam, [[a, c, z00], [b, c, z10], [b, d, z11], [a, d, z01]], cam.shade(base, [nx / nn, ny / nn, nz / nn], 0.62), { a: 0.9 }));
+      }
+      // the threshold: a sheet of glass at height = threshold
+      const zt = thr * HZ, G = 6;
+      for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { const a = -1 + 2 * i / G, b = -1 + 2 * (i + 1) / G, c = -1 + 2 * j / G, d = -1 + 2 * (j + 1) / G; items.push(poly3(cam, [[a, c, zt], [b, c, zt], [b, d, zt], [a, d, zt]], B.accent, { a: 0.12, stroke: B.accent, lw: 0.01 })); }
+      // validation biopsies, resting on the surface at their probability
+      heads = [];
+      for (const p of val) {
+        const pr = pv.get(p.id), s = cam.p(wx(p.x), wy(Math.min(Y1, p.y)), pr * HZ + 0.012), hp = { id: p.id, x: s[0], y: s[1], k: s[3], p };
+        heads.push(hp);
+        items.push({ d: s[2] + 0.04, draw: c2 => marker(c2, hp.x, hp.y, p.cls, "train", 2.9 * hp.k, null, 1) });
+      }
+      paint3(ctx, items);
+      // where the surface crosses the glass: the decision boundary, lifted to the threshold height
+      if (bnd.length > 1) { ctx.save(); ctx.shadowColor = rgba(B.accent, 0.9); ctx.shadowBlur = 10; ctx.strokeStyle = rgba(B.accent); ctx.lineWidth = 2; ctx.beginPath(); bnd.forEach((q, k) => { const s = cam.p(wx(q[0]), wy(q[1]), zt + 0.004); k ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.stroke(); ctx.restore(); }
+      ctx.strokeStyle = rgba(B.accent, 0.55); ctx.lineWidth = 1; ctx.beginPath(); [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].forEach((q, k) => { const s = cam.p(q[0], q[1], zt); k ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }); ctx.stroke();
+      { const s = cam.p(1, -1, zt); lkText(ctx, `threshold ${pct(thr, 0)}`, s[0] + 6, s[1] - 4, { font: FONT(500, 10.5), col: B.accent, base: "bottom" }); }
+      // vertical axis
+      { const a = cam.p(-1, 1, 0), b = cam.p(-1, 1, HZ); ctx.strokeStyle = rgba(B.muted, 0.7); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+        for (const v of [0, 0.5, 1]) { const s = cam.p(-1, 1, v * HZ); ctx.beginPath(); ctx.moveTo(s[0] - 3, s[1]); ctx.lineTo(s[0] + 3, s[1]); ctx.stroke(); lkText(ctx, pct(v, 0), s[0] - 6, s[1], { font: FONT(400, 10, true), align: "right", base: "middle" }); }
+        lkText(ctx, "P(malignant)", b[0], b[1] - 10, { font: FONT(400, 11), align: "center" }); }
+      // hover and selection
+      const hv = heads.find(q => q.id === V.hov), sl = heads.find(q => q.id === V.sel), sp = visible(ch.P[V.sel]) ? ch.P[V.sel] : null;
+      if (hv && hv !== sl) { ctx.strokeStyle = rgba(B.ink, 0.8); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(hv.x, hv.y, 8, 0, 7); ctx.stroke(); }
+      if (sp) {
+        const pr = pv.get(sp.id), top = cam.p(wx(sp.x), wy(Math.min(Y1, sp.y)), pr * HZ + 0.012), bot = cam.p(wx(sp.x), wy(Math.min(Y1, sp.y)), 0);
+        ctx.setLineDash([2, 3]); ctx.strokeStyle = rgba(B.ink, 0.85); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bot[0], bot[1]); ctx.lineTo(top[0], top[1]); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = rgba(B.ink, 0.6); ctx.beginPath(); ctx.ellipse(bot[0], bot[1], 4, 2, 0, 0, 7); ctx.fill();
+        const pulse = 1 + 0.5 * Math.max(0, 1 - api.selAge / 1.2);
+        glow(ctx, SP.acc, top[0], top[1], 22 * pulse, 0.9);
+        marker(ctx, top[0], top[1], sp.cls, "train", 4.6 * top[3], null, 1);
+        ctx.strokeStyle = rgba(B.ink); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(top[0], top[1], 10, 0, 7); ctx.stroke();
+        const right = top[0] < w * 0.62;
+        ctx.strokeStyle = rgba(B.ink, 0.6); ctx.beginPath(); ctx.moveTo(top[0] + (right ? 10 : -10), top[1]); ctx.lineTo(top[0] + (right ? 30 : -30), top[1] - 22); ctx.stroke();
+        lkTag(ctx, `#${sp.id + 1} · ${pct(pr, 0)} malignant`, top[0] + (right ? 30 : -30), top[1] - 22, { align: right ? "left" : "right", col: pr >= thr ? B.c2 : B.c1, maxX: w });
+      }
+      return false;
+    },
+    hit(px, py) { let best = null, bd = 16 * 16; for (const q of heads) { const d = (q.x - px) ** 2 + (q.y - py) ** 2; if (d < bd) { bd = d; best = q; } } return best ? { sel: best.id } : null; },
+  };
+
+  // ----- B: the clinic. A rendered microscope field of the selected biopsy, and the 114 validation patients sorted by outcome -----
+  let scopeImg = null, scopePrev = null, scopeKey = "", scopeT = 9; const tiles = new Map(); let tileRects = [];
+  function cyto(x, cx, cy, R, a) { const g = x.createRadialGradient(cx, cy, R * 0.25, cx, cy, R); g.addColorStop(0, `rgba(228,172,208,${0.85 * a})`); g.addColorStop(0.72, `rgba(224,166,202,${0.5 * a})`); g.addColorStop(1, "rgba(224,166,202,0)"); x.fillStyle = g; x.beginPath(); x.arc(cx, cy, R, 0, 7); x.fill(); }
+  function nucleus(x, cx, cy, R, con, r, a) {
+    // outline: a near-circle with dents. More concave points on the outline -> more and deeper dents (schematic, not a measurement-exact shape)
+    const nd = Math.max(1, Math.min(11, Math.round(1 + con * 50))), depth = Math.min(0.3, 0.04 + con * 1.3), dents = [], ph1 = r() * 6, ph2 = r() * 6, path = [];
+    for (let k = 0; k < nd; k++) dents.push(r() * Math.PI * 2);
+    for (let k = 0; k <= 180; k++) { const t = k / 180 * Math.PI * 2; let rr = 1 + 0.045 * Math.sin(2 * t + ph1) + 0.025 * Math.sin(5 * t + ph2); for (const dt of dents) { const q = Math.atan2(Math.sin(t - dt), Math.cos(t - dt)); rr -= depth * Math.exp(-((q / 0.17) ** 2)); } path.push([cx + Math.cos(t) * R * rr, cy + Math.sin(t) * R * rr * 0.93]); }
+    const trace = () => { x.beginPath(); path.forEach((q, k) => (k ? x.lineTo(q[0], q[1]) : x.moveTo(q[0], q[1]))); x.closePath(); };
+    x.save(); x.globalAlpha = a; trace();
+    const g = x.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R * 1.05); g.addColorStop(0, "#8c66c6"); g.addColorStop(0.6, "#5c3b99"); g.addColorStop(1, "#3a2070"); x.fillStyle = g; x.fill();
+    x.clip();
+    const n = Math.round(R * R * 0.32);
+    for (let k = 0; k < n; k++) { const u = r() * Math.PI * 2, v = Math.sqrt(r()) * R; x.fillStyle = r() < 0.66 ? `rgba(38,12,72,${0.22 + 0.3 * r()})` : `rgba(196,166,238,${0.1 + 0.2 * r()})`; x.beginPath(); x.arc(cx + Math.cos(u) * v, cy + Math.sin(u) * v * 0.93, 0.45 + 1.2 * r(), 0, 7); x.fill(); }
+    x.fillStyle = "rgba(30,8,55,0.8)"; x.beginPath(); x.arc(cx + R * 0.22, cy - R * 0.12, Math.max(1.2, R * 0.09), 0, 7); x.fill();
+    x.restore(); x.save(); x.globalAlpha = a * 0.9; trace(); x.strokeStyle = "rgba(40,14,70,0.85)"; x.lineWidth = Math.max(1, R * 0.04); x.stroke(); x.restore();
+  }
+  function microscope(p, d) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1), cv = document.createElement("canvas"); cv.width = cv.height = Math.round(d * dpr);
+    const x = cv.getContext("2d"); x.scale(dpr, dpr); const r = mulberry32(1000 + p.id * 7), R0 = d / 2, cx = R0, cy = R0;
+    x.save(); x.beginPath(); x.arc(cx, cy, R0 - 1, 0, 7); x.clip();
+    const bg = x.createRadialGradient(cx * 0.8, cy * 0.7, 0, cx, cy, R0); bg.addColorStop(0, "#f8e0ea"); bg.addColorStop(1, "#e7b6cd"); x.fillStyle = bg; x.fillRect(0, 0, d, d);
+    x.lineCap = "round";
+    for (let k = 0; k < 60; k++) { const a = r() * Math.PI * 2, L = d * (0.2 + 0.5 * r()), x0 = r() * d, y0 = r() * d, j = () => (r() - 0.5) * d * 0.12;
+      x.strokeStyle = `rgba(${200 + r() * 30 | 0},${100 + r() * 40 | 0},${150 + r() * 30 | 0},${0.1 + 0.18 * r()})`; x.lineWidth = 0.6 + 2.2 * r();
+      x.beginPath(); x.moveTo(x0, y0); x.bezierCurveTo(x0 + Math.cos(a) * L * 0.3 + j(), y0 + Math.sin(a) * L * 0.3 + j(), x0 + Math.cos(a) * L * 0.7 + j(), y0 + Math.sin(a) * L * 0.7 + j(), x0 + Math.cos(a) * L, y0 + Math.sin(a) * L); x.stroke(); }
+    // neighbouring cells, slightly out of the focal plane
+    x.filter = "blur(1.6px)";
+    for (let k = 0; k < 7; k++) { const a = r() * Math.PI * 2, rr = R0 * (0.62 + 0.38 * r()), nx = cx + Math.cos(a) * rr, ny = cy + Math.sin(a) * rr, nr = d * (0.045 + 0.03 * r()); cyto(x, nx, ny, nr * 1.9, 0.8); nucleus(x, nx, ny, nr, 0.01 + 0.03 * r(), r, 0.7); }
+    x.filter = "none";
+    // the biopsy's own nucleus, in focus: size from its mean radius, dents from its mean concave points
+    const Rn = d * 0.3 * Math.min(1, p.x / 28.5);
+    cyto(x, cx, cy, Rn * 1.85, 1); nucleus(x, cx, cy, Rn, p.y, mulberry32(77 + p.id), 1);
+    x.restore();
+    const vg = x.createRadialGradient(cx, cy, R0 * 0.5, cx, cy, R0); vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(24,6,24,0.5)"); x.fillStyle = vg; x.beginPath(); x.arc(cx, cy, R0 - 1, 0, 7); x.fill();
+    return cv;
+  }
+  const viewClinic = {
+    kicker: "In the clinic", tag: "validation patients", h: [330, 400],
+    aria: "A rendered microscope view of the selected biopsy's cell nucleus, with the 114 validation biopsies sorted into cancers caught, cancers missed, false alarms and correctly cleared",
+    draw(ctx, w, h, V, api) {
+      const p = ch.P[V.sel], thr = V.thr, wide = w >= 600, d = Math.round(wide ? Math.min(h * 0.6, w * 0.3) : Math.min(150, w * 0.42)), sx = 1, sy = 2;
+      // microscope field (rendered once per biopsy, then cross-faded)
+      const key = `${p.id}|${d}`; if (key !== scopeKey) { scopePrev = scopeImg; scopeImg = microscope(p, d); scopeKey = key; scopeT = 0; }
+      scopeT += api.dt; const fa = REDUCED ? 1 : clamp01(scopeT / 0.4);
+      if (scopePrev && fa < 1) { ctx.globalAlpha = 1 - fa; ctx.drawImage(scopePrev, sx, sy, d, d); }
+      ctx.globalAlpha = fa; ctx.drawImage(scopeImg, sx, sy, d, d); ctx.globalAlpha = 1;
+      ctx.strokeStyle = rgba(B.line); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(sx + d / 2, sy + d / 2, d / 2 - 0.5, 0, 7); ctx.stroke();
+      lkText(ctx, d > 190 ? "Rendered from 2 measurements · not a photo" : "Rendered · not a photo", sx + d / 2, sy + d + 12, { font: FONT(400, 9.5), col: B.faint, align: "center" });
+      // read-out
+      const pr = pv.get(p.id), refer = pr >= thr, oc = p.cls ? (refer ? "tp" : "fn") : (refer ? "fp" : "tn"), good = oc === "tp" || oc === "tn";
+      const rx = wide ? sx : sx + d + 14, rw = wide ? d : w - rx - 2; let ry = wide ? sy + d + 34 : sy + 12;
+      if (!wide || h - ry > 110) {
+        lkText(ctx, `BIOPSY #${p.id + 1} · ${SPLIT_NAME[p.split].toUpperCase()}`, rx, ry, { font: FONT(500, 10), col: B.muted }); ry += 30;
+        const pw = lkText(ctx, pct(pr, 0), rx, ry, { font: FONT(500, 28), col: B.ink }); lkText(ctx, "malignant", rx + pw + 6, ry, { font: FONT(400, 11) }); ry += 10;
+        const gw = rw; const grd = ctx.createLinearGradient(rx, 0, rx + gw, 0); grd.addColorStop(0, rgba(B.c1)); grd.addColorStop(1, rgba(B.c2));
+        roundRect(ctx, rx, ry, gw, 5, 2.5); ctx.fillStyle = rgba(B.line, 0.8); ctx.fill(); roundRect(ctx, rx, ry, Math.max(5, gw * pr), 5, 2.5); ctx.fillStyle = grd; ctx.fill();
+        ctx.fillStyle = rgba(B.ink); ctx.fillRect(rx + gw * thr - 0.75, ry - 4, 1.5, 13); ry += 26;
+        lkText(ctx, refer ? "Decision: refer as malignant" : "Decision: cleared as benign", rx, ry, { font: FONT(500, 11.5), col: B.ink }); ry += 17;
+        lkText(ctx, `Pathology: ${p.cls ? "malignant" : "benign"}`, rx, ry, { font: FONT(400, 11.5) }); ry += 20;
+        lkTag(ctx, `${good ? "✓" : "✕"} ${OUT[oc]}`, rx, ry, { col: good ? B.accent : B.neg, font: FONT(500, 11) });
+      }
+      // the cohort: validation biopsies as tiles in a 2 × 2 grid (actual × decision)
+      const top = wide ? sy : sy + d + 24, left = wide ? d + 26 : 0, W = w - left, H = h - top - 2, hdr = 16, gap = 8;
+      const nM = val.filter(q => q.cls === 1).length, nB = val.length - nM, rowH = [(H - hdr - gap) * Math.max(0.36, nM / val.length), 0]; rowH[1] = H - hdr - gap - rowH[0];
+      const colW = (W - gap) / 2, bins = { tp: [0, 0], fn: [1, 0], fp: [0, 1], tn: [1, 1] }, rect = k => { const [c, r] = bins[k]; return { x: left + c * (colW + gap), y: top + hdr + (r ? rowH[0] + gap : 0), w: colW, h: rowH[r] }; };
+      lkText(ctx, "REFERRED", left + colW / 2, top + 10, { font: FONT(500, 9.5), align: "center" }); lkText(ctx, "CLEARED", left + colW + gap + colW / 2, top + 10, { font: FONT(500, 9.5), align: "center" });
+      let s = 14; const fits = (s2, k) => { const R = rect(k), g = Math.max(1.5, s2 * 0.22), cols = Math.floor((R.w - 8) / (s2 + g)), rows = Math.floor((R.h - 26) / (s2 + g)); return cols * rows >= (k === "tp" || k === "fn" ? nM : nB); };
+      while (s > 4 && !["tp", "fn", "fp", "tn"].every(k => fits(s, k))) s -= 0.5;
+      const g = Math.max(1.5, s * 0.22), groups = { tp: [], fn: [], fp: [], tn: [] };
+      for (const q of val) groups[outcome(q, thr)].push(q);
+      let moving = false; const kk = REDUCED ? 1 : 1 - Math.exp(-api.dt * 7); tileRects = [];
+      for (const k of ["tp", "fn", "fp", "tn"]) {
+        const R = rect(k), bad = k === "fn" || k === "fp";
+        roundRect(ctx, R.x, R.y, R.w, R.h, 10); ctx.fillStyle = rgba(mix(B.panel, bad ? B.neg : B.accent, k === "fn" ? 0.18 : bad ? 0.1 : 0.07)); ctx.fill();
+        ctx.strokeStyle = rgba(bad ? B.neg : B.accent, 0.35); ctx.lineWidth = 1; ctx.stroke();
+        lkText(ctx, OUT[k], R.x + 8, R.y + 15, { font: FONT(500, 10.5), col: bad ? B.neg : B.ink });
+        lkText(ctx, groups[k].length, R.x + R.w - 8, R.y + 15, { font: FONT(500, 13, true), col: B.ink, align: "right" });
+        const L = groups[k].sort((a, b) => Math.abs(pv.get(a.id) - thr) - Math.abs(pv.get(b.id) - thr)), cols = Math.max(1, Math.floor((R.w - 8) / (s + g))), leftSide = bins[k][0] === 0;
+        L.forEach((q, i) => {
+          const c = i % cols, r = Math.floor(i / cols), tx = leftSide ? R.x + R.w - 4 - (c + 1) * (s + g) + g : R.x + 4 + c * (s + g), ty = R.y + 22 + r * (s + g);
+          let T = tiles.get(q.id); if (!T) { T = { x: tx, y: ty }; tiles.set(q.id, T); }
+          T.x += (tx - T.x) * kk; T.y += (ty - T.y) * kk; if (Math.abs(tx - T.x) + Math.abs(ty - T.y) > 0.3) moving = true; else { T.x = tx; T.y = ty; }
+          roundRect(ctx, T.x, T.y, s, s, Math.min(3, s * 0.25)); ctx.fillStyle = rgba(q.cls ? B.c2 : B.c1, 0.92); ctx.fill();
+          tileRects.push({ id: q.id, x: T.x, y: T.y, s });
+        });
+      }
+      for (const [id, a] of [[V.hov, 0.7], [V.sel, 1]]) { const t = tileRects.find(q => q.id === id); if (t) { ctx.strokeStyle = rgba(B.ink, a); ctx.lineWidth = 1.6; roundRect(ctx, t.x - 2.5, t.y - 2.5, t.s + 5, t.s + 5, 4); ctx.stroke(); if (id === V.sel) glow(ctx, SP.ink, t.x + t.s / 2, t.y + t.s / 2, 14, 0.5); } }
+      return moving || scopeT < 0.45;
+    },
+    hit(px, py) { for (const t of tileRects) if (px >= t.x - 2 && px <= t.x + t.s + 2 && py >= t.y - 2 && py <= t.y + t.s + 2) return { sel: t.id }; return null; },
+  };
+
+  // ----- C: the mechanics. Every validation biopsy placed at its score on the sigmoid -----
+  let rug = [];
+  const viewSig = {
+    kicker: "On the sigmoid", tag: "P = 1 / (1 + e⁻ˢᶜᵒʳᵉ)", h: [230, 210],
+    aria: "The sigmoid curve with validation biopsies placed at their scores, the threshold, and the selected biopsy on the curve",
+    draw(ctx, w, h, V, api) {
+      const thr = V.thr, m = { l: 36, r: 10, t: 12, b: 26 }, iw = w - m.l - m.r, ih = h - m.t - m.b, S0 = -9, S1 = 9;
+      const X = s => m.l + (Math.max(S0, Math.min(S1, s)) - S0) / (S1 - S0) * iw, Y = p => m.t + ih - p * ih, lg = Math.log(thr / (1 - thr));
+      ctx.fillStyle = rgba(mix(B.panel, B.c2, 0.1)); ctx.fillRect(X(lg), m.t, m.l + iw - X(lg), ih);
+      ctx.fillStyle = rgba(mix(B.panel, B.c1, 0.07)); ctx.fillRect(m.l, m.t, X(lg) - m.l, ih);
+      lkText(ctx, "REFER", m.l + iw - 4, m.t + ih - 6, { font: FONT(500, 9.5), col: B.c2, align: "right", a: 0.9 }); lkText(ctx, "CLEAR", m.l + 4, m.t + 12, { font: FONT(500, 9.5), col: B.c1, a: 0.9 });
+      ctx.strokeStyle = rgba(B.line, 0.8); ctx.lineWidth = 1;
+      for (const v of [0, 0.5, 1]) { ctx.beginPath(); ctx.moveTo(m.l, Y(v) + 0.5); ctx.lineTo(m.l + iw, Y(v) + 0.5); ctx.stroke(); lkText(ctx, pct(v, 0), m.l - 5, Y(v), { font: FONT(400, 9.5, true), align: "right", base: "middle" }); }
+      for (const v of [-8, -4, 0, 4, 8]) lkText(ctx, v, X(v), m.t + ih + 13, { font: FONT(400, 9.5, true), align: "center" });
+      lkText(ctx, "score", m.l + iw, h - 2, { font: FONT(400, 10), align: "right" });
+      ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(B.accent, 0.9); ctx.beginPath(); ctx.moveTo(m.l, Y(thr)); ctx.lineTo(m.l + iw, Y(thr)); ctx.moveTo(X(lg), m.t); ctx.lineTo(X(lg), m.t + ih); ctx.stroke(); ctx.setLineDash([]);
+      const grd = ctx.createLinearGradient(m.l, 0, m.l + iw, 0); grd.addColorStop(0.35, rgba(B.c1)); grd.addColorStop(0.65, rgba(B.c2));
+      ctx.save(); ctx.shadowColor = rgba(B.ink, 0.35); ctx.shadowBlur = 8; ctx.strokeStyle = grd; ctx.lineWidth = 2.6; ctx.beginPath(); for (let k = 0; k <= 120; k++) { const s = S0 + (S1 - S0) * k / 120; k ? ctx.lineTo(X(s), Y(sigmoid(s))) : ctx.moveTo(X(s), Y(sigmoid(s))); } ctx.stroke(); ctx.restore();
+      rug = [];
+      for (const q of val) { const s = scoreOf(q), x = X(s), y = q.cls ? m.t + 4 + (q.id % 5) * 2.2 : m.t + ih - 4 - (q.id % 5) * 2.2; ctx.fillStyle = rgba(q.cls ? B.c2 : B.c1, 0.75); ctx.fillRect(x - 0.9, y - 3, 1.8, 6); rug.push({ id: q.id, x, y }); }
+      const sp = ch.P[V.sel], hv = V.hov !== null && V.hov !== undefined ? ch.P[V.hov] : null;
+      if (hv && hv !== sp) { const s = scoreOf(hv); ctx.strokeStyle = rgba(B.ink, 0.7); ctx.beginPath(); ctx.arc(X(s), Y(sigmoid(s)), 6, 0, 7); ctx.stroke(); }
+      if (sp) {
+        const s = scoreOf(sp), x = X(s), y = Y(sigmoid(s));
+        ctx.setLineDash([2, 3]); ctx.strokeStyle = rgba(B.ink, 0.7); ctx.beginPath(); ctx.moveTo(x, m.t + ih); ctx.lineTo(x, y); ctx.lineTo(m.l, y); ctx.stroke(); ctx.setLineDash([]);
+        glow(ctx, SP.acc, x, y, 18 * (1 + 0.5 * Math.max(0, 1 - api.selAge / 1.2)), 0.9);
+        marker(ctx, x, y, sp.cls, "train", 4.6); ctx.strokeStyle = rgba(B.ink); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke();
+        lkTag(ctx, `score ${f(s, 2)} → ${pct(sigmoid(s), 0)}`, x + (x < m.l + iw * 0.55 ? 14 : -14), y + (sigmoid(s) > 0.5 ? 18 : -18), { align: x < m.l + iw * 0.55 ? "left" : "right", font: FONT(500, 10.5), maxX: w });
+      }
+      return false;
+    },
+    hit(px, py) { let best = null, bd = 10 * 10; for (const q of rug) { const d = (q.x - px) ** 2 + ((q.y - py) * 0.4) ** 2; if (d < bd) { bd = d; best = q; } } return best ? { sel: best.id } : null; },
+  };
+
+  const caption = s => {
+    const p = ch.P[s.sel], pr = pv.get(p.id), refer = pr >= s.thr, oc = p.cls ? (refer ? "tp" : "fn") : (refer ? "fp" : "tn"), good = oc === "tp" || oc === "tn";
+    const n = { tp: 0, fn: 0, fp: 0, tn: 0 }; for (const q of val) n[outcome(q, s.thr)]++;
+    return `<b>Biopsy #${p.id + 1}</b> (${SPLIT_NAME[p.split].toLowerCase()}, ${SPLIT_SEEN[p.split]}): mean radius ${p.x}, mean concave points ${p.y}. Its score is ${f(scoreOf(p), 2)}, so the sigmoid gives <b>${pct(pr, 0)}</b>. At a ${pct(s.thr, 0)} threshold it is ${refer ? "<b>referred</b>" : "<b>cleared</b>"}, and the pathology says ${p.cls ? "malignant" : "benign"}: <b class="${good ? "acc" : "neg"}">${OUT[oc].toLowerCase()}</b>. Across all ${val.length} validation biopsies: ${n.tp} cancers caught, ${n.fn} missed, ${n.fp} false alarms.`;
+  };
+  this.LK = new LinkedPanel(this, {
+    kicker: "one biopsy, four ways", title: "The same biopsy as a surface,<br>a cell, a patient and a number.",
+    lead: "Every view below shows the same moment. Pick a biopsy in any of them, or move the threshold, and all four follow: the 3D surface, the cell it came from, where it lands among real validation patients, and its point on the sigmoid.",
+    state: st, tween: ["thr"],
+    scrub: { key: "thr", label: "Threshold", toU: v => (v - 0.05) / 0.9, fromU: u => 0.05 + 0.9 * u, snap: v => Math.round(v * 20) / 20, fmt: v => pct(v, 0) },
+    play: { label: "Sweep threshold", dur: 7 },
+    cases: () => val.slice().sort((a, b) => pv.get(a.id) - pv.get(b.id)).map(p => p.id),
+    views: [view3d, viewClinic, viewSig], caption,
+    onInvalidate: () => { prep(); },
+  });
+  st.on((s, chg, src) => {
+    if ("thr" in chg && src !== "chapter" && src !== "play") { const inp = ch.q(".s-thr"); if (inp) { inp.value = s.thr; const o = ch.q(".s-thr-out"); if (o) o.textContent = pct(s.thr, 0); } ch.applyThr(s.thr, true); }
+    if ("sel" in chg && src !== "chapter") { const p = ch.P[s.sel]; ch.sel = p; ch.selP = p; ch.reselect(); ch.dirty = true; }
+  });
+};
 
 // ---------- 03 Decision tree: wine cultivars from flavanoids and colour intensity ----------
 // Shared helpers for tree drawing (also used by the random forest chapter)
@@ -1954,7 +2415,7 @@ class BoostChap extends Chap {
     const T = sc("train"), V = sc("val"), X = sc("test");
     this.scores = { rows: [{ name: "Typical error (RMSE, £ per m²)", fmt: v => gbpm(v), train: T.rm, val: V.rm, test: X.rm }, { name: "R²", fmt: v => v.toFixed(3), train: T.r2, val: V.r2, test: X.r2 }], n: { train: this.S.train.length, val: this.S.val.length, test: this.S.test.length } };
     const best = M.hist.reduce((b, h) => (h.va < b.va ? h : b), M.hist[0]); this.best = best;
-    this.renderMetrics(); this.redrawCards(); this.ver++;
+    this.renderMetrics(); this.redrawCards(); this.ver++; if (this.LK) this.LK.invalidate();
   }
   curveAt(m) { return this.G[Math.min(m, this.G.length - 1)]; }
   drawCurve(ctx, arr, col, w = 2.4, dash) { const pl = this.plot; ctx.strokeStyle = rgba(col); ctx.lineWidth = w; ctx.setLineDash(dash || []); ctx.beginPath(); arr.forEach((v, k) => { const X = pl.sx(this.grid[k]), Y = pl.sy(v); k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke(); ctx.setLineDash([]); }
@@ -1984,9 +2445,9 @@ class BoostChap extends Chap {
   }
   hitTest(px, py) { return this.nearest(this.P, px, py); }
   tipFor(p) { return `<b>Sale ${p.id + 1}</b> · ${SPLIT_NAME[p.split]}<br>${p.x} km · ${gbpm(p.y)} per m²`; }
-  onClick(px, py) {
-    const p = this.nearest(this.P, px, py); this.sel = p; if (!p && !this.plot.inside(px, py)) return;
-    const x = p ? p.x : Math.max(0.5, this.plot.ix(px)), yh = boostPredict(this.model, [x], this.rounds), b = this.model.base;
+  onClick(px, py) { const p = this.nearest(this.P, px, py); if (!p && !this.plot.inside(px, py)) { this.sel = null; return; } this.selectSale(p, p ? p.x : Math.max(0.5, this.plot.ix(px))); if (p && this.LS) this.LS.set({ sel: p.id }, "chapter"); }
+  selectSale(p, xNew) {
+    this.sel = p; this.dirty = true; const x = p ? p.x : xNew, yh = boostPredict(this.model, [x], this.rounds), b = this.model.base;
     this.setSel(p ? `<div class="sel-h">Sale ${p.id + 1}</div>${this.splitBadge(p.split)}<div class="kv"><span>Distance</span><strong>${p.x} km</strong></div><div class="kv"><span>Actual</span><strong>${gbpm(p.y)}/m²</strong></div><div class="kv"><span>Model</span><strong>${gbpm(yh)}/m²</strong></div><div class="kv"><span>Error</span><strong>${f(yh - p.y, 0)}</strong></div>`
       : `<div class="sel-h">A new house</div><span class="seen-badge unseen">New · never seen</span><div class="kv"><span>Distance</span><strong>${x.toFixed(1)} km</strong></div><div class="kv"><span>Starting value (average)</span><strong>${gbpm(b)}</strong></div><div class="kv"><span>+ ${this.rounds} trees' corrections</span><strong>${f(yh - b, 0)}</strong></div><div class="kv"><span>Estimate</span><strong>${gbpm(yh)}/m²</strong></div>`);
   }
@@ -2010,7 +2471,7 @@ class GBMChapter extends BoostChap {
       card5: { kicker: "When to stop", title: "Error by number of rounds", body: "Training error keeps falling. Validation error falls, flattens, then creeps up as the trees start fitting noise.", html: `<canvas class="c-card" aria-label="Training and validation error by boosting round"></canvas>` },
       card6: { kicker: "Know when to use it", title: "The strongest classic model for tables", html: `<ul class="bul"><li><b>Good for:</b> tabular prediction where accuracy matters most. Boosted trees win most competitions on structured data.</li><li><b>How it differs from a forest:</b> a forest averages independent deep trees; boosting adds shallow trees in sequence, each correcting the ones before.</li><li><b>Watch out:</b> it will overfit if you let it run: choose the number of rounds on validation data (early stopping), never on the test set.</li><li><b>Checked:</b> this implementation gives the same predictions as scikit-learn's GradientBoostingRegressor to within 10⁻¹¹ (see the notebook).</li></ul>` },
     });
-    this.initHouse(D); this.rounds = 100; this.lr = 0.1; this.depth = 2; this.fitAll(); this.loadPhases(!REDUCED);
+    this.initHouse(D); this.rounds = 100; this.lr = 0.1; this.depth = 2; this.fitAll(); this.loadPhases(!REDUCED); this.initLinked();
   }
   bind() {
     bindSlider(this.sec, "s-r", v => { this.rounds = B_ROUNDS[v]; this.settingChanged(); this.prep(); this.loadPhases(true); }, v => B_ROUNDS[v]);
@@ -2046,7 +2507,7 @@ class XGBChapter extends BoostChap {
       card5: { kicker: "Regularisation at work", title: "Error by number of rounds", body: "The grey line is plain gradient boosting (λ = 0, γ = 0) with the same depth and learning rate, for comparison.", html: `<canvas class="c-card" aria-label="Training and validation error by boosting round, with plain boosting for comparison"></canvas>` },
       card6: { kicker: "What is and isn't here", title: "XGBoost's maths, not the library", html: `<ul class="bul"><li><b>Implemented here:</b> the regularised objective, second-order gain for every split, leaf weights −G/(H+λ), pruning splits whose gain is below γ, and the learning rate.</li><li><b>Not implemented:</b> the library's speed tricks (histograms, parallel and out-of-core computation), missing-value handling, row and column subsampling. They change speed and robustness more than the core maths.</li><li><b>Why second order:</b> for squared error the hessian is 1 for every house, so the gain reduces to a regularised variance reduction. For log loss the hessians p(1 − p) differ by row, and the same formulas apply.</li><li><b>Honest note:</b> the real library could not be installed where this page was built, so its results are not compared here; the notebook has an optional cell that runs it.</li></ul>` },
     });
-    this.initHouse(D); this.rounds = 100; this.lr = 0.1; this.depth = 4; this.lam = 10; this.gam = 1e6; this.fitAll(); this.loadPhases(!REDUCED);
+    this.initHouse(D); this.rounds = 100; this.lr = 0.1; this.depth = 4; this.lam = 10; this.gam = 1e6; this.fitAll(); this.loadPhases(!REDUCED); this.initLinked();
   }
   bind() {
     bindSlider(this.sec, "s-r", v => { this.rounds = B_ROUNDS[v]; this.settingChanged(); this.prep(); this.loadPhases(true); }, v => B_ROUNDS[v]);
@@ -2084,6 +2545,178 @@ class XGBChapter extends BoostChap {
   }
   redrawCards() { if (!this.plain) return; const L = v => Math.log10(v + 1); this.curveCard([{ name: "Plain boosting, validation", pts: this.plain.hist.map(h => [L(h.m), h.va]), col: C.faint, dash: [2, 3] }]); }
 }
+
+// ---------- 05 and 06 Linked views: the city's price terrain in 3D, the curve, and how one estimate is built ----------
+// Shared by gradient boosting and XGBoost (both are BoostChap), so each chapter gets the same three views of its own model.
+BoostChap.prototype.initLinked = function () {
+  const ch = this, B = C, KM = 25, Z0 = 1200, Z1 = 9200, HZ = 0.78, RS = 0.625, NR = Math.round(KM / RS), NS = 36;
+  const zH = v => clamp01((v - Z0) / (Z1 - Z0)) * HZ, tone = v => rampAt((v - Z0) / (Z1 - Z0));
+  let HP = null;
+  // HP[i][m]: the model's estimate for sale i after m rounds (the running sum of the trees)
+  const prep = () => { const M = ch.model, T = M.trees.length; HP = ch.P.map(p => { const a = new Float64Array(T + 1); a[0] = M.base; for (let k = 1; k <= T; k++) a[k] = a[k - 1] + M.lr * M.trees[k - 1].predict([p.x]); return a; }); };
+  prep();
+  const predAt = (i, m) => { const a = HP[i], lo = Math.min(a.length - 1, Math.floor(m)), hi = Math.min(a.length - 1, lo + 1), t = m - Math.floor(m); return a[lo] * (1 - t) + a[hi] * t; };
+  const curveVal = (d, m) => { const G = ch.G, lo = Math.min(G.length - 1, Math.floor(m)), hi = Math.min(G.length - 1, lo + 1), t = m - Math.floor(m), i = Math.max(0, Math.min(ch.grid.length - 1, Math.round((d - 0.5) / 0.1))); return G[lo][i] * (1 - t) + G[hi][i] * t; };
+  // the data records distance only; each sale gets a fixed, arbitrary direction so the city can be drawn
+  const ang = ch.P.map(p => { const r = mulberry32(911 + p.id); return p.id * 2.399963 + (r() - 0.5) * 0.5; });
+  const shown = p => p.split !== "test" || ch.revealed;
+  const pick = () => { let best = ch.S.val[0], bd = 99; for (const p of ch.S.val) { const d = Math.abs(p.x - 2.6); if (d < bd) { bd = d; best = p; } } return best.id; };
+  const st = this.LS = new LinkedState({ sel: pick(), hov: null, m: ch.rounds });
+
+  // ----- A: the city in 3D. Towers = actual prices; the ground = the model's estimate -----
+  const cam = new Orbit3D({ yaw: -0.5, pitch: 0.6, zc: 0.24, bounds: [[-1.04, 1.04], [-1.04, 1.04], [0, 0.78]], pad: [4, 4, 22, 10] });
+  let roofs = [];
+  const view3d = {
+    kicker: "In 3D", tag: "towers = actual · ground = model", span: true, cam,
+    aria: "A three-dimensional city. Each house sale is a tower whose height is its actual price per square metre; the ground is the model's estimate at that distance from the centre",
+    draw(ctx, w, h, V, api) {
+      cam.frame(w, h); const m = V.m, items = [];
+      // sea level: a faint disc
+      ctx.beginPath(); for (let j = 0; j <= 72; j++) { const a = j / 72 * Math.PI * 2, s = cam.p(Math.cos(a) * 1.04, Math.sin(a) * 1.04, 0); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); }
+      ctx.fillStyle = rgba(mix(B.panel, B.ink, 0.05)); ctx.fill(); ctx.strokeStyle = rgba(B.line); ctx.lineWidth = 1; ctx.stroke();
+      // the terrain: one flat terrace per ring of distance, at the model's estimate for that ring
+      const ringV = [], ringZ = []; for (let k = 0; k < NR; k++) { const v = curveVal((k + 0.5) * RS, m); ringV.push(v); ringZ.push(zH(v)); }
+      for (let k = 0; k < NR; k++) {
+        const r0 = k * RS / KM, r1 = (k + 1) * RS / KM, z = ringZ[k], col = tone(ringV[k]), top = mix(B.panel, col, 0.78), zn = k + 1 < NR ? ringZ[k + 1] : 0;
+        for (let j = 0; j < NS; j++) {
+          const a0 = j / NS * Math.PI * 2, a1 = (j + 1) / NS * Math.PI * 2, c0 = Math.cos(a0), s0 = Math.sin(a0), c1 = Math.cos(a1), s1 = Math.sin(a1);
+          items.push(k === 0 ? poly3(cam, [[0, 0, z], [r1 * c0, r1 * s0, z], [r1 * c1, r1 * s1, z]], top) : poly3(cam, [[r0 * c0, r0 * s0, z], [r1 * c0, r1 * s0, z], [r1 * c1, r1 * s1, z], [r0 * c1, r0 * s1, z]], top));
+          if (Math.abs(z - zn) > 0.002) { const sg = z > zn ? 1 : -1, am = (a0 + a1) / 2; items.push(poly3(cam, [[r1 * c0, r1 * s0, z], [r1 * c1, r1 * s1, z], [r1 * c1, r1 * s1, zn], [r1 * c0, r1 * s0, zn]], cam.shade(mix(B.panel, col, 0.9), [Math.cos(am) * sg, Math.sin(am) * sg, 0], 0.42))); }
+        }
+      }
+      // towers: the part that rises above the model's ground means the model is too low there
+      roofs = []; const hs = 0.0165, ghosts = [];
+      for (const p of ch.P) {
+        if (!shown(p)) continue;
+        const r = p.x / KM, cx = Math.cos(ang[p.id]) * r, cy = Math.sin(ang[p.id]) * r, top = zH(p.y), g = ringZ[Math.min(NR - 1, Math.floor(p.x / RS))], col = tone(p.y);
+        if (top > g + 0.001) {
+          const P1 = [cx - hs, cy - hs], P2 = [cx + hs, cy - hs], P3 = [cx + hs, cy + hs], P4 = [cx - hs, cy + hs], at = (q, z) => [q[0], q[1], z];
+          const val = p.split !== "train", o = n => ({ cull: true, stroke: val ? mix(cam.shade(col, n, 0.5), B.ink, 0.55) : undefined, lw: val ? 0.9 : 0.6 });
+          for (const [a, b, n] of [[P1, P2, [0, -1, 0]], [P2, P3, [1, 0, 0]], [P3, P4, [0, 1, 0]], [P4, P1, [-1, 0, 0]]]) items.push(poly3(cam, [at(a, g), at(b, g), at(b, top), at(a, top)], cam.shade(col, n, 0.5), o(n)));
+          items.push(poly3(cam, [at(P1, top), at(P2, top), at(P3, top), at(P4, top)], cam.shade(mix(col, [255, 255, 255], 0.18), [0, 0, 1], 0.5), { ...o([0, 0, 1]), bias: 0.002 }));
+        } else ghosts.push({ p, cx, cy, top, g, col });
+        const s = cam.p(cx, cy, Math.max(top, g)); roofs.push({ id: p.id, x: s[0], y: s[1] });
+      }
+      paint3(ctx, items);
+      // sales the model over-prices sit below its ground: drawn as x-ray ghosts
+      for (const q of ghosts) {
+        const a = cam.p(q.cx - hs, q.cy - hs, q.top), b = cam.p(q.cx + hs, q.cy - hs, q.top), c = cam.p(q.cx + hs, q.cy + hs, q.top), d = cam.p(q.cx - hs, q.cy + hs, q.top), gtop = cam.p(q.cx, q.cy, q.g), mid = cam.p(q.cx, q.cy, q.top);
+        ctx.strokeStyle = rgba(B.ink, 0.3); ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(gtop[0], gtop[1]); ctx.lineTo(mid[0], mid[1]); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(d[0], d[1]); ctx.closePath(); ctx.fillStyle = rgba(q.col, 0.35); ctx.fill(); ctx.strokeStyle = rgba(q.col, 0.8); ctx.stroke();
+      }
+      // distance rings, drawn on the terraces
+      for (const km of [5, 10, 15, 20]) {
+        const k = Math.min(NR - 1, Math.floor((km - 0.01) / RS)), z = ringZ[k] + 0.002, r = km / KM; ctx.strokeStyle = rgba(B.ink, 0.22); ctx.lineWidth = 1; ctx.beginPath();
+        for (let j = 0; j <= 72; j++) { const a = j / 72 * Math.PI * 2, s = cam.p(Math.cos(a) * r, Math.sin(a) * r, z); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); } ctx.stroke();
+        const s = cam.p(Math.cos(-1.9) * r, Math.sin(-1.9) * r, z); lkText(ctx, `${km} km`, s[0], s[1] + 12, { font: FONT(500, 10), col: B.ink, a: 0.75, align: "center" });
+      }
+      { const s = cam.p(0, 0, ringZ[0] + 0.02); lkText(ctx, "centre", s[0], s[1] - 8, { font: FONT(500, 10), col: B.ink, align: "center", a: 0.8 }); }
+      // height scale
+      { const ax = cam.p(1.12, 0.35, 0), bx = cam.p(1.12, 0.35, zH(9000)); ctx.strokeStyle = rgba(B.muted, 0.7); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax[0], ax[1]); ctx.lineTo(bx[0], bx[1]); ctx.stroke();
+        for (const v of [2000, 4000, 6000, 8000]) { const s = cam.p(1.12, 0.35, zH(v)); ctx.beginPath(); ctx.moveTo(s[0] - 3, s[1]); ctx.lineTo(s[0] + 3, s[1]); ctx.stroke(); lkText(ctx, `£${v / 1000}k`, s[0] + 6, s[1], { font: FONT(400, 9.5, true), base: "middle" }); }
+        lkText(ctx, "£ per m²", bx[0], bx[1] - 9, { font: FONT(400, 10), align: "center" }); }
+      lkText(ctx, "Direction from the centre is illustrative: the data records distance only.", 4, 10, { font: FONT(400, 9.5), col: B.faint });
+      // hover and selection
+      const hv = roofs.find(q => q.id === V.hov); if (hv && V.hov !== V.sel) { ctx.strokeStyle = rgba(B.ink, 0.8); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(hv.x, hv.y, 8, 0, 7); ctx.stroke(); }
+      const sp = ch.P[V.sel];
+      if (sp && shown(sp)) {
+        const r = sp.x / KM, cx = Math.cos(ang[sp.id]) * r, cy = Math.sin(ang[sp.id]) * r, top = zH(sp.y), g = ringZ[Math.min(NR - 1, Math.floor(sp.x / RS))], a = cam.p(cx, cy, top), b = cam.p(cx, cy, g), est = predAt(sp.id, m);
+        ctx.save(); ctx.shadowColor = rgba(B.ink, 0.6); ctx.shadowBlur = 6; ctx.strokeStyle = rgba(top > g ? B.accent : B.neg); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.restore();
+        glow(ctx, SP.acc, a[0], a[1], 20 * (1 + 0.5 * Math.max(0, 1 - api.selAge / 1.2)), 0.85);
+        ctx.strokeStyle = rgba(B.ink); ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(a[0], a[1], 9, 0, 7); ctx.stroke();
+        ctx.fillStyle = rgba(B.ink); ctx.beginPath(); ctx.arc(b[0], b[1], 2.4, 0, 7); ctx.fill();
+        const right = a[0] < w * 0.6; ctx.strokeStyle = rgba(B.ink, 0.6); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a[0] + (right ? 9 : -9), a[1] - 3); ctx.lineTo(a[0] + (right ? 28 : -28), a[1] - 24); ctx.stroke();
+        lkTag(ctx, `Sale ${sp.id + 1} · actual ${gbpm(sp.y)} · model ${gbpm(est)}`, a[0] + (right ? 28 : -28), a[1] - 24, { align: right ? "left" : "right", col: tone(sp.y), maxX: w });
+      }
+      return false;
+    },
+    hit(px, py) { let best = null, bd = 14 * 14; for (const q of roofs) { const d = (q.x - px) ** 2 + (q.y - py) ** 2; if (d < bd) { bd = d; best = q; } } return best ? { sel: best.id } : null; },
+  };
+
+  // ----- B: the same model as a curve: price against distance -----
+  let pts2 = [];
+  const viewCurve = {
+    kicker: "Price against distance", tag: "F after m rounds", h: [260, 220],
+    aria: "House prices per square metre against distance to the centre, with the boosted model's curve after the chosen number of rounds",
+    draw(ctx, w, h, V, api) {
+      const m = V.m, M = { l: 40, r: 8, t: 10, b: 24 }, iw = w - M.l - M.r, ih = h - M.t - M.b, X = d => M.l + d / KM * iw, Y = v => M.t + ih - (v - 1500) / 7500 * ih;
+      ctx.strokeStyle = rgba(B.line, 0.8); ctx.lineWidth = 1;
+      for (const v of [2000, 4000, 6000, 8000]) { ctx.beginPath(); ctx.moveTo(M.l, Y(v) + 0.5); ctx.lineTo(M.l + iw, Y(v) + 0.5); ctx.stroke(); lkText(ctx, `£${v / 1000}k`, M.l - 5, Y(v), { font: FONT(400, 9.5, true), align: "right", base: "middle" }); }
+      for (const d of [0, 5, 10, 15, 20, 25]) lkText(ctx, d, X(d), M.t + ih + 13, { font: FONT(400, 9.5, true), align: "center" });
+      lkText(ctx, "km from the centre", M.l + iw, h - 1, { font: FONT(400, 10), align: "right" });
+      pts2 = [];
+      for (const p of ch.P) { if (!shown(p)) continue; const x = X(p.x), y = Y(p.y); pts2.push({ id: p.id, x, y }); marker(ctx, x, y, -1, p.split, 2.3, p.split === "train" ? B.ink : B.c1, p.split === "train" ? 0.45 : 0.9); }
+      ctx.save(); ctx.lineWidth = 2.8; ctx.lineCap = "round"; ctx.shadowColor = rgba(B.ink, 0.3); ctx.shadowBlur = 6;
+      let prev = null; for (let d = 0.5; d <= 24.5 + 1e-9; d += 0.1) { const v = curveVal(d, m), q = [X(d), Y(v)]; if (prev) { ctx.strokeStyle = rgba(tone(v)); ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(q[0], q[1]); ctx.stroke(); } prev = q; }
+      ctx.restore();
+      const hv = pts2.find(q => q.id === V.hov); if (hv && V.hov !== V.sel) { ctx.strokeStyle = rgba(B.ink, 0.8); ctx.beginPath(); ctx.arc(hv.x, hv.y, 6, 0, 7); ctx.stroke(); }
+      const sp = ch.P[V.sel];
+      if (sp && shown(sp)) {
+        const est = predAt(sp.id, m), x = X(sp.x), ya = Y(sp.y), ye = Y(est);
+        ctx.setLineDash([2, 3]); ctx.strokeStyle = rgba(B.ink, 0.45); ctx.beginPath(); ctx.moveTo(x, M.t); ctx.lineTo(x, M.t + ih); ctx.stroke(); ctx.setLineDash([]);
+        ctx.strokeStyle = rgba(sp.y > est ? B.accent : B.neg); ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(x, ya); ctx.lineTo(x, ye); ctx.stroke();
+        glow(ctx, SP.acc, x, ya, 16, 0.8); marker(ctx, x, ya, -1, "train", 3.6, B.ink); ctx.fillStyle = rgba(tone(est)); ctx.beginPath(); ctx.arc(x, ye, 3.4, 0, 7); ctx.fill(); ctx.strokeStyle = rgba(B.panel); ctx.lineWidth = 1.2; ctx.stroke();
+        lkTag(ctx, `off by ${gbpm(Math.abs(sp.y - est))}`, x + (x < M.l + iw * 0.6 ? 10 : -10), (ya + ye) / 2, { align: x < M.l + iw * 0.6 ? "left" : "right", font: FONT(500, 10.5), col: sp.y > est ? B.accent : B.neg, maxX: w });
+      }
+      return false;
+    },
+    hit(px, py) { let best = null, bd = 10 * 10; for (const q of pts2) { const d = (q.x - px) ** 2 + (q.y - py) ** 2; if (d < bd) { bd = d; best = q; } } return best ? { sel: best.id } : null; },
+  };
+
+  // ----- C: the mechanics. One estimate, built as the average plus every tree's small correction -----
+  const viewFall = {
+    kicker: "How this estimate is built", tag: "F₀ + η·tree₁ + η·tree₂ + …", h: [280, 250],
+    aria: "A waterfall chart for the selected sale: the starting average, then the corrections added by each group of trees, ending at the model's estimate, with the actual price marked",
+    draw(ctx, w, h, V, api) {
+      const sp = ch.P[V.sel], m = V.m, a = HP[sp.id], T = a.length - 1, M = Math.min(T, m), full = Math.floor(M), frac = M - full;
+      const groups = [[1, 1], [2, 2], [3, 3], [4, 10], [11, 30], [31, 100], [101, 300]], rows = [{ lab: "Average (F₀)", from: null, to: a[0], kind: "base" }];
+      let run = a[0];
+      for (const [s, e] of groups) {
+        if (s > Math.ceil(M - 1e-9) || s > T) break; const e2 = Math.min(e, full); let add = 0;
+        if (e2 >= s) add += a[e2] - a[s - 1];
+        if (frac > 0 && full + 1 >= s && full + 1 <= e && full + 1 <= T) add += frac * (a[full + 1] - a[full]);
+        rows.push({ lab: s === e ? `Tree ${s}` : `Trees ${s}–${Math.min(e, Math.ceil(M))}`, from: run, to: run + add, kind: "step" }); run += add;
+      }
+      rows.push({ lab: "Estimate", from: null, to: run, kind: "est" });
+      const lw = w < 380 ? 70 : 84, top = 18, rh = Math.min(26, (h - top - 22) / rows.length), x0 = lw + 6, x1 = w - 52;
+      let lo = Math.min(sp.y, ...rows.map(r => r.to), ...rows.filter(r => r.from !== null).map(r => r.from)), hi = Math.max(sp.y, ...rows.map(r => r.to), ...rows.filter(r => r.from !== null).map(r => r.from));
+      const pad = Math.max(150, (hi - lo) * 0.12); lo = Math.max(0, lo - pad); hi += pad; const X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+      ctx.strokeStyle = rgba(B.line, 0.8); ctx.lineWidth = 1; const tk = niceTicks(lo, hi, 3);
+      for (const v of tk.ticks) { const x = Math.round(X(v)) + 0.5; ctx.beginPath(); ctx.moveTo(x, top - 4); ctx.lineTo(x, top + rows.length * rh); ctx.stroke(); lkText(ctx, gbpm(v), x, top + rows.length * rh + 13, { font: FONT(400, 9.5, true), align: "center" }); }
+      rows.forEach((r, i) => {
+        const y = top + i * rh, bh = Math.max(6, rh * 0.56), by = y + (rh - bh) / 2;
+        lkText(ctx, r.lab, lw, y + rh / 2, { font: FONT(r.kind === "step" ? 400 : 500, 10.5), col: r.kind === "step" ? B.muted : B.ink, align: "right", base: "middle" });
+        let xa, xb, col;
+        if (r.kind === "step") { xa = X(Math.min(r.from, r.to)); xb = X(Math.max(r.from, r.to)); col = r.to >= r.from ? B.accent : B.neg; }
+        else { xa = X(lo); xb = X(r.to); col = r.kind === "est" ? tone(r.to) : mix(B.panel, B.ink, 0.4); }
+        roundRect(ctx, xa, by, Math.max(2, xb - xa), bh, Math.min(4, bh / 2)); ctx.fillStyle = rgba(col, r.kind === "step" ? 0.9 : 1); ctx.fill();
+        if (r.kind === "step" && i + 1 < rows.length) { ctx.strokeStyle = rgba(B.ink, 0.35); ctx.setLineDash([2, 2]); ctx.beginPath(); ctx.moveTo(X(r.to), by + bh); ctx.lineTo(X(r.to), by + rh); ctx.stroke(); ctx.setLineDash([]); }
+        const txt = r.kind === "step" ? `${r.to >= r.from ? "+" : "−"}£${Math.round(Math.abs(r.to - r.from)).toLocaleString("en-GB")}` : gbpm(r.to);
+        lkText(ctx, txt, Math.max(xa, xb) + 5, y + rh / 2, { font: FONT(r.kind === "step" ? 400 : 500, 10, true), col: r.kind === "step" ? B.muted : B.ink, base: "middle" });
+      });
+      const xa = X(sp.y); ctx.setLineDash([4, 3]); ctx.strokeStyle = rgba(B.ink, 0.85); ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(xa, top - 6); ctx.lineTo(xa, top + rows.length * rh); ctx.stroke(); ctx.setLineDash([]);
+      lkText(ctx, `actual ${gbpm(sp.y)}`, Math.min(w - 4, Math.max(lw + 40, xa)), top - 8, { font: FONT(500, 10), col: B.ink, align: xa > w * 0.7 ? "right" : "center" });
+      return false;
+    },
+    hit() { return null; },
+  };
+
+  const caption = s => {
+    const p = ch.P[s.sel], m = Math.round(s.m), est = HP[p.id][Math.min(HP[p.id].length - 1, m)], base = ch.model.base, err = est - p.y;
+    return `<b>Sale ${p.id + 1}</b> (${SPLIT_NAME[p.split].toLowerCase()}, ${SPLIT_SEEN[p.split]}), ${p.x} km from the centre, sold for <b>${gbpm(p.y)}</b> per m². After ${m} round${m === 1 ? "" : "s"} the model says <b>${gbpm(est)}</b>: the average ${gbpm(base)} ${est - base >= 0 ? "plus" : "minus"} ${gbpm(Math.abs(est - base))} of corrections from ${m} small tree${m === 1 ? "" : "s"}. ${Math.abs(err) < 60 ? "That is almost exactly right: in 3D its roof sits on the ground." : err < 0 ? `It is ${gbpm(-err)} too low, so its tower pokes ${gbpm(-err)} above the model's ground.` : `It is ${gbpm(err)} too high, so its tower is buried under the model's ground.`}`;
+  };
+  this.LK = new LinkedPanel(this, {
+    kicker: "one model, three ways", title: "Watch the city's price terrain<br>rise out of the average.",
+    lead: "Each tower is a real sale in this fictional city, as tall as its price per square metre. The ground is the model's estimate. At round 0 the ground is flat at the average; every tree reshapes it a little. When the model is right, roofs sit on the ground.",
+    state: st, tween: ["m"],
+    scrub: { key: "m", label: "Rounds", toU: v => Math.log(v + 1) / Math.log(ch.rounds + 1), fromU: u => Math.pow(ch.rounds + 1, u) - 1, snap: v => Math.round(v), fmt: v => `${Math.round(v)} of ${ch.rounds}` },
+    play: { label: "Play rounds", dur: 9 },
+    cases: () => ch.S.val.slice().sort((a, b) => a.x - b.x).map(p => p.id),
+    views: [view3d, viewCurve, viewFall], caption,
+    onInvalidate: () => { prep(); st.set({ m: ch.rounds }, "chapter"); },
+  });
+  st.on((s, chg, src) => { if ("sel" in chg && src !== "chapter") ch.selectSale(ch.P[s.sel]); });
+};
 
 // ---------- 07 CatBoost-style: a categorical feature (neighbourhood), ordered target statistics, oblivious trees ----------
 const CAT_DEPTH = [2, 3, 4, 6], CAT_ROUNDS = [25, 50, 100, 200, 300];
