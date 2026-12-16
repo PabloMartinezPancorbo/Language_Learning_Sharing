@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Six live neural networks explained step by step: credit scoring, cat or dog, handwritten digits, house valuation, next-word prediction and sentence completion.">
-<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}</style>
+<style>html{-webkit-text-size-adjust:100%}body{margin:0}[hidden]{display:none!important}.h3d-card { margin-top: 16px; } .c-house3d { width: 100%; height: 420px; display: block; } @media (max-width: 760px) { .c-house3d { height: 340px; } }
+</style>
 <title>Neural Networks at Work</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1161,6 +1162,125 @@ const FIRST = ["Alex", "Jordan", "Sam", "Taylor", "Casey", "Riley", "Morgan", "J
 const LAST = ["Morgan", "Patel", "Okafor", "García", "Nowak", "Silva", "Chen", "Byrne", "Haddad", "Larsen", "Kowalski", "Mensah", "Ibarra", "Novak", "Reid", "Sato"];
 const STREETS = ["Mill Lane", "Station Road", "Church Street", "Park Avenue", "Victoria Road", "Elm Road", "Orchard Close", "Kings Road", "Meadow Way", "River View"];
 
+// ---------- The property in 3D: a lit model built from the five numbers the network reads ----------
+// Floor area sets the footprint, bedrooms the floors and windows, distance the neighbourhood (city block, terrace or
+// suburb), age the architectural style, condition the upkeep. Illustrative: the network only ever sees the five numbers.
+class Cam3 {
+  constructor() { this.yaw = -0.62; this.pitch = 0.5; this.D = 5.5; this.zc = 0.38; this.user = false; this.down = false; this.vel = 0; this.idle = 0; this.lastDrag = 0; }
+  frame(w, h, bounds, pad) {
+    this.ce = Math.cos(this.pitch); this.se = Math.sin(this.pitch); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; this.cx = 0; this.cy = 0; this.S = 1;
+    for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2; this.ca = Math.cos(a); this.sa = Math.sin(a); for (const x of bounds[0]) for (const y of bounds[1]) for (const z of bounds[2]) { const q = this.p(x, y, z); x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); } }
+    const iw = w - pad[0] - pad[1], ih = h - pad[2] - pad[3]; this.S = Math.min(iw / (x1 - x0), ih / (y1 - y0)); this.cx = pad[0] + iw / 2 - this.S * (x0 + x1) / 2; this.cy = pad[2] + ih / 2 - this.S * (y0 + y1) / 2;
+    this.ca = Math.cos(this.yaw); this.sa = Math.sin(this.yaw); this.V = [-this.sa * this.ce, -this.ca * this.ce, this.se];
+  }
+  p(x, y, z) { z -= this.zc; const x1 = x * this.ca - y * this.sa, y1 = x * this.sa + y * this.ca, up = y1 * this.se + z * this.ce, d = -y1 * this.ce + z * this.se, k = this.D / (this.D - d); return [this.cx + x1 * k * this.S, this.cy - up * k * this.S, d, k]; }
+  shade(col, n) { const L = [-0.42, -0.58, 0.7], m = Math.hypot(...L), l = Math.max(0, (n[0] * L[0] + n[1] * L[1] + n[2] * L[2]) / m); return col.map(c => Math.min(255, c * (0.55 + 0.45 * l) + 18 * l)); }
+  tick(dt) { if (this.down) return true; if (Math.abs(this.vel) > 1e-3) { this.yaw += this.vel; this.vel *= Math.pow(0.02, dt); return true; } if (this.user || this.idle > 40 || matchMedia("(prefers-reduced-motion: reduce)").matches) return false; this.idle += dt; this.yaw += dt * 0.3; return true; }
+  bind(cv, onChange) {
+    let px = 0, py = 0, id = null, moved = 0; cv.style.touchAction = "pan-y"; cv.style.cursor = "grab";
+    cv.addEventListener("pointerdown", e => { this.down = true; moved = 0; px = e.clientX; py = e.clientY; id = e.pointerId; this.vel = 0; });
+    cv.addEventListener("pointermove", e => { if (!this.down || e.pointerId !== id) return; const dx = e.clientX - px, dy = e.clientY - py; px = e.clientX; py = e.clientY; moved += Math.abs(dx) + Math.abs(dy); if (moved < 4) return;
+      this.user = true; try { cv.setPointerCapture(id); } catch (_) {} this.yaw += dx * 0.0085; this.vel = dx * 0.004; if (e.pointerType === "mouse") this.pitch = Math.max(0.15, Math.min(1.25, this.pitch + dy * 0.006)); onChange(); });
+    const up = () => { this.down = false; }; cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  }
+}
+const H3 = (() => {
+  const norm = (a, b, c) => { const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], L = Math.hypot(...n) || 1; return n.map(x => x / L); };
+  function face(S, pts, col, o = {}) {
+    const cam = S.cam, n = norm(pts[0], pts[1], pts[2]), dv = n[0] * cam.V[0] + n[1] * cam.V[1] + n[2] * cam.V[2], nn = dv < 0 ? n.map(x => -x) : n, s = pts.map(q => cam.p(q[0], q[1], q[2]));
+    let d = 0; for (const q of s) d += q[2]; S.items.push({ s, d: d / s.length + (o.bias || 0), fill: o.flat ? col : cam.shade(col, nn), stroke: o.stroke, lw: o.lw, a: o.a ?? 1 });
+  }
+  function box(S, x0, y0, z0, x1, y1, z1, col, o = {}) { const P = (x, y, z) => [x, y, z];
+    face(S, [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)], col, o); face(S, [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)], col, o);
+    face(S, [P(x1, y1, z0), P(x0, y1, z0), P(x0, y1, z1), P(x1, y1, z1)], col, o); face(S, [P(x0, y1, z0), P(x0, y0, z0), P(x0, y0, z1), P(x0, y1, z1)], col, o);
+    face(S, [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], o.top || col, o); }
+  // windows on one wall from (ax, ay) to (bx, by), rows × cols; glass glows unless the house is run-down
+  function wall(S, ax, ay, bx, by, z0, z1, cols, rows, glass, frame, o = {}) {
+    for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) {
+      if (o.door && r === 0 && c === Math.floor(cols / 2)) continue;
+      const u0 = (c + 0.22) / cols, u1 = (c + 0.78) / cols, h = (z1 - z0) / rows, za = z0 + r * h + h * 0.26, zb = z0 + r * h + h * (o.tall ? 0.86 : 0.76);
+      const P = u => [ax + (bx - ax) * u, ay + (by - ay) * u], A = P(u0), B = P(u1), boarded = o.board && (c * 3 + r * 5) % 7 === 1;
+      const lit = boarded ? [92, 70, 52] : ((c * 7 + r * 13) % 4 ? glass : mix(glass, [60, 70, 90], 0.6));
+      face(S, [[A[0], A[1], za], [B[0], B[1], za], [B[0], B[1], zb], [A[0], A[1], zb]], lit, { flat: true, bias: 0.004, stroke: frame, lw: 1.2 });
+    }
+  }
+  function gable(S, x0, y0, x1, y1, h, rh, wallC, roofC) { const cy = (y0 + y1) / 2, ov = 0.03, rz = h + rh;
+    face(S, [[x0, y0, 0], [x1, y0, 0], [x1, y0, h], [x0, y0, h]], wallC); face(S, [[x1, y1, 0], [x0, y1, 0], [x0, y1, h], [x1, y1, h]], wallC);
+    face(S, [[x1, y0, 0], [x1, y1, 0], [x1, y1, h], [x1, cy, rz], [x1, y0, h]], wallC); face(S, [[x0, y1, 0], [x0, y0, 0], [x0, y0, h], [x0, cy, rz], [x0, y1, h]], wallC);
+    face(S, [[x0 - ov, y0 - ov, h - 0.01], [x1 + ov, y0 - ov, h - 0.01], [x1 + ov, cy, rz], [x0 - ov, cy, rz]], roofC); face(S, [[x1 + ov, y1 + ov, h - 0.01], [x0 - ov, y1 + ov, h - 0.01], [x0 - ov, cy, rz], [x1 + ov, cy, rz]], roofC); }
+  function tree(S, x, y, s, autumn) { const cam = S.cam, base = cam.p(x, y, 0), top = cam.p(x, y, s * 1.3), cr = cam.p(x, y, s * 1.5);
+    S.items.push({ d: cr[2], draw: c => { c.strokeStyle = "rgb(110,82,58)"; c.lineWidth = Math.max(2, 14 * s * base[3]); c.lineCap = "round"; c.beginPath(); c.moveTo(base[0], base[1]); c.lineTo(top[0], top[1]); c.stroke();
+      const R = s * 0.72 * cam.S * cr[3], cols = autumn ? ["#d9b36a", "#a4783a", "#6b4a24"] : ["#9fd17a", "#4f9a48", "#2c6331"];
+      for (const [dx, dy, k] of [[-0.35, 0.1, 0.8], [0.35, 0.05, 0.85], [0, -0.3, 1]]) { const g = c.createRadialGradient(cr[0] + dx * R - R * 0.3, cr[1] + dy * R - R * 0.35, R * 0.1, cr[0] + dx * R, cr[1] + dy * R, R * k); g.addColorStop(0, cols[0]); g.addColorStop(0.6, cols[1]); g.addColorStop(1, cols[2]); c.fillStyle = g; c.beginPath(); c.arc(cr[0] + dx * R, cr[1] + dy * R, R * k, 0, 7); c.fill(); } } }); }
+  function paint(ctx, items) { items.sort((a, b) => a.d - b.d); for (const it of items) { if (it.draw) { it.draw(ctx); continue; } ctx.beginPath(); it.s.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1]))); ctx.closePath(); ctx.globalAlpha = it.a; ctx.fillStyle = rgba(it.fill); ctx.fill(); ctx.strokeStyle = it.stroke ? rgba(it.stroke) : rgba(it.fill); ctx.lineWidth = it.lw || 0.7; ctx.stroke(); } ctx.globalAlpha = 1; }
+  // the scene
+  function scene(ctx, cam, h) {
+    const S = { cam, items: [] }, area = h.area, beds = Math.round(h.beds), dist = h.dist, age = h.age, cond = Math.round(h.cond), q = (cond - 1) / 4;
+    const urban = dist < 2.5, suburb = dist >= 8, floors = beds <= 2 ? 1 : beds <= 4 ? 2 : 3, fh = 0.22;
+    const style = age < 15 ? "modern" : age > 75 ? "victorian" : "brick";
+    const grime = (c, k = 0.45) => mix(mix([150, 140, 125], c, 0.45 + 0.55 * q), [70, 66, 60], (1 - q) * k * 0.4);
+    const wallC = grime(style === "modern" ? [236, 236, 230] : style === "victorian" ? [178, 96, 72] : [196, 140, 108]);
+    const roofC = grime(style === "victorian" ? [70, 76, 88] : style === "modern" ? [120, 124, 130] : [112, 72, 62]);
+    const glass = DARK ? mix([255, 214, 140], [120, 130, 150], 1 - q) : mix([255, 232, 170], [150, 160, 175], (1 - q) * 0.8), frame = style === "modern" ? [40, 44, 52] : [236, 232, 222];
+    // ground: pavement in town, lawn in the suburbs (greener when the house is kept well)
+    const lawn = urban ? [176, 178, 184] : mix([150, 138, 90], [104, 168, 92], 0.35 + 0.65 * q);
+    { ctx.beginPath(); for (let j = 0; j <= 64; j++) { const a = j / 64 * Math.PI * 2, s = cam.p(Math.cos(a) * 1.02, Math.sin(a) * 1.02, 0); j ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]); } ctx.closePath();
+      const c = cam.p(0, 0, 0), g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], cam.S * 1.15); g.addColorStop(0, rgba(lawn)); g.addColorStop(1, rgba(lawn, 0.12)); ctx.fillStyle = g; ctx.fill();
+      const rd = [[-0.98, -0.62], [0.98, -0.62], [0.98, -0.46], [-0.98, -0.46]].map(p => cam.p(p[0], p[1], 0.001)); ctx.beginPath(); rd.forEach((s, i) => (i ? ctx.lineTo(s[0], s[1]) : ctx.moveTo(s[0], s[1]))); ctx.closePath(); ctx.fillStyle = "rgba(70,74,82,0.92)"; ctx.fill();
+      ctx.setLineDash([6, 6]); ctx.strokeStyle = "rgba(255,255,255,0.7)"; ctx.lineWidth = 1.2; const a = cam.p(-0.95, -0.54, 0.002), b = cam.p(0.95, -0.54, 0.002); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); ctx.setLineDash([]); }
+    // footprint from floor area (per floor), clamped to the plot
+    const perFloor = area / floors, side = Math.sqrt(perFloor) * 0.062, w = Math.min(1.0, side * 1.3), d = Math.min(0.68, side * 0.85), x0 = -w / 2, x1 = w / 2, y0 = -0.3, y1 = y0 + d, H = floors * fh;
+    if (style === "modern") {
+      box(S, x0, y0, 0, x1, y1, H, wallC, { top: mix(wallC, [80, 84, 90], 0.4) });
+      box(S, x0 - 0.02, y0 - 0.02, H, x1 + 0.02, y1 + 0.02, H + 0.025, mix(roofC, [40, 40, 44], 0.3));
+      wall(S, x0 + 0.01, y0 - 0.005, x1 - 0.01, y0 - 0.005, 0, H, Math.max(2, beds), floors, mix(glass, [120, 170, 210], 0.25), frame, { door: true, tall: true });
+      wall(S, x1 + 0.005, y0, x1 + 0.005, y1, 0, H, 2, floors, glass, frame); wall(S, x0 - 0.005, y1, x0 - 0.005, y0, 0, H, 2, floors, glass, frame);
+    } else {
+      gable(S, x0, y0, x1, y1, H, style === "victorian" ? 0.3 : 0.24, wallC, roofC);
+      wall(S, x0, y0 - 0.005, x1, y0 - 0.005, 0, H, Math.max(2, Math.min(5, beds)), floors, glass, frame, { door: true, board: cond <= 1, tall: style === "victorian" });
+      wall(S, x1 + 0.005, y0, x1 + 0.005, y1, 0, H, 2, floors, glass, frame, { board: cond <= 2 });
+      wall(S, x0 - 0.005, y1, x0 - 0.005, y0, 0, H, 2, floors, glass, frame, { board: cond <= 2 });
+      box(S, x1 - w * 0.24, y0 + d * 0.62, H + 0.08, x1 - w * 0.12, y0 + d * 0.78, H + (style === "victorian" ? 0.36 : 0.3), mix(wallC, [90, 50, 40], 0.4));
+      if (style === "victorian") box(S, x0 + w * 0.12, y0 + d * 0.2, H + 0.1, x0 + w * 0.22, y0 + d * 0.34, H + 0.34, mix(wallC, [90, 50, 40], 0.4));
+      if (style === "victorian") { box(S, -w * 0.18, y0 - 0.09, 0, w * 0.18, y0, fh * 0.9, wallC, { top: roofC }); wall(S, -w * 0.18, y0 - 0.095, w * 0.18, y0 - 0.095, 0, fh * 0.9, 2, 1, glass, frame, { tall: true }); }
+    }
+    // door
+    face(S, [[-0.04, y0 - 0.01, 0], [0.04, y0 - 0.01, 0], [0.04, y0 - 0.01, 0.17], [-0.04, y0 - 0.01, 0.17]], grime(style === "modern" ? [50, 54, 60] : [40, 70, 110]), { bias: 0.005 });
+    // the neighbourhood
+    if (urban) { const nb = mix([150, 156, 166], C.panel, 0.25); box(S, -0.98, 0.25, 0, -0.66, 0.64, 0.95, nb); wall(S, -0.98, 0.245, -0.66, 0.245, 0.05, 0.9, 3, 6, glass, [60, 64, 70]); box(S, 0.64, 0.3, 0, 0.98, 0.66, 0.75, mix([170, 166, 160], C.panel, 0.25)); wall(S, 0.64, 0.295, 0.98, 0.295, 0.05, 0.7, 3, 4, glass, [60, 64, 70]); }
+    else if (!suburb) { const n2 = grime([200, 160, 130]); const nw = Math.min(0.42, (0.98 - x1) - 0.03); if (nw > 0.12) { gable(S, x1 + 0.02, y0, x1 + 0.02 + nw, y1, H, 0.2, n2, roofC); wall(S, x1 + 0.02, y0 - 0.005, x1 + 0.02 + nw, y0 - 0.005, 0, H, 2, floors, glass, frame); gable(S, x0 - 0.02 - nw, y0, x0 - 0.02, y1, H, 0.2, mix(n2, [220, 214, 200], 0.4), roofC); wall(S, x0 - 0.02 - nw, y0 - 0.005, x0 - 0.02, y0 - 0.005, 0, H, 2, floors, glass, frame); } tree(S, 0.85, 0.5, 0.14, cond <= 2); }
+    else { tree(S, -0.75, 0.35, 0.2, cond <= 2); tree(S, 0.72, 0.42, 0.16, cond <= 2); tree(S, 0.8, -0.2, 0.12, cond <= 2); if (cond >= 4) for (let i = 0; i < 6; i++) box(S, x0 + i * w / 6, y0 - 0.16, 0, x0 + i * w / 6 + w / 9, y0 - 0.12, 0.05, [70, 130, 66]); }
+    paint(ctx, S.items);
+    return { top: cam.p(0, (y0 + y1) / 2, H + 0.42), sign: cam.p(0.9, -0.7, 0) };
+  }
+  return { scene };
+})();
+class House3D {
+  constructor(cv, ch) { this.cv = cv; this.ch = ch; this.cam = new Cam3(); this.key = ""; this.cam.bind(cv, () => { this.key = ""; }); themeListeners.push(() => { this.key = ""; }); this.resize(); }
+  resize() { this.E = fitCanvas(this.cv); this.key = ""; }
+  frame(dt) {
+    const a = this.ch.app; if (!a || !this.E || !this.E.w || this.cv.offsetParent === null) return;
+    const moving = this.cam.tick(dt), est = this.ch.priceOf(this.ch.outVal(this.ch.net, a.x)), key = JSON.stringify(a.raw) + "|" + Math.round(est) + "|" + a.price;
+    if (!moving && key === this.key) return; this.key = key;
+    const { ctx, w, h } = this.E, narrow = w < 560, w3 = narrow ? w : w * 0.58; ctx.clearRect(0, 0, w, h);
+    this.cam.frame(w3, h, [[-0.92, 0.92], [-0.92, 0.92], [0, 0.95]], [4, 4, narrow ? 40 : 34, narrow ? 44 : 4]);
+    const r = H3.scene(ctx, this.cam, a.raw);
+    // price tag over the roof, distance sign at the road
+    const tag = (x, y, s, col, txt) => { ctx.font = FONT(500, 12); const tw = ctx.measureText(s).width + 18; ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 12; ctx.beginPath(); ctx.roundRect(x - tw / 2, y - 13, tw, 26, 13); ctx.fillStyle = rgba(col); ctx.fill(); ctx.restore(); ctx.fillStyle = rgba(txt); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y + 0.5); };
+    let ty = Math.max(18, r.top[1]); if (Math.abs(r.top[0] - r.sign[0]) < 170 && Math.abs(ty - (r.sign[1] - 48)) < 30) ty = Math.max(16, r.sign[1] - 48 - 34); ctx.strokeStyle = rgba(C.ink, 0.5); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(r.top[0], ty + 13); ctx.lineTo(r.top[0], r.top[1] + 26); ctx.stroke();
+    tag(r.top[0], ty, `Network: ${gbpK(est)}`, C.accent, DARK ? [10, 20, 24] : [255, 255, 255]);
+    ctx.font = FONT(500, 10.5); const st = `Centre ${a.raw.dist.toFixed(1)} km`, sw = ctx.measureText(st).width + 14; ctx.fillStyle = rgba(C.ink, 0.6); ctx.fillRect(r.sign[0] - 1, r.sign[1] - 40, 2, 40); ctx.fillStyle = "rgb(34,120,70)"; ctx.beginPath(); ctx.roundRect(r.sign[0] - sw / 2, r.sign[1] - 58, sw, 20, 4); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(st, r.sign[0], r.sign[1] - 48);
+    // what each number does to the model
+    const F = HOUSE_FEATURES, raw = a.raw, lines = [["Floor area", F[0].fmt(raw.area), "size of the house"], ["Bedrooms", F[1].fmt(raw.beds), "floors and windows"], ["Distance", F[2].fmt(raw.dist), raw.dist < 2.5 ? "city centre" : raw.dist < 8 ? "terraced street" : "suburb"], ["Age", F[3].fmt(raw.age), raw.age < 15 ? "modern build" : raw.age > 75 ? "Victorian" : "brick, mid-century"], ["Condition", F[4].fmt(raw.cond), raw.cond <= 2 ? "needs work" : raw.cond >= 4 ? "well kept" : "average upkeep"]];
+    let x = narrow ? 14 : w3 + 24, y = narrow ? h - 0 : 34;
+    if (!narrow) { ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+      for (const [k, v, m] of lines) { ctx.font = FONT(400, 11); ctx.fillStyle = rgba(C.muted); ctx.fillText(k, x, y); ctx.font = FONT(500, 13); ctx.fillStyle = rgba(C.ink); ctx.fillText(v, x + 92, y); ctx.font = FONT(400, 11); ctx.fillStyle = rgba(C.faint); ctx.fillText(m, x + 92, y + 15); y += 40; }
+      ctx.font = FONT(500, 12); ctx.fillStyle = rgba(C.ink); ctx.fillText(a.y !== null ? `Sold for ${gbpK(a.price)} · network ${gbpK(est)}` : `Not sold yet · network ${gbpK(est)}`, x, y + 6);
+      ctx.font = FONT(400, 10.5); ctx.fillStyle = rgba(C.faint); ctx.fillText("Illustrative model: the network only sees the five numbers.", x, h - 12); }
+    else { ctx.font = FONT(400, 10.5); ctx.fillStyle = rgba(C.muted); ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; const t = lines.map(l => `${l[1]}`).join(" · "); ctx.fillText(t, 12, h - 28); ctx.fillStyle = rgba(C.faint); ctx.fillText(a.y !== null ? `Sold for ${gbpK(a.price)} · network ${gbpK(est)}` : `Not sold yet · network ${gbpK(est)}`, 12, h - 10); }
+  }
+}
+
 class MLPChapter {
   constructor(sec, cfg) {
     this.sec = sec; this.cfg = cfg; this.isHouse = cfg.kind === "house";
@@ -1180,7 +1300,7 @@ class MLPChapter {
     this.record();
     const r = mulberry32(21);
     for (let s = 1; s <= cfg.pretrain; s++) { mlpTrainBatch(this.net, cfg.train, cfg.lr, 16, r, this.out); this.steps++; if (s % 10 === 0) this.record(); }
-    this.netCv = this.q(".c-net"); this.whatCv = this.q(".c-what"); this.lossCv = this.q(".c-loss");
+    this.netCv = this.q(".c-net"); this.whatCv = this.q(".c-what"); this.lossCv = this.q(".c-loss"); if (this.isHouse) this.h3d = new House3D(this.q(".c-house3d"), this);
     this.dirtyWhat = true; this.dirtyLoss = true;
     themeListeners.push(() => { this.dirtyWhat = true; this.dirtyLoss = true; });
     this.nextPast();
@@ -1233,6 +1353,12 @@ class MLPChapter {
         <label class="ctl">η <select class="m-lr" aria-label="Learning rate">${[0.01, 0.03, 0.1, 0.3].map(v => `<option${v === this.lr ? " selected" : ""}>${v}</option>`).join("")}</select></label>
         <button type="button" class="m-reset">Reset weights</button>`)}
     </div>
+    ${H ? `<section class="card h3d-card">
+      <span class="cap-label">The property in 3D</span>
+      <h3>This house, built from its five numbers</h3>
+      <p>Floor area sets its size, bedrooms its floors and windows, distance its neighbourhood, age its style and condition its upkeep. Change a slider or pick another sale and the house changes with the network's estimate. Drag to turn it.</p>
+      <canvas class="c-house3d" aria-label="A three-dimensional house built from the property's floor area, bedrooms, distance to the centre, age and condition, with the network's estimated price"></canvas>
+    </section>` : ""}
     <div class="row2">
       <section class="card">
         <span class="cap-label">05 / What-if</span>
@@ -1535,7 +1661,7 @@ class MLPChapter {
       <div class="eq"><div>16 examples → forward → loss → backprop → average → w ← w − η·∂L/∂w</div><div><span class="l">update</span> <b>${this.steps.toLocaleString("en-GB")}</b> · <span class="l">η</span> ${this.lr}</div><div><span class="l">train loss</span> ${h.tl.toFixed(H ? 4 : 3)} · <span class="l">val loss</span> <b>${h.vl.toFixed(H ? 4 : 3)}</b> · ${H ? `<span class="l">val error</span> <b>±${gbpK(h.rmse)}</b>` : `<span class="l">val accuracy</span> <b>${Math.round(h.va * 100)}%</b>`}</div></div>`;
   }
   // ----- frame -----
-  resize() { this.N = fitCanvas(this.netCv); this.W = fitCanvas(this.whatCv); this.LS = fitCanvas(this.lossCv); this.layout(); this.dirtyWhat = true; this.dirtyLoss = true; }
+  resize() { this.N = fitCanvas(this.netCv); this.W = fitCanvas(this.whatCv); this.LS = fitCanvas(this.lossCv); if (this.h3d) this.h3d.resize(); this.layout(); this.dirtyWhat = true; this.dirtyLoss = true; }
   layout() {
     const w = this.N.w, h = this.N.h; this.narrow = w < 520;
     const padL = this.narrow ? 60 : 70, padR = this.narrow ? 62 : 90, padT = 44, padB = 40;
@@ -1545,6 +1671,7 @@ class MLPChapter {
     if (!this.spotX) this.spotX = this.POS[0][0].x;
   }
   frame(dt) {
+    if (this.h3d) this.h3d.frame(dt);
     this.clock += dt;
     if (this.mode === "step") this.tp.tick(dt);
     else {
