@@ -26,7 +26,26 @@ const hira = t => String(t || '').replace(/[ァ-ヶ]/g, c => String.fromCharCode
 const loose = t => hira(t).replace(/んん/g, 'ん').replace(/ぢ/g, 'じ').replace(/づ/g, 'ず').replace(/([おこそとのほもよろをごぞどぼぽょ])[おー]/g, '$1う');
 
 // ---------- the deck
-function makeDeck({ kana, n5, n4 }) {
+// Finds a word in a sentence as a reader would: conjugated, and never as a piece of a longer word.
+const ENDS = { う: 'わいえおっう', く: 'かきけこいっく', ぐ: 'がぎげごいぐ', す: 'さしせそす', つ: 'たちてとっつ', ぬ: 'なにねのんぬ', ぶ: 'ばびべぼんぶ', む: 'まみめもんむ', る: 'らりれろっまてたなすよる', い: 'いくか' };
+function usedIn(w) {
+  const bare = w.jp.replace(/～/g, ''), last = bare.slice(-1), stem = bare.slice(0, -1), han = '一-龯々', sounds = w.readings.map(r => hira(r.replace(/～/g, '')));
+  if (w.jp[0] === '～') { const re = new RegExp('[一二三四五六七八九十百千何]' + bare); return l => re.test(l.s) }
+  if (w.jp.slice(-1) === '～' || w.jp === 'では' || w.jp === 'ない') return () => false; // these are mostly pieces of grammar
+  if (![...bare].some(isHan)) {
+    const re = /^[ァ-ヶー]+$/.test(bare) ? new RegExp('(^|[^ァ-ヶー])' + bare + '($|[^ァ-ヶー])') : bare.length < 4 ? new RegExp('(^|[、。はがもをに])' + bare + '($|です|[はがをに、。と]|[^ぁ-ん])') : null;
+    return l => re ? re.test(l.s) : l.s.includes(bare);
+  }
+  if (ENDS[last]) { const re = new RegExp('(^|[^' + han + '])' + stem + '[' + ENDS[last] + ']'), heard = k => sounds.some(r => [...ENDS[last]].some(x => k.includes(r.slice(0, -1) + x))); return l => re.test(l.s) && heard(hira(l.k)) }
+  const re = new RegExp('(^|[^' + han + '])' + bare + (bare.length === 1 ? '($|です|でし|[はがをにでもとのへや、。])' : '($|[^' + han + ']|[' + han + '](?![' + han + ']))')); return l => re.test(l.s) && sounds.some(r => hira(l.k).includes(r));
+}
+// Adds the words and kanji that the study tables don't have yet.
+function complete(d, lv, extra, both) {
+  if (!extra) return d; const words = new Set(both.flatMap(x => x.vocabulary.map(w => w.word))), kanji = new Set(both.flatMap(x => x.kanji.map(k => k.kanji)));
+  return { kanji: [...d.kanji, ...extra.kanji[lv].filter(k => !kanji.has(k[0])).map(([kanji, furi, meaning]) => ({ kanji, furi, meaning }))], vocabulary: [...d.vocabulary, ...extra.words[lv].filter(w => !words.has(w[0]) && !both.some(x => x.vocabulary.some(o => alike(o.meaning, w[2]) && split(o.furi || o.word).some(r => split(w[1] || w[0]).includes(r))))).map(([word, furi, meaning]) => ({ word, furi, meaning }))] };
+}
+function makeDeck({ kana, n5: a, n4: b, extra }) {
+  const n5 = complete(a, 'n5', extra, [a, b]), n4 = complete(b, 'n4', extra, [a, b]), hooks = extra ? extra.hooks : {};
   const cards = [], byId = {}, add = c => { if (!byId[c.id]) { byId[c.id] = c; cards.push(c) } return c };
   const all = [...kana.basic, ...kana.dakuten, ...kana.combo]; for (const k of ['hiragana', 'katakana']) for (const x of all) add({ id: 'k:' + x[k], type: 'kana', region: 'kana', jp: x[k], romaji: x.romaji, other: x[k === 'hiragana' ? 'katakana' : 'hiragana'], script: k, say: x[k] });
   const kanjiSet = new Set([...n5.kanji, ...n4.kanji].map(x => x.kanji)), seen = new Set();
@@ -36,13 +55,17 @@ function makeDeck({ kana, n5, n4 }) {
     const word = w => { left.delete(w); const readings = split(w.furi); out.push({ id: 'w:' + w.word, type: 'word', region, jp: w.word, readings: readings.length ? readings : [w.word], romaji: w.romaji, en: w.meaning, say: split(w.furi)[0] || w.word }) };
     const free = words.filter(w => ![...w.word].some(c => mine.has(c))); let given = 0;
     ks.forEach((k, i) => {
-      got.add(k.kanji); out.push({ id: 'c:' + k.kanji, type: 'kanji', region, jp: k.kanji, readings: (k.allReadings && k.allReadings.length ? k.allReadings : split(k.furi)).filter(r => r.length), romaji: k.romaji, en: k.meaning, examples: k.readingExamples || [], say: k.audioText || k.furi });
+      got.add(k.kanji); out.push({ id: 'c:' + k.kanji, type: 'kanji', region, jp: k.kanji, readings: (k.allReadings && k.allReadings.length ? k.allReadings : split(k.furi)).filter(r => r.length), romaji: k.romaji, en: k.meaning, examples: k.readingExamples || [], say: k.audioText || split(k.furi)[0], hook: hooks[k.kanji] });
       for (const w of words) if (left.has(w) && !free.includes(w) && [...w.word].every(c => !mine.has(c) || got.has(c))) word(w); // a word comes only after its kanji
       while (given < free.length * (i + 1) / ks.length) word(free[given++]);
-    }); out.forEach(add);
+    });
+    const lessons = extra ? extra.grammar[region] : []; lessons.forEach(([jp, en, s, kanaText, translation, wrong, hook, tone], i) => out.splice(Math.round((i + .6) * (out.length + lessons.length - i) / lessons.length), 0, { id: 'g:' + region + ':' + jp, type: 'grammar', region, jp, readings: [jp], en, sentence: s, kana: kanaText, translation, wrong: wrong.split(','), hook, tone, say: s.replace(/[[\]]/g, '') }));
+    out.forEach(add);
   }
-  const words = cards.filter(c => c.type === 'word');
-  for (const c of cards) { if (c.type === 'word') c.links = [...new Set([...c.jp])].filter(isHan).map(k => 'c:' + k).filter(i => byId[i]); else if (c.type === 'kanji') c.links = words.filter(w => w.jp.includes(c.jp)).map(w => w.id); else { const o = cards.find(x => x.type === 'kana' && x.jp === c.other); c.links = o ? [o.id] : [] } }
+  const words = cards.filter(c => c.type === 'word'), lines = cards.filter(c => c.type === 'grammar');
+  const pool = [...lines.map(l => ({ s: l.say, k: l.kana, t: l.translation, g: l.id })), ...(extra ? extra.sentences : []).map(([s, k, t]) => ({ s, k, t }))];
+  for (const w of words) { const twin = w.jp.slice(0, -1), row = 'えけげせてねべめれ', shared = byId['w:' + twin + ({ く: 'ける', む: 'める', ぶ: 'べる', つ: 'てる', る: 'れる' })[w.jp.slice(-1)]], other = shared && new RegExp(twin + '[' + row + ']'); w.seen = pool.filter(usedIn(w)).filter(l => !other || !other.test(l.s) || w.jp.slice(-1) === 'つ' && /立って/.test(l.s)).slice(0, 2) } // 並ぶ must not borrow a sentence with 並べる
+  for (const c of cards) { if (c.type === 'word') c.links = [...new Set([...c.jp])].filter(isHan).map(k => 'c:' + k).filter(i => byId[i]); else if (c.type === 'grammar') c.links = words.filter(w => w.seen && w.seen.some(x => x.s === c.say)).map(w => w.id); else if (c.type === 'kanji') c.links = words.filter(w => w.jp.includes(c.jp)).map(w => w.id); else { const o = cards.find(x => x.type === 'kana' && x.jp === c.other); c.links = o ? [o.id] : [] } }
   const stations = NAMES.map((n, i) => ({ i, ...n, region: null, cards: [] }));
   for (const r of REGIONS) { const pool = cards.filter(c => c.region === r.id), n = r.to - r.from + 1; for (let i = 0; i < n; i++) { const s = stations[r.from + i]; s.region = r.id; s.cards = pool.slice(Math.round(i * pool.length / n), Math.round((i + 1) * pool.length / n)).map(c => c.id); for (const id of s.cards) byId[id].station = s.i } }
   return { cards, byId, stations, regions: REGIONS };
@@ -62,13 +85,14 @@ function streak(p, day) { let n = 0, d = p.days[day] ? day : day - 1; while (p.d
 const due = (p, deck, day) => Object.entries(p.cards).filter(([id, c]) => deck.byId[id] && c[1] <= day).sort((a, b) => a[1][1] - b[1][1] || a[1][0] - b[1][0]).map(x => x[0]);
 const learned = (p, s) => s.cards.filter(id => p.cards[id]).length, gated = r => r.to;
 function here(p, deck) { // the station being worked on: 1 to 53, or 54 once Kyoto is reached
-  for (const r of deck.regions) { for (let i = r.from; i <= r.to; i++) if (learned(p, deck.stations[i]) < deck.stations[i].cards.length) return { station: i, region: r, gate: false }; if (!p.gates.includes(r.id)) return { station: r.to, region: r, gate: true } }
+  for (const r of deck.regions) { if (p.gates.includes(r.id)) continue; for (let i = r.from; i <= r.to; i++) if (learned(p, deck.stations[i]) < deck.stations[i].cards.length) return { station: i, region: r, gate: false }; return { station: r.to, region: r, gate: true } }
   return { station: 54, region: deck.regions[2], gate: false, done: true };
 }
 const nextCards = (p, deck, station) => { const s = deck.stations[station]; if (!s) return []; const n = s.region === 'kana' ? 7 : 5; return s.cards.filter(id => !p.cards[id]).slice(0, n) };
 const mastered = (p, s) => s.cards.length > 0 && s.cards.every(id => p.cards[id] && p.cards[id][0] >= KNOWN);
-function passGate(p, deck, regionId, day) { // cards never studied are marked half-known and come back over two weeks, to catch gaps
-  if (!p.gates.includes(regionId)) p.gates.push(regionId); let n = 0; for (const c of deck.cards) if (c.region === regionId && !p.cards[c.id]) { p.cards[c.id] = [3, day + 1 + n % 14, 0, 0]; n++ } return n;
+function passGate(p, deck, regionId, day) { // cards never studied are marked half-known and come back about 15 a day, to catch gaps
+  const days = Math.max(14, Math.ceil(deck.cards.filter(c => c.region === regionId && !p.cards[c.id]).length / 15));
+  if (!p.gates.includes(regionId)) p.gates.push(regionId); let n = 0; for (const c of deck.cards) if (c.region === regionId && !p.cards[c.id]) { p.cards[c.id] = [3, day + 1 + n % days, 0, 0]; n++ } return n;
 }
 
 // ---------- questions
@@ -87,7 +111,8 @@ function question(card, step, deck, { rnd = Math.random, voice = false, typing =
   const written = card.type !== 'kana' && [...card.jp].some(isHan); let kinds;
   if (card.type === 'kana') kinds = step < 2 ? ['sound'] : step < 3 ? ['sound', 'pick'] : typing ? ['type', 'pick'] : ['sound', 'pick']; else if (card.type === 'kanji') kinds = step < 2 ? ['mean'] : ['mean', 'pick', ...(typing && step >= 3 ? ['type'] : [])];
   else kinds = step < 1 ? ['mean'] : step < 2 ? ['mean', ...(written ? ['read'] : ['pick'])] : ['pick', ...(written ? ['read', ...(typing && step >= 3 ? ['type', 'type'] : [])] : ['mean'])];
-  if (voice && step >= 1) kinds.push('hear'); kind = kind || kinds[Math.floor(rnd() * kinds.length)]; const q = { id: card.id, kind, card };
+  if (card.type === 'grammar') kinds = step < 1 ? ['mean'] : ['gap']; else if (voice && step >= 1) kinds.push('hear'); kind = kind || kinds[Math.floor(rnd() * kinds.length)]; const q = { id: card.id, kind, card };
+  if (kind === 'gap') { const right = card.sentence.match(/\[(.+?)\]/)[1]; return { ...q, ask: 'Choose what fits', sentence: card.sentence.replace(/\[.+?\]/, '＿＿'), hint: card.translation, options: shuffle([right, ...card.wrong], rnd), right, jpOptions: true } }
   if (kind === 'sound') return { ...q, ask: 'How does this sound?', jp: card.jp, options: choices(card, deck, 'romaji', rnd), right: card.romaji };
   if (kind === 'mean') return { ...q, ask: 'What does this mean?', jp: card.jp, options: choices(card, deck, 'en', rnd), right: card.en };
   if (kind === 'read') return { ...q, ask: 'How do you read this?', jp: card.jp, options: choices(card, deck, 'read', rnd), right: card.readings[0] };
@@ -101,7 +126,7 @@ function check(q, given) {
 }
 function gateQuiz(deck, regionId, grammar, rnd = Math.random) { // 20 questions from the whole region
   const r = deck.regions.find(x => x.id === regionId), g = shuffle(grammar || [], rnd).slice(0, 4).map(x => ({ kind: 'grammar', ask: 'Choose what fits', sentence: x.q, options: x.opts, right: x.opts[x.ans], why: x.ex })), n = 20 - g.length, per = (r.to - r.from + 1) / n, qs = [], got = new Set();
-  for (let i = 0; i < n; i++) { const s = deck.stations[r.from + Math.min(r.to - r.from, Math.floor(i * per))], pool = s.cards.filter(id => !got.has(id)), id = pool[Math.floor(rnd() * pool.length)]; got.add(id); const c = deck.byId[id], written = [...c.jp].some(isHan); qs.push(question(c, 2, deck, { rnd, kind: c.type === 'kana' ? (i % 2 ? 'pick' : 'sound') : c.type === 'word' && written && i % 2 ? 'read' : i % 3 === 2 ? 'pick' : 'mean' })) }
+  for (let i = 0; i < n; i++) { const s = deck.stations[r.from + Math.min(r.to - r.from, Math.floor(i * per))], pool = s.cards.filter(id => !got.has(id)), id = pool[Math.floor(rnd() * pool.length)]; got.add(id); const c = deck.byId[id], written = [...c.jp].some(isHan); qs.push(question(c, 2, deck, { rnd, kind: c.type === 'grammar' ? 'gap' : c.type === 'kana' ? (i % 2 ? 'pick' : 'sound') : c.type === 'word' && written && i % 2 ? 'read' : i % 3 === 2 ? 'pick' : 'mean' })) }
   return shuffle([...qs, ...g], rnd);
 }
 

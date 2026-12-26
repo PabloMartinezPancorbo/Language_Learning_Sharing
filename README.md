@@ -8,6 +8,7 @@ Learn kana, then N5 and N4 words and kanji, on a 3D walk along the Tokaido, the 
 
 - `jlpt/engine.js`: cards, review dates, questions and tests. Cards come back after 1, 3, 7, 14, 30, 60 and 120 days.
 - `jlpt/journey.js` and `journey.css`: the home screen, study sessions, stamp book and navigation.
+- `jlpt/data.js`: the N5 and N4 words, kanji, grammar and memory hooks. Edit the notes in `jlpt/source`, then run `tools/build.py`.
 - `jlpt/world.js`: the 3D road, drawn with three.js (kept in `jlpt/vendor`).
 - The words, grammar, exams and games are in the HTML file. Edit a word there and the journey picks it up.
 
