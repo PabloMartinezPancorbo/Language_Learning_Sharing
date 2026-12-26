@@ -5,7 +5,7 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 | | N5 | N4 | N3 |
 | --- | --- | --- | --- |
 | Words | done | done | list ready (about 2,100) |
-| Example sentence for each word | 517 of 614 | 31 of 650 | to write |
+| Example sentence for each word | 515 of 614 | 28 of 651 | to write |
 | Kanji with a memory hook | done | done | list ready (367) |
 | Grammar with sentence, hook and politeness | done (50) | done (52) | to write |
 | Documents: notices, menus, emails, timetables, forms | to write | to write | to write |

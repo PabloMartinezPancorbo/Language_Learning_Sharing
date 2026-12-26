@@ -42,6 +42,6 @@ test('new cards never send a learner back to a part they passed', () => { const 
 
 test('example sentences really contain the word', () => {
   const at = (jp, s) => D.byId['w:' + jp].seen.some(x => x.s.includes(s));
-  assert.ok(!at('いつ', 'いつも')); assert.ok(at('いつ', 'いつ日本')); assert.ok(at('飲む', '飲')); assert.ok(at('着く', '着')); assert.ok(!at('着る', '着きました')); assert.ok(!at('白い', '面白')); assert.ok(!at('一日', '一月一日')); assert.ok(at('並ぶ', '並んで')); assert.ok(!at('並ぶ', '並べて')); assert.ok(!at('もう', '休もう'));
+  assert.ok(!at('いつ', 'いつも')); assert.ok(at('いつ', 'いつ日本')); assert.ok(at('飲む', '飲')); assert.ok(at('着く', '着')); assert.ok(!at('着る', '着きました')); assert.ok(!at('白い', '面白')); assert.ok(!at('一日', '一月一日')); assert.ok(at('並ぶ', '並んで')); assert.ok(!at('並ぶ', '並べて')); assert.ok(!at('もう', '休もう')); assert.ok(!at('休み', '休みましょう')); assert.ok(!at('終わり', '終わります')); assert.ok(!at('近く', '近いです')); assert.ok(D.byId['w:優しい'] && D.byId['w:易しい']); assert.ok(!D.byId['w:綺麗']);
   const n5 = D.cards.filter(c => c.type === 'word' && c.region === 'n5'); assert.ok(n5.filter(c => c.seen.length).length / n5.length > .8);
 });

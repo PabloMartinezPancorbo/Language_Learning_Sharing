@@ -4,7 +4,7 @@ const I = { road: 'M12 21c5-5.5 7-8.6 7-11.5A7 7 0 0 0 5 9.5C5 12.4 7 15.500 12 
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`, plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const deck = J.makeDeck({ kana: kanaData, n5: n5Data, n4: n4Data, extra: window.JLPT }), grammar = { kana: [], n5: grammarDrillData.n5, n4: grammarDrillData.n4 };
 let memory = null; const store = { get: () => { try { return localStorage.getItem(KEY) } catch { return memory } }, set: v => { memory = v; try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY) } catch { } } };
-let P = J.unpack(store.get() || '', deck), W = null, look = null, begun = !!P; P = P || J.fresh(); for (const g of P.gates) J.passGate(P, deck, g, J.dayOf()); // new cards in parts already passed join the reviews
+let P = J.unpack(store.get() || '', deck), W = null, look = null, begun = !!P; P = P || J.fresh(); { let added = 0; for (const g of P.gates) added += J.passGate(P, deck, g, J.dayOf()); if (added) store.set(J.pack(P)) } // new cards in parts already passed join the reviews
  const save = () => { begun = true; store.set(J.pack(P)) }, today = () => J.dayOf();
 
 // ---------- voice

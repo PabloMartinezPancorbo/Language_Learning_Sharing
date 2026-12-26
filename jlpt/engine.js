@@ -36,13 +36,15 @@ function usedIn(w) {
     const re = /^[ァ-ヶー]+$/.test(bare) ? new RegExp('(^|[^ァ-ヶー])' + bare + '($|[^ァ-ヶー])') : bare.length < 4 ? new RegExp('(^|[、。はがもをに])' + bare + '($|です|[はがをに、。と]|[^ぁ-ん])') : null;
     return l => re ? re.test(l.s) : l.s.includes(bare);
   }
-  if (ENDS[last]) { const re = new RegExp('(^|[^' + han + '])' + stem + '[' + ENDS[last] + ']'), heard = k => sounds.some(r => [...ENDS[last]].some(x => k.includes(r.slice(0, -1) + x))); return l => re.test(l.s) && heard(hira(l.k)) }
-  const re = new RegExp('(^|[^' + han + '])' + bare + (bare.length === 1 ? '($|です|でし|[はがをにでもとのへや、。])' : '($|[^' + han + ']|[' + han + '](?![' + han + ']))')); return l => re.test(l.s) && sounds.some(r => hira(l.k).includes(r));
+  if (ENDS[last] && w.jp !== '近く' && w.jp !== '遠く') { const re = new RegExp('(^|[^' + han + '])' + stem + '[' + ENDS[last] + ']'), heard = k => sounds.some(r => [...ENDS[last]].some(x => k.includes(r.slice(0, -1) + x))); return l => re.test(l.s) && heard(hira(l.k)) }
+  const re = new RegExp('(^|[^' + han + '])' + bare + (bare.length === 1 ? '($|です|でし|[はがをにでもとのへや、。])' : /[きぎしちにびみり]$/.test(bare) ? '($|です|でし|[はがをもとの、。])' : // 休み is a noun here, not the start of 休みます
+     '($|[^' + han + ']|[' + han + '](?![' + han + ']))')); return l => re.test(l.s) && sounds.some(r => hira(l.k).includes(r));
 }
+const variant = (a, b) => { const x = [...a].filter(isHan), y = [...b].filter(isHan); return !x.length || !y.length || x.some(c => y.includes(c)) }; // きれい and 綺麗, but not 易しい and 優しい
 // Adds the words and kanji that the study tables don't have yet.
 function complete(d, lv, extra, both) {
   if (!extra) return d; const words = new Set(both.flatMap(x => x.vocabulary.map(w => w.word))), kanji = new Set(both.flatMap(x => x.kanji.map(k => k.kanji)));
-  return { kanji: [...d.kanji, ...extra.kanji[lv].filter(k => !kanji.has(k[0])).map(([kanji, furi, meaning]) => ({ kanji, furi, meaning }))], vocabulary: [...d.vocabulary, ...extra.words[lv].filter(w => !words.has(w[0]) && !both.some(x => x.vocabulary.some(o => alike(o.meaning, w[2]) && split(o.furi || o.word).some(r => split(w[1] || w[0]).includes(r))))).map(([word, furi, meaning]) => ({ word, furi, meaning }))] };
+  return { kanji: [...d.kanji, ...extra.kanji[lv].filter(k => !kanji.has(k[0])).map(([kanji, furi, meaning]) => ({ kanji, furi, meaning }))], vocabulary: [...d.vocabulary, ...extra.words[lv].filter(w => !words.has(w[0]) && !both.some(x => x.vocabulary.some(o => alike(o.meaning, w[2]) && variant(o.word, w[0]) && split(o.furi || o.word).some(r => split(w[1] || w[0]).includes(r))))).map(([word, furi, meaning]) => ({ word, furi, meaning }))] };
 }
 function makeDeck({ kana, n5: a, n4: b, extra }) {
   const n5 = complete(a, 'n5', extra, [a, b]), n4 = complete(b, 'n4', extra, [a, b]), hooks = extra ? extra.hooks : {};
