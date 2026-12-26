@@ -14,4 +14,7 @@ Learn kana, N5 and N4 on a 3D walk along the Tokaido, the old road from Edo to K
 
 Progress is saved in the browser only. Settings has a backup you can copy.
 
+- `jlpt/visual.js`: kanji that come apart, word pictures and sentence tiles. `tools/strokes.py` builds the stroke files.
+- `jlpt/listen.js` and `jlpt/sheets.js`: listening practice and the exam-day cheat sheets.
+
 There is no build step. Run the checks with `node --test tests/*.test.js`.

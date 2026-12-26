@@ -6,3 +6,4 @@
 - **Grammar lessons, example sentences and memory hooks:** written for this app.
 
 There is no official JLPT word list. These levels are the usual estimates.
+- **Stroke drawings:** [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Coordinates were rounded and strokes grouped into parts. The files in `jlpt/strokes` are shared under the same licence.

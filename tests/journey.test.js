@@ -56,3 +56,10 @@ test('long vowels can be typed any usual way', () => { for (const [a, b] of [['k
 test('to build is not shown with a word for storeys', () => assert.ok(D.byId['w:建てる'].seen[0].s.includes('建てました')));
 
 test('skipping ahead never makes more than 15 reviews a day', () => { const p = J.fresh(); for (const r of ['kana', 'n5', 'n4']) J.passGate(p, D, r, 100); const n = {}; for (const c of Object.values(p.cards)) n[c[1]] = (n[c[1]] || 0) + 1; assert.ok(Math.max(...Object.values(n)) <= 15); assert.equal(n[100], undefined) });
+
+test('every kanji in the app has stroke drawings, and listening scenes are sound', () => {
+  const X = require('../jlpt/data.js'), all = {}; for (let i = 0; i < 16; i++) Object.assign(all, JSON.parse(fs.readFileSync(path.join(__dirname, `../jlpt/strokes/${i}.json`), 'utf8')));
+  for (const c of D.cards) if (c.type === 'kanji') { assert.ok(all[c.jp], c.jp); const n = all[c.jp].flatMap(u => u[1].map(s => s[0])).sort((a, b) => a - b); assert.deepEqual(n, n.map((_, i) => i), c.jp) }
+  for (const x of X.listening) { assert.equal(new Set(x.o).size, x.o.length, x.id); assert.ok(x.o[x.a] && x.why) } for (const c of D.cards) if (c.type === 'grammar') assert.ok(c.scene, c.jp);
+});
+test('a picture question has four different pictures to choose from', () => { const c = D.byId['w:学校']; const old = D.cards.map(x => [x, x.pic]); D.cards.forEach((x, i) => { if (x.type === 'word') x.pic = 'p' + i % 40 }); const q = J.question(c, 2, D, { kind: 'see' }); assert.equal(q.options.length, 4); assert.ok(J.check(q, c.jp)); old.forEach(([x, p]) => { x.pic = p }) });

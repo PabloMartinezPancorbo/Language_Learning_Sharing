@@ -47,6 +47,17 @@ for lv in LEVELS:
 out['sentences'] = [l.rstrip('\n').split('|') for lv in LEVELS for l in open(root / f'jlpt/source/sentences-{lv}.txt', encoding='utf-8') if l.strip()]
 bad = [x for x in out['sentences'] if len(x) not in (3, 4) or han.search(x[1])]; assert not bad, bad
 out['wordHooks'] = dict(l.rstrip('\n').split(' ', 1) for l in open(root / 'jlpt/source/hooks-words.txt', encoding='utf-8') if l.strip())
+out['pics'] = {}
+for l in open(root / 'jlpt/source/pictures.txt', encoding='utf-8'):
+    if l.strip(): e, w = l.rstrip('\n').split(' ', 1); out['pics'].update({x.strip(): e for x in w.split(',') if x.strip() not in out['pics']})
+out['picFix'] = dict((x.split(' ') + [''])[:2] for x in (root / 'jlpt/source/picture-fixes.txt').read_text(encoding='utf-8').split('\n') if x)
+out['parts'] = {l.split(' ')[0]: l.rstrip('\n').split(' ', 2)[1:] for l in open(root / 'jlpt/source/parts.txt', encoding='utf-8') if l.strip()}
+lv = None
+for l in open(root / 'jlpt/source/visuals.txt', encoding='utf-8'):
+    l = l.strip()
+    if l in LEVELS: lv, n = l, 0
+    elif l: out['grammar'][lv][n].append(l); n += 1
+out['listening'] = json.load(open(root / 'jlpt/source/listening.json', encoding='utf-8')); out['sheets'] = json.load(open(root / 'jlpt/source/sheets.json', encoding='utf-8'))
 out['scenes'] = json.load(open(root / 'jlpt/source/scenes.json', encoding='utf-8'))
 (root / 'jlpt/data.js').write_text('// Built by tools/build.py. Word levels: Jonathan Waller (CC BY). Kanji readings and meanings: KANJIDIC, EDRDG (CC BY-SA 4.0). See CREDITS.md.\n(function (g) { const d = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '; if (typeof module === "object") module.exports = d; else g.JLPT = d })(this);\n', encoding='utf-8')
 print({k: len(v) for k, v in out.items()})
