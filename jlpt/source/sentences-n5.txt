@@ -212,7 +212,7 @@
 八時間寝ました。|はちじかんねました。|I slept for eight hours.
 ビールを二本ください。|ビールをにほんください。|Two bottles of beer, please.
 一週間休みます。|いっしゅうかんやすみます。|I’ll take a week off.
-六か月日本語を勉強しました。|ろっかげつにほんごをべんきょうしました。|I studied Japanese for six months.
+六か月、日本語を勉強しました。|ろっかげつ、にほんごをべんきょうしました。|I studied Japanese for six months.
 りんごを四個買いました。|りんごをよんこかいました。|I bought four apples.
 家はここから百メートルです。|いえはここからひゃくメートルです。|My house is a hundred metres from here.
 肉を五百グラムください。|にくをごひゃくグラムください。|Five hundred grams of meat, please.
