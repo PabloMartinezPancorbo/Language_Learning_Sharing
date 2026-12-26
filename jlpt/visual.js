@@ -19,7 +19,7 @@ export function visuals({ deck, data, say, hasVoice, el, btn, calm, isHan, mix, 
   // ---------- one kanji: watch it, take it apart, build it, write it
   function kanji(ch, { play = true, tools = true, onBuilt } = {}) {
     const box = el('div', 'jv-kanji'), stage = el('div', 'jv-stage'), svg = s('svg', { viewBox: '0 0 109 109', role: 'img', 'aria-label': `${ch}, drawn stroke by stroke` }), row = el('div', 'jv-parts'), bar = el('div', 'jv-tools'), note = el('div', 'jv-note'); note.setAttribute('role', 'status'); stage.append(svg); box.append(stage, row, note, bar); let units = null, timer = [];
-    const stop = () => { timer.forEach(clearTimeout); timer = [] };
+    const stop = () => { timer.forEach(clearTimeout); timer = []; svg.onpointerdown = svg.onpointermove = svg.onpointerup = svg.onpointercancel = null; stage.classList.remove('writing') };
     const grid = () => { svg.innerHTML = ''; svg.append(s('path', { d: 'M54.5 4V105M4 54.5H105', class: 'jv-grid' })) };
     const known = u => u[0] && parts[u[0]];
     const drawAll = (animate = true) => { stop(); grid(); box.classList.remove('apart'); const gs = units.map((u, i) => { const g = s('g', { class: 'jv-unit', 'data-i': i, stroke: INK[i % INK.length] }); svg.append(g); return g }), list = units.flatMap((u, i) => u[1].map(([n, d]) => [n, d, i])).sort((a, b) => a[0] - b[0]); let at = 0; for (const [, d, i] of list) { const p = s('path', { d }); gs[i].append(p); if (animate && !calm) { const len = p.getTotalLength(), ms = 130 + len * 3.2; p.style.strokeDasharray = len; p.style.strokeDashoffset = len; p.style.opacity = 0; timer.push(setTimeout(() => { p.style.opacity = 1; p.style.transition = `stroke-dashoffset ${ms}ms ease-out`; p.style.strokeDashoffset = 0 }, at)); at += ms + 70 } } };
