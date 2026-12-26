@@ -5,7 +5,7 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 | | N5 | N4 | N3 |
 | --- | --- | --- | --- |
 | Words | 600 | 626 | 1,933 |
-| Words with an example sentence | all | all | 95 |
+| Words with an example sentence | all | all | 1341 |
 | Words with a memory hook | all | all | 1,332 |
 | Kanji with a memory hook | 103 | 210 | 326 |
 | Grammar with sentence, hook and politeness | 50 | 52 | 71 |
