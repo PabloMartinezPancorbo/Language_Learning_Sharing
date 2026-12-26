@@ -14,6 +14,7 @@ for (const [c, k] of Object.entries({ k: 'き', n: 'に', h: 'ひ', m: 'み', r:
 function toKana(text, done) {
   let s = String(text || '').toLowerCase().normalize('NFC').replace(/ā/g, 'aa').replace(/ī/g, 'ii').replace(/ū/g, 'uu').replace(/ē/g, 'ee').replace(/ō/g, 'ou').replace(/[\s'’]/g, m => m === ' ' || m === '\u3000' ? '' : "'"), out = '';
   while (s) {
+    if (!done && s === 'nn') { out += 'んn'; break } // the second n may start the next sound
     if (/^nn(?![aiueoy])/.test(s)) { out += 'ん'; s = s.slice(2); continue }
     if (/^n(?=[^aiueoyn'])/.test(s) || /^nn/.test(s) || (done && s === 'n')) { out += 'ん'; s = s.slice(1); continue } if (s.startsWith("n'")) { out += 'ん'; s = s.slice(2); continue }
     if (/^([bcdfghjkmpqrstwyz])\1/.test(s) || /^tch/.test(s)) { out += 'っ'; s = s.slice(1); continue }
@@ -22,7 +23,7 @@ function toKana(text, done) {
 }
 const hira = t => String(t || '').replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s'’。]/g, '');
 // ぢ and づ sound like じ and ず, and a long o may be typed as ou or oo.
-const loose = t => hira(t).replace(/ぢ/g, 'じ').replace(/づ/g, 'ず').replace(/([おこそとのほもよろをごぞどぼぽょ])[おー]/g, '$1う');
+const loose = t => hira(t).replace(/んん/g, 'ん').replace(/ぢ/g, 'じ').replace(/づ/g, 'ず').replace(/([おこそとのほもよろをごぞどぼぽょ])[おー]/g, '$1う');
 
 // ---------- the deck
 function makeDeck({ kana, n5, n4 }) {

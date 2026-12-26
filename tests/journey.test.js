@@ -20,3 +20,14 @@ test('the journey stops at each barrier until it is passed', () => { const p = J
 test('skipping ahead spreads the unseen cards over two weeks', () => { const p = J.fresh(), n = J.passGate(p, D, 'kana', 50); assert.equal(n, 208); const days = Object.values(p.cards).map(c => c[1]); assert.equal(Math.min(...days), 51); assert.equal(Math.max(...days), 64) });
 test('barrier quizzes have 20 fair questions', () => { const g = Array.from({ length: 9 }, (_, i) => ({ q: 'q' + i, opts: ['a', 'b', 'c', 'd'], ans: 1, ex: 'e' })); for (const r of ['kana', 'n5', 'n4']) { const q = J.gateQuiz(D, r, r === 'kana' ? [] : g, rnd); assert.equal(q.length, 20); assert.equal(new Set(q.filter(x => x.id).map(x => x.id)).size, r === 'kana' ? 20 : 16); assert.ok(q.every(x => x.options.length === 4 && x.options.includes(x.right))) } });
 test('a backup restores, and junk is refused', () => { const p = J.fresh(); J.answer(p, 'c:山', true, 100); J.earn(p, 40, 20000); p.gates.push('kana'); assert.deepEqual(J.unpack(J.pack(p), D), p); for (const x of ['', '{}', '[]', 'null', '{"v":1}']) assert.equal(J.unpack(x, D), null); const bad = J.unpack('{"v":1,"cards":{"<img>":[1,1,1,1],"c:山":["x",1,1,1]},"days":{},"gates":["zz"]}', D); assert.deepEqual([bad.cards, bad.gates], [{}, []]) });
+
+test('every word can be typed one letter at a time', () => {
+  const back = {}; for (const v of 'aiueo') for (const c of ['', ...'k s t n h m y r w g z d b p sh ch ts f j ky gy ny hy my ry by py'.split(' ')]) { const k = J.toKana(c + v); if (/^[ぁ-ん]+$/.test(k) && !back[k]) back[k] = c + v }
+  const type = r => { let s = ''; for (const c of r) s = J.toKana(s + c); return s };
+  assert.equal(type('mannaka'), 'まんなか'); assert.equal(type('konnichiha'), 'こんにちは');
+  let n = 0; for (const c of D.cards) for (const r of c.readings || []) {
+    let out = '', s = J.hira(r), ok = true, dbl = false; while (s) { const two = back[s.slice(0, 2)], one = two || back[s[0]]; if (s[0] === 'っ') { dbl = true; s = s.slice(1); continue } if (s[0] === 'ん') { out += /^ん[あいうえおやゆよ]/.test(s) ? "n'" : 'n'; s = s.slice(1); continue } if (!one) { ok = false; break } out += (dbl ? one[0] : '') + one; dbl = false; s = s.slice(two ? 2 : 1) }
+    if (!ok) continue; n++; for (const typed of [type(out), type(out.replace(/n$/, 'nn'))]) assert.ok(J.check({ typed: true, card: c }, typed), `${c.jp} ${r}: ${out} gave ${typed}`)
+  }
+  assert.ok(n > 400, String(n));
+});
