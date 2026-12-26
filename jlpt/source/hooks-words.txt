@@ -583,3 +583,604 @@
 マッチ “Match”, for lighting fires.
 スーツ “Suit”, always in the plural.
 ジャム “Jam”, for bread.
+猿 An animal (犭) with long, swinging arms: a monkey.
+騒ぎ A horse (馬) with a flea (虫): an uproar.
+酸素 Sour (酸) + element (素): oxygen.
+氏 The family name on a banner: Mr or Ms in the news.
+しかも “She, ka-mo-re!” There’s more: moreover.
+しきりに Like cutting (切り) again and again: constantly.
+刺激 A thorn (刺) that’s fierce (激): stimulation.
+沈む Water (氵) closes over it: sink.
+舌 A dry (干) thing from the mouth (口): a tongue.
+従う Go (彳) behind the leader: follow, obey.
+したがって It follows (従う) that…: therefore.
+じっと Hold still, not even a “jit”: patiently.
+児童 A child (児) + a child (童): schoolchildren.
+しばしば Said twice because it happens often.
+しまった Put away (しまう) and gone: oh no!
+占める A fortune-teller takes the seat: occupy.
+湿る Water (氵) under the sun (日): damp.
+霜 Rain (雨) looking at you (相) in white: frost.
+しゃべる Shovelling out words with a “shabel”: chat.
+銃 Metal (金) loaded full (充): a gun.
+周囲 Round (周) + surround (囲): surroundings.
+渋滞 Slow (渋) + stuck (滞): a traffic jam.
+順 A river (川) flowing by the head (頁): in order.
+賞 A shell (貝) under a grand roof: a prize.
+省略 Leave out (省) + in brief (略): omit.
+徐々に Go (彳) with time left over (余): little by little.
+尻 The body’s (尸) number nine (九): bottom.
+印 A hand pressing a seal: a mark.
+城 Earth (土) made (成) into walls: a castle.
+巣 Three chicks’ heads over a tree (木): a nest.
+酢 A wine jar (酉) made (作) sour: vinegar.
+推薦 Push (推) + offer up (薦): recommend.
+救う Request (求) answered with a hand (攵): rescue.
+すくなくとも Few (少なく) + even if (とも): at least.
+筋 Bamboo (竹) flesh (月) strength (力): muscle fibre.
+勧める Strength (力) pushing you on: recommend.
+ずっと One long “zuuu” without a break: all along.
+すっぱい Your face says “suppai!”: sour.
+すてき So nice you’d “steal” it: lovely.
+既に The meal is done and the head turned away: already.
+すなわち Equals sign in words: that is.
+墨 Black (黒) earth (土): ink.
+澄む Water (氵) you can see through as you climb (登): clear.
+清む Water (氵) turned blue (青): become clear.
+刷る A knife (刂) block over cloth (巾): print.
+鋭い Metal (金) with a keen edge: sharp.
+ずれる “Zoo-re-ru”: it slips out of line.
+姓 The woman (女) you’re born (生) to: a surname.
+税 Grain (禾) handed over with a smile (兑): tax.
+清潔 Pure (清) + spotless (潔): clean.
+製造 Make (製) + build (造): manufacture.
+贅沢 Extra (贅) + swamp of plenty (沢): luxury.
+咳 The mouth (口) shaking: a cough.
+あいにく Hateful (憎い) timing: unfortunately.
+遭う On the road (辶) you run into trouble: meet with.
+諦める Words (言) of an emperor (帝): give it up.
+飽きる Food (食) wrapped (包) round you: fed up.
+揚げる A hand (扌) lifts it out of hot oil: deep-fry.
+挙げる Hands held high: raise.
+預かる Someone’s head (頁) says “beforehand” (予): look after.
+預ける You hand it over beforehand (予): deposit.
+汗 Water (氵) on dry (干) skin: sweat.
+暖まる The sun (日) gets into you: warm up.
+暖める You bring the sun (日) in: warm it.
+辺り Along the road (辶): the area.
+あちこち あち (there) + こち (here): here and there.
+扱う A hand (扌) that reaches (及): handle.
+跡 A foot (足) has been here: a trace.
+穴 A roof (宀) split in two (八): a hole.
+油 Water (氵) with a reason (由): oil.
+脂 Flesh (月) that’s tasty (旨): fat.
+粗 Rice (米) not yet polished: rough, a flaw.
+嵐 Wind (風) over the mountain (山): a storm.
+あらゆる “A-ra, you-all!”: every single one.
+著す A person (者) under the grass (艹) cover: write a book.
+或 A spear guarding one place: a certain…
+あるいは ある (there is) another choice: or.
+泡 Water (氵) wrapped (包) round air: foam.
+慌てる The heart (忄) in the wilds (荒): panic.
+哀れ A mouth (口) inside mourning clothes (衣): pitiful.
+あんなに あ far + んなに (that much): to that extent.
+あんまり The casual あまり: not very.
+胃 A field (田) of food in the flesh (月): the stomach.
+勢い Strength (力) of a round ball rolling: momentum.
+いけない It can’t go (行けない): not allowed.
+泉 White (白) water (水): a spring.
+いずれ いず (which) time, sooner or later.
+板 Wood (木) you can turn over (反): a board.
+いたずら “Eat a zoo-ra!” What a prank.
+いただきます I receive (いただく) this food humbly: before a meal.
+至る An arrow landing in the ground: reach.
+いつでも いつ (when) + でも (even): any time.
+いつのまにか いつ (when) in what gap (間)? Before you know it.
+いつまでも いつ (when) + まで (until): for ever.
+稲 Grain (禾) in a hand: a rice plant.
+いらいら Prickly thorns (いら) twice: irritated.
+いらっしゃい The shop’s welcome, from いらっしゃる.
+岩 A mountain (山) of stone (石): rock.
+祝い Big brother (兄) at the altar (礻): a celebration.
+いわゆる 言わ (say) + ゆる: what people call.
+印刷 Mark (印) + print (刷): printing.
+印象 Mark (印) + image (象): an impression.
+うがい “Ooh, guy!” with water in your throat: gargle.
+兎 Long ears, a round body and a tail dot: a rabbit.
+宇宙 Two roofs (宀) over everything: the universe.
+討つ Words (言) and a measured (寸) blow: strike down.
+撃つ A hand (手) that fires: shoot.
+うっかり Your mind floats off (浮く): carelessly.
+訴える Words (言) against the wrong (斥): appeal, sue.
+うなる “Uuuu…” the dog says: growl.
+奪う A big (大) hand grabs the bird (隹): snatch.
+梅 A tree (木) blooming every (毎) February: plum.
+埋める Earth (土) over the village (里): bury.
+羨ましい A sheep (羊) and a drooling yawn (欠): envious.
+噂 Mouths (口) that respect (尊) nothing: a rumour.
+柄 The wooden (木) part you hold: a handle.
+永久 Long (永) + long time (久): permanent.
+影響 Shadow (影) + echo (響): influence.
+衛星 Guard (衛) + star (星): a satellite.
+栄養 Flourish (栄) + feed (養): nutrition.
+描く A hand (扌) in the seedlings (苗): draw.
+餌 Food (食) for the ears (耳)-up dog: feed.
+応援 Respond (応) + help (援): cheer on.
+応じる The heart (心) answers under a roof: respond.
+覆う The west (西) wind covers all it passes again (復): cover.
+丘 A flat-topped mound: a hill.
+沖 Water (氵) in the middle (中): offshore.
+奥 Rice (米) kept deep in the house: the back.
+贈る A shell (貝) added on top (曽): give a gift.
+幼い Tiny (幺) strength (力): very young.
+納める Threads (糸) taken inside (内): pay in.
+お喋り Leaves (葉) of words from the mouth (口): chatter.
+汚染 Dirty (汚) + dye (染): pollution.
+穏やか Grain (禾) and a calm heart (心): gentle.
+劣る Few (少) in strength (力): be inferior.
+鬼 A horned head on bent legs: a demon.
+帯 A cloth (巾) tied round the waist: a sash.
+溺れる Weak (弱) in the water (氵): drown.
+おめでとう A worthy, happy thing (めでたい): congratulations!
+およそ “Oh, yo, so…” give or take: about.
+及ぼす It reaches (及) further than you think: exert.
+卸す Off the wagon to the shops: sell wholesale.
+恩 The cause (因) held in your heart (心): a kindness owed.
+可 A nod from the mouth (口): allowed.
+蚊 An insect (虫) that says “bun” (文): a mosquito.
+課 Words (言) that bear fruit (果): a lesson, a section.
+貝 A shell with two feelers: once used as money.
+改善 Renew (改) + good (善): improve.
+飼う Food (食) from the master (司): keep an animal.
+替える Two husbands (夫夫) swap days (日): replace.
+換える The hand (扌) swaps it: exchange.
+香り Grain (禾) in the sun (日): a scent.
+輝く Light (光) from an army (軍): shine.
+罹る A net (罒) falls on your heart (忄): catch an illness.
+掻く The hand (扌) goes after a flea (虫): scratch.
+嗅ぐ The mouth (口) and the smell (臭): sniff.
+額 A guest’s (客) head (頁): forehead, a sum, a frame.
+隠す The hill (阝) keeps it out of sight: hide it.
+隠れる Behind the hill (阝): hide yourself.
+影 The scenery (景) in brush strokes (彡): a shadow.
+陰 The dark side of the hill (阝): shade.
+籠 Bamboo (竹) round a dragon (龍): a basket.
+囲む Walls (囗) round a well (井): surround.
+飾り Food (食) and cloth (布) laid out: decoration.
+賢い A hand and an eye on the shell (貝): wise.
+稼ぐ Grain (禾) for the house (家): earn.
+型 A shape cut (刂) from earth (土): a mould, a model.
+肩 A door (戸) of flesh (月): the shoulder.
+硬い Stone (石) again (更): hard.
+刀 A curved blade: a sword.
+がっかり Your shoulders drop with a “gak”: disappointed.
+かなり “Can Ari?” Quite a lot, yes: considerably.
+鐘 Metal (金) that rings for the child (童): a bell.
+株 A tree (木) stump, red (朱): a stock, a share.
+我慢 Self (我) + held back (慢): patience.
+雷 Rain (雨) over the field (田): thunder.
+かもしれない “Can’t even know (知れない)”: maybe.
+かゆい “Ka! You, eee!” Scratch it: itchy.
+殻 Struck open: a shell, a husk.
+刈る An X and a blade (刂): mow.
+河 Water (氵) that can (可) go anywhere: a big river.
+皮 A hand (又) peeling something: skin.
+革 A hide stretched out flat: leather.
+乾かす Give it to the sun: dry it.
+渇く Water (氵) all gone: get thirsty.
+缶 A jar with a lid: a can.
+勘 Very (甚) strong (力) feeling: a hunch.
+環境 Ring (環) + boundary (境): environment.
+乾燥 Dry (乾) + parched (燥): dryness.
+監督 Watch (監) + oversee (督): a director.
+器械 A vessel (器) + a device (械): an instrument.
+効く It mixes (交) with strength (力): it works.
+傷 A person (亻) hurt: a wound.
+きちんと Everything in its place with a “chin!”: properly.
+きつい “Kit’s” too small: tight.
+奇妙 Strange (奇) + odd (妙): peculiar.
+逆 The road (辶) turned upside down: reverse.
+旧 One line past the day (日): former, old.
+競技 Compete (競) + skill (技): a sport.
+嫌う A woman (女) turns away: hate.
+霧 Rain (雨) on duty (務) everywhere: fog.
+緊張 Tight (緊) + stretch (張): nervous.
+句 Words wrapped (勹) round a mouth (口): a phrase.
+臭い Your nose (自) is big (大) for this: smelly.
+鎖 Metal (金) links: a chain.
+腐る Meat (肉) left in the office (府): rot.
+癖 A sickness (疒) you can’t shake: a habit.
+管 Bamboo (竹) and an official (官): a pipe, control.
+ぐっすり Sinking deep into the pillow: sound asleep.
+汲む Water (氵) you reach (及) for: draw water.
+酌む A wine jar (酉) and a ladle (勺): pour a drink.
+悔しい The heart (忄) stings every (毎) time: bitter regret.
+狂う An animal (犭) king (王): go mad.
+咥える The mouth (口) holds it: grip in the mouth.
+詳しい Words (言) about the whole sheep (羊): detailed.
+訓 Words (言) flowing like a river (川): the native reading.
+軍 A cart (車) under cover: an army.
+郡 A lord’s (君) walled land (阝): a county.
+軍隊 Army (軍) + troop (隊): armed forces.
+訓練 Teach (訓) + knead (練): training.
+劇 A tiger and a pig fight with a sword (刂): drama!
+けち “Catch” him paying? Never: stingy.
+蹴る The foot (足) goes at it (就): kick.
+券 A knife (刀) cuts it in two halves: a ticket.
+健康 A built (建) person (亻) + ease (康): health.
+検査 Examine (検) + look into (査): inspection.
+検討 Examine (検) + discuss (討): consider.
+碁 That (其) game of stones (石): go.
+恋 A red-hot heart (心): love.
+濃い Water (氵) thick as farmland (農): strong, dark.
+硬貨 Hard (硬) + money (貨): coins.
+豪華 Grand (豪) + flowery (華): luxurious.
+攻撃 Attack (攻) + strike (撃): an assault.
+貢献 Tribute (貢) + offering (献): contribution.
+超える Run (走) when called (召): go beyond.
+氷 Water (水) with one frozen drop: ice.
+凍る Ice (冫) from the east (東): freeze.
+故郷 Old (故) + village (郷): home town.
+極 The tree’s (木) furthest tip: extremely.
+腰 Flesh (月) at the key point (要): the waist.
+胡椒 Two foreign plants: pepper.
+超す Run (走) past the mark: exceed.
+琴 Two kings (王王) listening now (今): a harp.
+異なる A field (田) shared (共) in different ways: differ.
+諺 Words (言) of a handsome old sage (彦): a proverb.
+粉 Rice (米) divided (分) finely: powder.
+こぼす You tip it over, “boss!”: spill.
+こぼれる It runs over by itself: overflow.
+ごめんなさい Beg for release (免): I’m sorry.
+これら これ (this) + ら (more): these.
+こんなに こ near + んなに (this much): this much.
+こんにちは “As for today (今日は)…”: hello.
+混乱 Mix (混) + disorder (乱): chaos.
+境 Earth (土) that ends (竟): a border.
+逆らう Go backwards (逆) on the road (辶): defy.
+盛り The dish (皿) piled to the top: at its peak.
+裂く A row (列) torn through the clothes (衣): rip.
+桜 A tree (木) with a woman (女) under falling petals: cherry.
+叫ぶ The mouth (口) twists open: shout.
+避ける The road (辶) round a bitter (辛) wall: avoid.
+刺さる A thorn and a blade (刂): it sticks in.
+刺す You push the blade (刂) in: stab.
+挿す The hand (扌) slips it in: insert.
+射す An arrow of light: shine in.
+誘う Words (言) from someone excellent (秀): invite.
+札 A thin wooden (木) tag: a note, a label.
+ざっと A quick “za!” over it: roughly.
+さっぱり Splash, and you’re fresh: refreshed.
+さて “Sa, te…” clap your hands: well now.
+砂漠 Sand (砂) + nothing there (漠): desert.
+豆 A pot on a stand: beans.
+丸 Nine (九) rolled up with a dot: a circle.
+まるで A full circle (丸): just like the real thing.
+密 A mountain (山) hidden under a roof: dense, secret.
+妙 A woman (女) with little (少) said: strange.
+診る Words (言) with the patient: examine.
+無 Everything burnt (灬): nothing.
+剥く A blade (刂) takes the skin off: peel.
+無視 Nothing (無) + look (視): ignore.
+寧ろ Lay your heart (心) under the roof: rather.
+蒸す Grass (艹) over fire (灬): steam.
+結ぶ Thread (糸) and luck (吉): tie.
+無駄 Nothing (無) + a pack horse (駄): waste.
+胸 Flesh (月) wrapped round the heart: the chest.
+芽 Grass (艹) with a tooth (牙): a bud.
+綿 Thread (糸) as white (白) cloth (巾): cotton.
+毛布 Fur (毛) + cloth (布): a blanket.
+燃える Fire (火), naturally (然): it burns.
+もしかすると もし (if) + か: possibly.
+もしも もし with extra worry: if ever.
+もったいない Too good to throw away: what a waste.
+尤も A dog that’s right: quite reasonable.
+基 That (其) on the earth (土): the base.
+素 White thread (糸) before dyeing: the raw element.
+基づく Stuck (付く) to the base (基): be based on.
+燃やす You set fire (火) to it: burn it.
+やがて Wait, and it comes: before long.
+訳す Words (言) measured (尺) into another tongue: translate.
+厄介 Misfortune (厄) steps in between (介): a nuisance.
+雇う A bird (隹) at the door (戸): take it on, hire.
+やや A half-hearted “yaa… yaa”: slightly.
+床 A tree (木) laid under the roof: a floor.
+愉快 Pleased (愉) + cheerful (快): delightful.
+譲る Words (言) that give way: yield, hand over.
+豊か A bean (豆) pot heaped high: abundant.
+茹でる Grass (艹) going in the pot: boil.
+酔う Wine (酉) times ninety (九十): drunk.
+汚す Muddy water (氵): make it dirty.
+嫁 A woman (女) come to the house (家): a bride.
+より Lean (寄り) towards the better: more than.
+よろしく “Treat me well (よろしい)”: best regards.
+陸 A hill (阝) above the water: land.
+率 A thread pulled from both sides: a rate, lead.
+量 A village’s (里) grain at dawn (旦): quantity.
+寮 A roof (宀) with lights burning late: a dormitory.
+輪 A cart’s (車) round part: a wheel, a ring.
+わがまま 我 (me) + まま (as I am): selfish.
+脇 Flesh (月) where three strengths (力) meet: the side.
+湧く Water (氵) with courage (勇): gush up.
+わざと A skill (技) used on purpose.
+僅か A person (亻) with very little clay: just a few.
+我々 我 twice: we.
+湾 Water (氵) bent like a bow (弓): a bay.
+椀 A wooden (木) bowl for soup.
+碗 A stone (石) bowl for rice: china.
+宛てる A name bent under the roof (宀): address to.
+異 A field (田) and shared (共) hands that differ: different.
+粋 Rice (米) polished ninety (九十) times: stylish.
+傷める A person (亻) hurt: damage.
+炒める Fire (火) and a little (少) oil: stir-fry.
+渦 Water (氵) that goes past (過) round and round: a whirlpool.
+埋まる The earth (土) covers it: be buried.
+縁 Threads (糸) that join people: a bond.
+尾 Fur (毛) at the end of the body (尸): a tail.
+驚き A horse (馬) rears up: surprise.
+織る Threads (糸) and a steady sound (音): weave.
+核 The tree’s (木) seed: a core, nuclear.
+駆ける A horse (馬) off the mark: gallop.
+賭ける A shell (貝) on this person (者): bet.
+狩り An animal (犭) and a guard (守): a hunt.
+癌 A sickness (疒) hard as a rocky mountain (嵒): cancer.
+季刊 Season (季) + publish (刊): a quarterly.
+築く Bamboo (竹) and wood (木) in hand: build up.
+丘陵 Hill (丘) + big mound (陵): rolling hills.
+菌 Grass (艹) growing in a closed box: germs.
+群 The lord’s (君) sheep (羊): a flock.
+刑 A blade (刂) by the frame: punishment.
+荒廃 Wild (荒) + abandoned (廃): ruin.
+興奮 Rise up (興) + stir (奮): excitement.
+個々 One solid piece (個), then another: each one.
+ことによると Depending (よる) on the thing (こと): possibly.
+策 A bamboo (竹) stick to point the way: a plan.
+攻める A craftsman’s (工) stick (攵): attack.
+善 A sheep (羊) and good words (口): goodness.
+専攻 Only (専) + attack (攻) one subject: a major.
+象 A trunk, a head, four legs: an elephant.
+そこで At that (そこ) point: so.
+そして そ (that) + して (doing): and then.
+そっくり Cut from the same block: the spitting image.
+そっと A soft “so…”: gently.
+袖 The clothes (衤) your arm grows from (由): a sleeve.
+そのうえ On top (上) of that: besides.
+そのうち Inside (うち) that time: before long.
+そのまま As it is (まま): don’t touch.
+蕎麦 The grass (艹) wheat (麦): buckwheat noodles.
+それぞれ それ, それ, one by one: each.
+それでも Even (でも) with that: still.
+それと That, and (と): also.
+それとも That or (とも)…: or?
+揃う Hands (扌) all lined up: be complete.
+揃える You line them up: arrange evenly.
+損 A hand (扌) loses the shells (貝): a loss.
+尊敬 Honour (尊) + respect (敬): respect.
+だが だ + が (but): however.
+宝 A jewel (玉) under the roof (宀): treasure.
+炊く Fire (火) and a hungry yawn (欠): cook rice.
+焚く A forest (林) over fire (火): burn wood.
+だけど だ + けど: but, though.
+ただ “Ta-da!” It’s free.
+只 A mouth (口) with two legs walking off paying nothing: free.
+唯 One bird (隹) with one mouth (口): only.
+叩く The mouth (口) of the door, and a fist: knock.
+畳む Fold it flat like a tatami (畳).
+だって “Datte!” The child’s “but, because!”
+たっぷり Full to the top: “tap” it and it spills.
+たとえ An example (例え) of the worst: even if.
+谷 Water parting between two slopes: a valley.
+たびたび Time (度) after time (度): often.
+玉 A king’s (王) dot: a jewel, a ball.
+弾 A bow’s (弓) single (単) shot: a bullet.
+騙す A horse (馬) that looks flat: deceive.
+たまらない You can’t store (溜まる) any more: unbearable.
+溜まる Water (氵) that stays (留): pile up.
+黙る A black (黒) dog (犬), silent: fall quiet.
+溜める You let the water (氵) stay (留): save up.
+ちゃんと Everything “chan!” in place: properly.
+ちょうだい Receive it on your head (頂戴): please give me.
+遂に To the end of the road (辶): finally.
+掴む The hand (扌) closes on it: grab.
+就く The capital (京) and its special (尤) posts: take a job.
+包み A baby wrapped in arms: a package.
+繋がる The thread (糸) reaches: be connected.
+繋ぐ You join the thread (糸): connect.
+繋げる You make the thread (糸) longer: link up.
+翼 Feathers (羽) that are different (異): a wing.
+つまり Packed down (詰まる) to the point: in short.
+詰める Words (言) and luck (吉) squeezed in: pack.
+釣 Metal (金) with a hook (勺): fishing.
+抵抗 Two hands (扌扌) pushing back: resistance.
+敵 A stick (攵) against the enemy.
+できれば If (ば) it can be done (できる).
+ですから The polite だから: therefore.
+鉄 Metal (金) you can’t lose (失): iron.
+徹底 Pierce (徹) + bottom (底): thorough.
+典型 Model book (典) + mould (型): typical.
+党 Big brother (兄) under one roof: a party.
+塔 Earth (土) stacked under grass (艹): a tower.
+銅貨 Copper (銅) + money (貨): a copper coin.
+どうしても However (どう) you do it: no matter what.
+どうぞよろしく Please (どうぞ) treat me well: nice to meet you.
+童謡 Child (童) + song (謡): a nursery rhyme.
+溶く Water (氵) takes it in (容): dissolve it.
+毒 Mother (母) says “don’t!”: poison.
+溶ける Water (氵) takes the shape (容): melt.
+どこか どこ (where) + か (some): somewhere.
+ところが At that very spot (所), but…: however.
+ところで On another spot (所): by the way.
+届く It reaches the house (尸): arrive.
+とにかく “To the core”, never mind the rest: anyway.
+泊める Let them dock (氵) for the night: put up.
+虎 A striped head on bent legs: a tiger.
+泥 Water (氵) you sink into like a nun’s (尼) robe: mud.
+とんでもない Way off the path (途): outrageous.
+どんなに How much (どんな) ever: however.
+なお Straight on (直) as before: still, further.
+仲 A person (亻) in the middle (中): relations.
+眺め The eyes (目) see an omen (兆) far off: a view.
+眺める The eyes (目) rest far away: gaze.
+殴る An open district (区) and a fist (殳): punch.
+無し Nothing (無) there: none.
+なぜなら なぜ (why)? Because…
+謎 Words (言) that get you lost (迷): a riddle.
+なにも なに (what) + も + not: nothing.
+鍋 Metal (金) that swirls: a pot.
+怠ける The heart (心) on its stand (台): laze about.
+波 Water’s (氵) skin (皮): a wave.
+涙 Water (氵) at the door (戸) of the eye: tears.
+悩む The heart (忄) with sparks in the head: worry.
+馴れる A horse (馬) flowing with you (川): be tame.
+縄 Threads (糸) twisted together: a rope.
+煮える The person (者) waits by the fire (灬): it’s cooked.
+握る The hand (扌) on the roof (屋): grip.
+にっこり The corners of the mouth go up: a sweet smile.
+煮る The person (者) over the fire (灬): simmer.
+布 A hand and a cloth (巾): fabric.
+濡らす Rain (雨) and water (氵) on it: make wet.
+鼠 Teeth, whiskers and a long tail: a mouse.
+軒 A cart (車) kept dry (干): the eaves.
+載せる A cart (車) with a load: put on, publish.
+覗く The eyes (見) of the one in charge (司): peek.
+伸ばす A person (亻) says stretch (申): stretch it.
+延ばす A long stride (廴): put off.
+延びる The stride (廴) gets longer: be extended.
+述べる Words set out along the road (辶): state.
+昇る The sun (日) goes up: rise.
+載る On the cart (車): be printed, be on.
+のんびり Stretch out (伸び) and yawn: carefree.
+はあ A long breath out: a sigh.
+灰 Fire (火) under a cliff, burnt out: ash.
+墓 Earth (土) where the sun sets (莫): a grave.
+博士 Ten (十) specialities + a scholar (士): a doctor of learning.
+量る The village (里) weighs its grain: weigh.
+測る Water (氵) and a rule (則): measure.
+掃く A hand (扌) and a broom (帚): sweep.
+吐く The mouth (口) onto the earth (土): vomit.
+激しい Water (氵) thrown at white (白) rock: violent.
+はさみ It pinches (挟む) between two blades: scissors.
+端 Stand (立) at the very edge.
+旗 A banner (方) that (其) waves: a flag.
+肌 Flesh (月) smooth as a table (几): skin.
+裸 The clothes (衤) come off the fruit (果): naked.
+畑 A field (田) cleared by fire (火).
+罰する A net (罒), words (言) and a blade (刂): punish.
+ばったり “Bat!” You run straight into them.
+離す The bird (隹) is taken from its nest: separate.
+離れる The bird (隹) flies off: leave.
+羽 Two feathers side by side.
+幅 A cloth (巾) as wide as a full field: width.
+省く Few (少) under the eye (目): leave out.
+針 Metal (金) with a point (十): a needle.
+範囲 Model (範) + enclose (囲): a range.
+灯 A fire (火) on a nail (丁): a lamp.
+比較 Compare (比) + carts crossing (較): comparison.
+膝 Flesh (月) where the leg bends: a knee.
+ぴったり Not a gap left: a perfect fit.
+独り An animal (犭) with one insect (虫): alone.
+批評 Two hands judge (批) + words (評): a review.
+秘密 Hidden grain (秘) + dense (密): a secret.
+微妙 Tiny (微) + odd (妙): subtle.
+紐 Thread (糸) you can twist: a string.
+秒 A tiny (少) grain (禾): a second.
+評価 Judge (評) + value (価): evaluation.
+瓶 A jar joined to a tile (瓦): a bottle.
+笛 Bamboo (竹) with a hole for breath (由): a flute.
+武器 Warrior (武) + tool (器): a weapon.
+拭く The hand (扌) in a set way (式): wipe.
+含む Now (今) it’s in the mouth (口): contain.
+含める You put it in the mouth (口): include.
+袋 Something in place of (代) clothes (衣): a bag.
+節 Bamboo (竹) joints: a knot, a season.
+防ぐ A hill (阝) on every side (方): prevent.
+再び One more layer on the frame: again.
+ぶつかる “Boots!” Bang into it.
+ぶつける You bang it into something.
+筆 Bamboo (竹) + brush (聿): a writing brush.
+ふと A thought floats up: suddenly.
+殖やす It multiplies when set straight (直): increase.
+振る The hand (扌) shakes: wave, shake.
+触れる The insect’s (虫) horn (角) brushes it: touch.
+塀 Earth (土) piled round the house: a wall.
+減らす You let the water (氵) out: reduce.
+減る The water (氵) goes down: decrease.
+棒 A wooden (木) pole offered up: a stick.
+包装 Wrap (包) + dress (装): packaging.
+吠える The mouth (口) of a dog (犬): bark.
+誇り Big (大) words (言): pride.
+埃 Earth (土) that flies about: dust.
+保証 Keep (保) + proof (証): a guarantee.
+仏 A person (亻) in the lotus pose (ム): the Buddha.
+骨 A joint over flesh (月): a bone.
+炎 Fire (火) on fire (火): a flame.
+頬 The side of the head (頁) you pinch: a cheek.
+ほぼ Hop, hop, nearly there: almost.
+堀 Earth (土) dug from a hole: a moat.
+濠 Water (氵) round a grand (豪) castle: a moat.
+ぼんやり Edges in the fog: vaguely.
+まあ A soft “well now…”.
+巻く A snake (己) coiled up: wind, roll.
+蒔く Grass (艹) at the right time (時): sow.
+撒く The hand (扌) scatters (散): sprinkle.
+幕 A cloth (巾) at sunset (莫): a curtain.
+孫 A child (子) at the end of the line (系): a grandchild.
+まさか You shake your head: that can’t be. Surely not!
+まさに Correct (正に), on the dot: exactly.
+混ざる Water (氵) and all sorts (昆) mix: be mixed.
+混じる It blends in with the water (氵): be mingled.
+ますます It increases (増す), and increases: more and more.
+混ぜる You stir the water (氵): mix.
+街 Go (行) past the shops in the middle: a street, a downtown.
+松 A public (公) tree (木) by the road: a pine.
+まとまる It gathers into one ball: come together.
+まとめる You gather it into one ball: put together.
+まぶしい The light hits your eyelids (まぶた): dazzling.
+柵 Wooden (木) posts in a row like books (冊): a fence.
+裂ける The clothes (衣) give way: split open.
+裁く A halberd over the clothes (衣): judge.
+磁器 Magnet stone (磁) + vessel (器): porcelain.
+脂肪 Fat (脂) + fat (肪): body fat.
+衆 Blood (血) of many people: the crowd.
+修飾 Polish (修) + decorate (飾): modify.
+振興 Shake (振) + raise (興): promote.
+擦る The hand (扌) and what you notice (察): rub.
+膳 Flesh (月) and good (善) food: a meal tray.
+禅 The altar (礻) and one single (単) thought: Zen.
+沿う Water (氵) keeps to its banks: run along.
+添う Water (氵) beside the heart: stay by.
+僧 A person (亻) with layers (曽) of robes: a monk.
+像 A person (亻) and an elephant (象): a statue, an image.
+捜査 Search (捜) + look into (査): a criminal investigation.
+操縦 Handle (操) + lengthwise (縦): steer, pilot.
+創造 Start (創) + build (造): creation.
+隊 A hill (阝) and pigs in line: a squad.
+盾 A cover over the eye (目): a shield.
+接ぐ The hand (扌) stands them together: join.
+継ぐ Thread (糸) and rice (米) carried on: inherit.
+摘む The hand (扌) picks the ripe one: pluck.
+露 Rain (雨) on the road (路): dew.
+と A door swings: when this, then that.
+棟 A tree (木) facing east (東): a building’s ridge.
+綴じる Threads (糸) through the pages: bind.
+並 Two in a row, alike: ordinary.
+馴らす You teach the horse (馬) to flow with you: tame.
+脳 Flesh (月) with sparks on top: the brain.
+臨む A watching eye (臣) over goods (品): face, attend.
+肺 Flesh (月) like a market (市) of air: lungs.
+諮る Words (言) for the next (次) step: consult.
+班 Two jewels (王) split by a blade: a small group.
+版 A flat block you turn over (反): an edition.
+碑 A stone (石) for the humble dead: a monument.
+票 The west (西) wind shows (示) a slip: a vote.
+振り The hand (扌) in motion: a pretence, a swing.
+保護 Keep (保) + guard (護): protection.
+保障 Keep (保) + barrier (障): security.
+補償 Patch (補) + pay back (償): compensation.
+ほっと “Ho…” the breath leaves you: relief.
+膜 Flesh (月) thin as dusk (莫): a membrane.
+股 Flesh (月) that forks: the crotch.
+捲る The hand (扌) rolls it (巻): turn the page.
+弱まる The two limp bows (弓) droop: weaken.
+弱める You loosen the bows (弓): weaken it.
+枠 A wooden (木) edge, nine (九) by ten (十): a frame.

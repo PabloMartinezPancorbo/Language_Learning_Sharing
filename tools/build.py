@@ -57,7 +57,23 @@ for l in open(root / 'jlpt/source/visuals.txt', encoding='utf-8'):
     l = l.strip()
     if l in LEVELS: lv, n = l, 0
     elif l: out['grammar'][lv][n].append(l); n += 1
-out['listening'] = json.load(open(root / 'jlpt/source/listening.json', encoding='utf-8')); out['sheets'] = json.load(open(root / 'jlpt/source/sheets.json', encoding='utf-8'))
+out['listening'] = json.load(open(root / 'jlpt/source/listening.json', encoding='utf-8'))
+for x in out['listening']:  # pictures are shown in a mixed order
+    if x['type'] == 'pic': import hashlib; r = x['o'][x['a']]; x['o'] = sorted(x['o'], key=lambda y: hashlib.md5((x['id'] + y).encode()).hexdigest()); x['a'] = x['o'].index(r)
+
+out['sheets'] = json.load(open(root / 'jlpt/source/sheets.json', encoding='utf-8'))
+def exam(path):  # the right answer is written first; the options are then put in a fixed, mixed order
+    import hashlib; secs, passage = [], ''
+    for l in open(path, encoding='utf-8'):
+        l = l.rstrip('\n')
+        if l.startswith('## '): name, how = l[3:].split('|'); secs[-1]['mondai'].append({'label': name.split(' ')[0] + ' — ' + name.split(' ', 1)[1], 'instruction': how, 'qs': []})
+        elif l.startswith('# '): secs.append({'label': l[2:], 'mondai': []})
+        elif l.startswith('> '): passage = re.sub(r'\s*／\s*|　(?=[①-⑨A-D※])|\s*(?=※)', '\n', l[2:]).replace('】　', '】\n') if l.startswith('> 【') else l[2:]
+        elif l:
+            q, o, why = l.split('|'); o = o.split(';'); right = o[0]; o.sort(key=lambda x: hashlib.md5((q + x).encode()).hexdigest())
+            secs[-1]['mondai'][-1]['qs'].append({'q': q, 'opts': o, 'ans': o.index(right), 'ex': why, **({'passage': passage} if passage else {})}); passage = ''
+    return secs
+out['examN3'] = exam(root / 'jlpt/source/exam-n3.txt'); out['examN4'] = exam(root / 'jlpt/source/exam-n4.txt')
 out['scenes'] = json.load(open(root / 'jlpt/source/scenes.json', encoding='utf-8'))
 (root / 'jlpt/data.js').write_text('// Built by tools/build.py. Word levels: Jonathan Waller (CC BY). Kanji readings and meanings: KANJIDIC, EDRDG (CC BY-SA 4.0). See CREDITS.md.\n(function (g) { const d = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '; if (typeof module === "object") module.exports = d; else g.JLPT = d })(this);\n', encoding='utf-8')
 print({k: len(v) for k, v in out.items()})

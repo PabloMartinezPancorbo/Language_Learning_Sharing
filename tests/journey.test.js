@@ -46,7 +46,7 @@ test('example sentences really contain the word', () => {
   const n5 = D.cards.filter(c => c.type === 'word' && c.region === 'n5'); assert.ok(n5.filter(c => c.seen.length).length / n5.length > .8);
 });
 
-test('every N5 and N4 word has a sentence and a memory hook', () => { for (const c of D.cards) if (c.type === 'word' && (c.region === 'n5' || c.region === 'n4')) { assert.ok(c.seen.length, c.jp); assert.ok(c.hook && !/undefined/.test(c.hook), c.jp) } });
+test('every word from N5 to N3 has a sentence and a memory hook', () => { for (const c of D.cards) if (c.type === 'word') { assert.ok(c.seen.length, c.jp); assert.ok(c.hook && !/undefined/.test(c.hook), c.jp) } });
 test('scenes have one right answer, and finished ones survive a backup', () => {
   const s = require('../jlpt/data.js').scenes; for (const d of s.docs) for (const q of d.qs) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a]) } for (const p of s.polite) assert.equal(new Set(p.say.map(x => x[0])).size, 3);
   const p = J.fresh(); p.scenes = ['d:menu']; assert.deepEqual(J.unpack(J.pack(p), D).scenes, ['d:menu']); delete p.scenes; assert.deepEqual(J.unpack(J.pack(p), D).scenes, []);
@@ -63,3 +63,5 @@ test('every kanji in the app has stroke drawings, and listening scenes are sound
   for (const x of X.listening) { assert.equal(new Set(x.o).size, x.o.length, x.id); assert.ok(x.o[x.a] && x.why) } for (const c of D.cards) if (c.type === 'grammar') assert.ok(c.scene, c.jp);
 });
 test('a picture question has four different pictures to choose from', () => { const c = D.byId['w:学校']; const old = D.cards.map(x => [x, x.pic]); D.cards.forEach((x, i) => { if (x.type === 'word') x.pic = 'p' + i % 40 }); const q = J.question(c, 2, D, { kind: 'see' }); assert.equal(q.options.length, 4); assert.ok(J.check(q, c.jp)); old.forEach(([x, p]) => { x.pic = p }) });
+
+for (const [name, n] of [['examN3', 74], ['examN4', 57]]) test(name + ' is sound', () => { const E = require('../jlpt/data.js')[name], q = E.flatMap(s => s.mondai).flatMap(m => m.qs); assert.equal(q.length, n); const spread = [0, 0, 0, 0]; for (const x of q) { assert.equal(new Set(x.opts).size, 4, x.q); assert.ok(x.opts[x.ans] && x.ex, x.q); spread[x.ans]++ } assert.ok(Math.min(...spread) > 6, spread.join()) });
