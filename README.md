@@ -21,4 +21,6 @@ Progress is saved in the browser only. Settings has a backup you can copy.
 
 - `jlpt/source/exam-n4.txt` and `exam-n3.txt`: the full mock exams. The right answer comes first in each line; `tools/build.py` mixes the options.
 
+- `jlpt/games.js`, `jlpt/exam.js` and `jlpt/play.js`: the eight games, the exam hall, and the sound and sparks they share. Their content is `jlpt/practice.json` and `jlpt/audio`, made by `tools/levelup.js`.
+
 There is no build step. Run the checks with `node --test tests/*.test.js`.

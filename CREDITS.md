@@ -7,3 +7,5 @@
 
 There is no official JLPT word list. These levels are the usual estimates.
 - **Stroke drawings:** [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Coordinates were rounded and strokes grouped into parts. The files in `jlpt/strokes` are shared under the same licence.
+- **Full papers A and B, drills, listening stories:** written with AI for Japanese Level Up, Pablo’s own app. They follow the JLPT’s format and are not official papers.
+- **Recorded voices:** made with ElevenLabs for Japanese Level Up.
