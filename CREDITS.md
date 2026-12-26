@@ -1,0 +1,8 @@
+# Credits
+
+- **Word levels and most word meanings:** Jonathan Waller's JLPT Resources (tanos.co.uk), [CC BY](https://creativecommons.org/licenses/by/3.0/), by way of [open-anki-jlpt-decks](https://github.com/jamsinclair/open-anki-jlpt-decks) (MIT, Jamie Sinclair). Entries were cleaned, shortened and merged.
+- **Kanji readings and meanings:** [KANJIDIC](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project), the Electronic Dictionary Research and Development Group, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), by way of [kanji-data](https://github.com/davidluzgouveia/kanji-data). Readings were trimmed to common ones and some meanings rewritten. The kanji entries in `jlpt/data.js` are shared under the same licence.
+- **3D drawing:** three.js (MIT).
+- **Grammar lessons, example sentences and memory hooks:** written for this app.
+
+There is no official JLPT word list. These levels are the usual estimates.
