@@ -4,22 +4,21 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 
 | | N5 | N4 | N3 |
 | --- | --- | --- | --- |
-| Words | done | done | list ready (about 2,100) |
-| Example sentence for each word | 515 of 614 | 28 of 651 | to write |
-| Kanji with a memory hook | done | done | list ready (367) |
-| Grammar with sentence, hook and politeness | done (50) | done (52) | to write |
-| Documents: notices, menus, emails, timetables, forms | to write | to write | to write |
-| Memory hooks for words | to write | to write | to write |
-| Politeness: the same message to a friend, a colleague and a customer | in grammar | in grammar | to write |
-| Expressions and set phrases | some | some | to write |
-| Listening with questions | games only | games only | to write |
+| Words | 600 | 626 | 1,933 |
+| Words with an example sentence | all | all | 95 |
+| Words with a memory hook | all | all | 1,332 |
+| Kanji with a memory hook | 103 | 210 | 326 |
+| Grammar with sentence, hook and politeness | 50 | 52 | 71 |
+| Documents to read, with questions | 4 | 4 | to write |
+| The same message at three levels of politeness | 5 | 5 | to write |
+| Mock exams | done | done | to write |
+| Listening practice with questions | in reviews | in reviews | in reviews |
 
 Next, in this order:
 
-1. Sentences for the remaining N5 words and all N4 words.
-2. Documents and politeness as short interactive scenes, for N5 and N4.
-3. The study tables, dictionary and games use the full word list.
-4. N3 on its own road: the Nakasendo, the 69-station mountain route from Kyoto back to Edo.
-5. N2, then N1.
+1. Sentences for the N3 words, and hooks for the last 601.
+2. N3 documents, politeness scenes and a mock exam.
+3. Listening scenes with questions, for every level.
+4. N2, then N1, each on its own road.
 
 Japanese Level Up gives us ideas only (levels, linked cards, spaced review). Its cards and texts are not copied.

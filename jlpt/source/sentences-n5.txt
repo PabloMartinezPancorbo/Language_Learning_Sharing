@@ -218,3 +218,122 @@
 肉を五百グラムください。|にくをごひゃくグラムください。|Five hundred grams of meat, please.
 家から会社まで三キロです。|いえからかいしゃまでさんキロです。|It’s three kilometres from home to the office.
 戸を閉めて、静かにしてください。|とをしめて、しずかにしてください。|Please close the door and be quiet.
+もう一度言ってください。|もういちどいってください。|Please say it once more.
+この店でこれが一番安いです。|このみせでこれがいちばんやすいです。|This is the cheapest in the shop.
+みかんを八つ食べました。|みかんをやっつたべました。|I ate eight mandarins.
+お祭りの日、町は賑やかです。|おまつりのひ、まちはにぎやかです。|The town is lively on festival day.
+一月ぐらい国へ帰ります。|ひとつきぐらいくにへかえります。|I’m going back to my country for about a month.
+いくつありますか。はい、六つです。|いくつありますか。はい、むっつです。|How many are there? Six.
+はい、そうです。|はい、そうです。|Yes, that’s right.
+お土産をどうもありがとうございます。|おみやげをどうもありがとうございます。|Thank you very much for the souvenir.
+ああ、分かりました。|ああ、わかりました。|Ah, I see.
+あちらに見えるのが富士山です。|あちらにみえるのがふじさんです。|What you can see over there is Mount Fuji.
+危ないから、あっちへ行きなさい。|あぶないから、あっちへいきなさい。|It’s dangerous, so go over there.
+ご飯の余りを冷蔵庫に入れました。|ごはんのあまりをれいぞうこにいれました。|I put the leftover rice in the fridge.
+家の近くに大きい池が在ります。|いえのちかくにおおきいいけがあります。|There is a big pond near my house.
+お金は有りますが、時間がありません。|おかねはありますが、じかんがありません。|I have money, but no time.
+あれは何ですか。|あれはなんですか。|What is that over there?
+池に魚がいます。|いけにさかながいます。|There are fish in the pond.
+嫌なことは忘れましょう。|いやなことはわすれましょう。|Let’s forget unpleasant things.
+犬が庭に居ます。|いぬがにわにいます。|The dog is in the garden.
+お金が要りますか。|おかねがいりますか。|Do you need money?
+あの店は古い本を売っています。|あのみせはふるいほんをうっています。|That shop sells old books.
+ええ、いいですよ。|ええ、いいですよ。|Yes, that’s fine.
+椅子に座って待ちました。|いすにすわってまちました。|I sat on a chair and waited.
+伯父さんは銀行で働いています。|おじさんはぎんこうではたらいています。|My uncle works at a bank.
+私も同じ物をください。|わたしもおなじものをください。|I’ll have the same, please.
+手を上げてください。|てをあげてください。|Please raise your hand.
+新しい言葉を覚えます。|あたらしいことばをおぼえます。|I memorise new words.
+水を下さい。|みずをください。|Water, please.
+次の駅で降ります。|つぎのえきでおります。|I get off at the next station.
+会議は三時に終りました。|かいぎはさんじにおわりました。|The meeting ended at three.
+大きな声で話さないでください。|おおきなこえではなさないでください。|Please don’t talk in a loud voice.
+壁に時計がかかっています。|かべにとけいがかかっています。|There’s a clock on the wall.
+壁に絵を掛けました。|かべにえをかけました。|I hung a picture on the wall.
+彼は明るい家庭で育ちました。|かれはあかるいかていでそだちました。|He grew up in a cheerful home.
+この子はいつも帽子をかぶります。|このこはいつもぼうしをかぶります。|This child always wears a hat.
+ごみを外に出してください。|ごみをそとにだしてください。|Please take the rubbish out.
+このクラスには学生が二十人います。|このクラスにはがくせいがにじゅうにんいます。|There are twenty students in this class.
+子供が沢山います。|こどもがたくさんいます。|There are a lot of children.
+いいえ、もう結構です。|いいえ、もうけっこうです。|No thank you, I’ve had enough.
+姉は来月結婚します。|あねはらいげつけっこんします。|My older sister is getting married next month.
+こっちに来て。|こっちにきて。|Come here. (casual)
+先生は宿題をコピーしました。|せんせいはしゅくだいをコピーしました。|The teacher photocopied the homework.
+さあ、行きましょう。|さあ、いきましょう。|Come on, let’s go.
+雨なので傘を差します。|あめなのでかさをさします。|It’s raining, so I’ll put up an umbrella.
+犬が病気で死にました。|いぬがびょうきでしにました。|The dog died of an illness.
+分からない言葉を字引で調べます。|わからないことばをじびきでしらべます。|I look up words I don’t know in a dictionary.
+この店は九時に閉まります。|このみせはくじにしまります。|This shop closes at nine.
+父は毎日ネクタイを締めます。|ちちはまいにちネクタイをしめます。|My father wears a tie every day.
+じゃ、また明日。|じゃ、またあした。|Well, see you tomorrow.
+万年筆で手紙を書きます。|まんねんひつでてがみをかきます。|I write letters with a fountain pen.
+昼ご飯は何にする。|ひるごはんはなににする。|What will you have for lunch? (casual)
+毎日、六時に起きます。|まいにち、ろくじにおきます。|I get up at six every day.
+姉は背が低いです。|あねはせがひくいです。|My older sister is short.
+父は黒い背広を着ています。|ちちはくろいせびろをきています。|My father is wearing a black suit.
+テストはゼロ点でした。|テストはゼロてんでした。|I got zero on the test.
+朝起きて、そうして走りに行きます。|あさおきて、そうしてはしりにいきます。|I get up in the morning, and then I go for a run.
+そちらの天気はいかがですか。|そちらのてんきはいかがですか。|How is the weather where you are?
+今からそっちに行くよ。|いまからそっちにいくよ。|I’m coming over to you now. (casual)
+駅のそばに本屋があります。|えきのそばにほんやがあります。|There’s a bookshop beside the station.
+この箱はたて三十センチです。|このはこはたてさんじゅっセンチです。|This box is thirty centimetres long.
+段々寒くなりました。|だんだんさむくなりました。|It gradually got colder.
+今、丁度十二時です。|いま、ちょうどじゅうにじです。|It’s exactly twelve o’clock now.
+暗いので電気をつけます。|くらいのででんきをつけます。|It’s dark, so I’ll turn on the light.
+音楽のテープを聞きました。|おんがくのテープをききました。|I listened to a music tape.
+テープレコーダーで声を録音します。|テープレコーダーでこえをろくおんします。|I record my voice on a tape recorder.
+妹はピアノができます。|いもうとはピアノができます。|My little sister can play the piano.
+行きたいです。でも、時間がありません。|いきたいです。でも、じかんがありません。|I want to go. But I don’t have time.
+日本の生活はどうですか。|にほんのせいかつはどうですか。|How is life in Japan?
+お国はどちらですか。|おくにはどちらですか。|Which country are you from?
+さ来年、大学に入ります。|さらいねん、だいがくにはいります。|I’ll enter university the year after next.
+夏休みに祖母の家へ行きます。|なつやすみにそぼのいえへいきます。|I’ll go to my grandmother’s in the summer holidays.
+先月、日本に来ました。|せんげつ、にほんにきました。|I came to Japan last month.
+今日は青いズボンをはきます。|きょうはあおいズボンをはきます。|I’m wearing blue trousers today.
+四月の初めに桜が咲きます。|しがつのはじめにさくらがさきます。|Cherry blossoms bloom at the beginning of April.
+朝から晩まで働きました。|あさからばんまではたらきました。|I worked from morning to night.
+三番の部屋に入ってください。|さんばんのへやにはいってください。|Please go into room number three.
+カメラにフィルムを入れます。|カメラにフィルムをいれます。|I put film in the camera.
+この辺に銀行はありますか。|このへんにぎんこうはありますか。|Is there a bank around here?
+次の角を左に曲ります。|つぎのかどをひだりにまがります。|I turn left at the next corner.
+マッチで火をつけます。|マッチでひをつけます。|I light a fire with a match.
+みんな元気です。|みんなげんきです。|Everyone is well.
+もう少しゆっくり話してください。|もうすこしゆっくりはなしてください。|Please speak a little more slowly.
+もっと大きいのはありますか。|もっとおおきいのはありますか。|Do you have a bigger one?
+友達とテニスをやりました。|ともだちとテニスをやりました。|I played tennis with a friend.
+亀はゆっくりと歩きます。|かめはゆっくりとあるきます。|Turtles walk slowly.
+ラジオカセで音楽を聞きました。|ラジオカセでおんがくをききました。|I listened to music on a radio cassette player.
+京都にはりっぱなお寺があります。|きょうとにはりっぱなおてらがあります。|There are splendid temples in Kyoto.
+外の気温は零度です。|そとのきおんはれいどです。|It’s zero degrees outside.
+古いレコードを買いました。|ふるいレコードをかいました。|I bought an old record.
+ピアノの練習は楽しいです。|ピアノのれんしゅうはたのしいです。|Practising the piano is fun.
+白いワイシャツを洗います。|しろいワイシャツをあらいます。|I wash the white dress shirt.
+日本語と英語を話します。|にほんごとえいごをはなします。|I speak Japanese and English.
+どっちにしますか。|どっちにしますか。|Which one will you have?
+飴はいくつありますか。|あめはいくつありますか。|How many sweets are there?|いくつ
+昨日はどうもありがとう。|きのうはどうもありがとう。|Thanks for yesterday.|どうも
+トイレはあっちです。|トイレはあっちです。|The toilet is over that way.|あっち
+嫌な匂いですね。|いやなにおいですね。|What a nasty smell.|嫌
+今、授業中です。一日中雨でした。|いま、じゅぎょうちゅうです。いちにちじゅうあめでした。|Class is on now. It rained all day.|～中
+家から駅まで十五分かかる。|いえからえきまでじゅうごふんかかる。|It takes fifteen minutes from home to the station.|かかる
+友達に電話をかける。|ともだちにでんわをかける。|I phone a friend.|かける
+寒い日は帽子をかぶる。|さむいひはぼうしをかぶる。|I wear a hat on cold days.|かぶる
+道の右側を歩きます。|みちのみぎがわをあるきます。|I walk on the right side of the road.|～側
+駅前で待っています。|えきまえでまっています。|I’m waiting in front of the station.|～前
+書類をコピーする。|しょるいをコピーする。|I copy the documents.|コピーする
+兄は背が高い。|あにはせがたかい。|My older brother is tall.|背
+そちらは今、何時ですか。|そちらはいま、なんじですか。|What time is it where you are?|そちら
+そっちの靴を見せて。|そっちのくつをみせて。|Show me those shoes. (casual)|そっち
+学校のそばに住んでいます。|がっこうのそばにすんでいます。|I live beside the school.|そば
+丁度いい大きさです。|ちょうどいいおおきさです。|It’s just the right size.|丁度
+暗いから電気をつける。|くらいからでんきをつける。|It’s dark, so I turn on the light.|つける
+中国語とスペイン語を習いました。|ちゅうごくごとスペインごをならいました。|I learned Chinese and Spanish.|～語
+私は泳ぐことができる。|わたしはおよぐことができる。|I can swim.|できる
+では、始めましょう。|では、はじめましょう。|Well then, let’s begin.|では
+お金がない。|おかねがない。|I have no money. (casual)|ない
+新しい靴をはく。|あたらしいくつをはく。|I put on my new shoes.|はく
+朝から晩まで仕事をします。|あさからばんまでしごとをします。|I work from morning to night.|晩
+水を少しください。|みずをすこしください。|A little water, please.|少し
+今から宿題をやる。|いまからしゅくだいをやる。|I’ll do my homework now. (casual)|やる
+りっぱなお寺ですね。|りっぱなおてらですね。|What a splendid temple.|りっぱ
+今朝は零度でした。|けさはれいどでした。|It was zero degrees this morning.|零
