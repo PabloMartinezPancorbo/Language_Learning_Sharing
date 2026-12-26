@@ -19,6 +19,7 @@ for lv in LEVELS:
         fix = FIX.get((e, ks[0] if ks else k), 0)
         if fix is None: continue
         if fix: ks, m = fix
+        if not e.endswith('する'): ks = [x[:-2] if x.endswith('する') and len(x) > 3 else x for x in ks]
         m = re.sub(r'\s*\((?:n|v|adj)\)', '', re.sub(r'^[- ]+', '', m)).replace('~ ', '').replace(' ~', '').replace('~', '').strip(' ,;')
         m = '; '.join(x.strip() for x in re.split(r'[;,](?![^(]*\))', m)[:3] if x.strip())
         if not ks or not m or re.search(r'[^ぁ-んァ-ヶー]', ''.join(ks)) or e in seen: continue
@@ -43,8 +44,9 @@ for lv in LEVELS:
         assert len(re.findall(r'\[(.+?)\]', p[2])) == 1, l
         rows.append(p)
     out['grammar'][lv] = rows
-out['sentences'] = [l.rstrip('\n').split('|') for l in open(root / 'jlpt/source/sentences-n5.txt', encoding='utf-8') if l.strip()]
-assert all(len(x) == 3 and not han.search(x[1]) for x in out['sentences'])
+out['sentences'] = [l.rstrip('\n').split('|') for lv in LEVELS for l in open(root / f'jlpt/source/sentences-{lv}.txt', encoding='utf-8') if l.strip()]
+bad = [x for x in out['sentences'] if len(x) not in (3, 4) or han.search(x[1])]; assert not bad, bad
+out['wordHooks'] = dict(l.rstrip('\n').split(' ', 1) for l in open(root / 'jlpt/source/hooks-words.txt', encoding='utf-8') if l.strip())
+out['scenes'] = json.load(open(root / 'jlpt/source/scenes.json', encoding='utf-8'))
 (root / 'jlpt/data.js').write_text('// Built by tools/build.py. Word levels: Jonathan Waller (CC BY). Kanji readings and meanings: KANJIDIC, EDRDG (CC BY-SA 4.0). See CREDITS.md.\n(function (g) { const d = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + '; if (typeof module === "object") module.exports = d; else g.JLPT = d })(this);\n', encoding='utf-8')
-print({k: {a: len(b) for a, b in v.items()} if isinstance(v, dict) and k != 'hooks' else len(v) for k, v in out.items()})
-listed = {r[0] for lv in ('n5', 'n4') for r in out['kanji'][lv]}; print('no hook:', ''.join(listed - set(hooks)), '| hook without kanji:', ''.join(set(hooks) - listed))
+print({k: len(v) for k, v in out.items()})

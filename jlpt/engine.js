@@ -30,14 +30,14 @@ const loose = t => hira(t).replace(/んん/g, 'ん').replace(/ぢ/g, 'じ').repl
 const ENDS = { う: 'わいえおっう', く: 'かきけこいっく', ぐ: 'がぎげごいぐ', す: 'さしせそす', つ: 'たちてとっつ', ぬ: 'なにねのんぬ', ぶ: 'ばびべぼんぶ', む: 'まみめもんむ', る: 'らりれろっまてたなすよる', い: 'いくか' };
 function usedIn(w) {
   const bare = w.jp.replace(/～/g, ''), last = bare.slice(-1), stem = bare.slice(0, -1), han = '一-龯々', sounds = w.readings.map(r => hira(r.replace(/～/g, '')));
-  if (w.jp[0] === '～') { const re = new RegExp('[一二三四五六七八九十百千何]' + bare); return l => re.test(l.s) }
+  if (w.jp[0] === '～') { const re = new RegExp('[一二三四五六七八九十百千何]' + bare); return l => bare !== '家' && bare !== '目' && bare !== '代' && re.test(l.s) }
   if (w.jp.slice(-1) === '～' || w.jp === 'では' || w.jp === 'ない') return () => false; // these are mostly pieces of grammar
   if (![...bare].some(isHan)) {
     const re = /^[ァ-ヶー]+$/.test(bare) ? new RegExp('(^|[^ァ-ヶー])' + bare + '($|[^ァ-ヶー])') : bare.length < 4 ? new RegExp('(^|[、。はがもをに])' + bare + '($|です|[はがをに、。と]|[^ぁ-ん])') : null;
     return l => re ? re.test(l.s) : l.s.includes(bare);
   }
   if (ENDS[last] && w.jp !== '近く' && w.jp !== '遠く') { const re = new RegExp('(^|[^' + han + '])' + stem + '[' + ENDS[last] + ']'), heard = k => sounds.some(r => [...ENDS[last]].some(x => k.includes(r.slice(0, -1) + x))); return l => re.test(l.s) && heard(hira(l.k)) }
-  const re = new RegExp('(^|[^' + han + '])' + bare + (bare.length === 1 ? '($|です|でし|[はがをにでもとのへや、。])' : /[きぎしちにびみり]$/.test(bare) ? '($|です|でし|[はがをもとの、。])' : // 休み is a noun here, not the start of 休みます
+  const re = new RegExp('(^|[^' + han + '])' + bare + (bare.length === 1 ? '($|です|でし|[はがをにでもとのへや、。])' : /[きぎしちびみり]$/.test(bare) ? '($|です|でし|[はがをもとの、。])' : /[ぁ-ん]$/.test(bare) ? '' : // 休み is a noun here, not the start of 休みます
      '($|[^' + han + ']|[' + han + '](?![' + han + ']))')); return l => re.test(l.s) && sounds.some(r => hira(l.k).includes(r));
 }
 const variant = (a, b) => { const x = [...a].filter(isHan), y = [...b].filter(isHan); return !x.length || !y.length || x.some(c => y.includes(c)) }; // きれい and 綺麗, but not 易しい and 優しい
@@ -65,8 +65,12 @@ function makeDeck({ kana, n5: a, n4: b, extra }) {
     out.forEach(add);
   }
   const words = cards.filter(c => c.type === 'word'), lines = cards.filter(c => c.type === 'grammar');
-  const pool = [...lines.map(l => ({ s: l.say, k: l.kana, t: l.translation, g: l.id })), ...(extra ? extra.sentences : []).map(([s, k, t]) => ({ s, k, t }))];
-  for (const w of words) { const twin = w.jp.slice(0, -1), row = 'えけげせてねべめれ', shared = byId['w:' + twin + ({ く: 'ける', む: 'める', ぶ: 'べる', つ: 'てる', る: 'れる' })[w.jp.slice(-1)]], other = shared && new RegExp(twin + '[' + row + ']'); w.seen = pool.filter(usedIn(w)).filter(l => !other || !other.test(l.s) || w.jp.slice(-1) === 'つ' && /立って/.test(l.s)).slice(0, 2) } // 並ぶ must not borrow a sentence with 並べる
+  const pool = [...lines.map(l => ({ s: l.say, k: l.kana, t: l.translation, g: l.id })), ...(extra ? extra.sentences : []).map(([s, k, t, w]) => ({ s, k, t, w: w ? w.split(',') : [] }))];
+  for (const w of words) { const twin = w.jp.slice(0, -1), row = 'えけげせてねべめれ', shared = byId['w:' + twin + ({ く: 'ける', む: 'める', ぶ: 'べる', つ: 'てる', る: 'れる' })[w.jp.slice(-1)]], other = shared && new RegExp(twin + '[' + row + ']'); const hit = usedIn(w); w.seen = pool.filter(l => l.w && l.w.includes(w.jp) || hit(l)).sort((x, y) => !!(y.w && y.w.includes(w.jp)) - !!(x.w && x.w.includes(w.jp))).filter(l => l.w && l.w.includes(w.jp) || !other || !other.test(l.s) || w.jp.slice(-1) === 'つ' && /立って/.test(l.s)).slice(0, 2) } // 並ぶ must not borrow a sentence with 並べる
+  if (extra) for (const w of words) { // a hook of its own, or one built from the kanji, or from the borrowed word
+    const ks = [...new Set([...w.jp])].map(k => byId['c:' + k]).filter(Boolean), short = c => c.en.split(/[;,(]/)[0].trim();
+    w.hook = extra.wordHooks[w.jp] || (ks.length > 1 ? ks.map(k => `${k.jp} ${short(k)}`).join(' + ') + ` = ${short(w)}.` : ks.length ? `${ks[0].jp}: ${ks[0].hook}` : /^[ァ-ヶー]+$/.test(w.jp) ? `Borrowed from abroad. Say it aloud and listen for “${short(w)}”.` : '');
+  }
   for (const c of cards) { if (c.type === 'word') c.links = [...new Set([...c.jp])].filter(isHan).map(k => 'c:' + k).filter(i => byId[i]); else if (c.type === 'grammar') c.links = words.filter(w => w.seen && w.seen.some(x => x.s === c.say)).map(w => w.id); else if (c.type === 'kanji') c.links = words.filter(w => w.jp.includes(c.jp)).map(w => w.id); else { const o = cards.find(x => x.type === 'kana' && x.jp === c.other); c.links = o ? [o.id] : [] } }
   const stations = NAMES.map((n, i) => ({ i, ...n, region: null, cards: [] }));
   for (const r of REGIONS) { const pool = cards.filter(c => c.region === r.id), n = r.to - r.from + 1; for (let i = 0; i < n; i++) { const s = stations[r.from + i]; s.region = r.id; s.cards = pool.slice(Math.round(i * pool.length / n), Math.round((i + 1) * pool.length / n)).map(c => c.id); for (const id of s.cards) byId[id].station = s.i } }
@@ -75,7 +79,7 @@ function makeDeck({ kana, n5: a, n4: b, extra }) {
 
 // ---------- progress: { cards: { id: [step, dueDay, right, wrong] }, days: { day: xp }, gates: [], goal }
 const dayOf = (d = new Date()) => { const x = new Date(d.getTime() - 4 * 36e5); return Math.floor(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5) }; // a study day ends at 4 a.m.
-const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], goal: 100, best: 0, typing: true, sound: true });
+const fresh = () => ({ v: 1, cards: {}, days: {}, gates: [], scenes: [], goal: 100, best: 0, typing: true, sound: true });
 function answer(p, id, right, day) {
   const c = p.cards[id] || [0, day, 0, 0], due = c[1] <= day || c[0] === 0; let step = c[0];
   if (right) { if (due) step = Math.min(STEPS.length - 1, step + 1) } else step = Math.max(1, step - 2); // early practice never pushes a card further out
@@ -137,7 +141,7 @@ const pack = p => JSON.stringify(p);
 function unpack(text, deck) {
   let p; try { p = JSON.parse(text) } catch { return null } if (!p || p.v !== 1 || typeof p.cards !== 'object' || typeof p.days !== 'object' || !Array.isArray(p.gates)) return null;
   const o = fresh(), int = x => Number.isInteger(x) && x >= 0; for (const [id, c] of Object.entries(p.cards || {})) if (deck.byId[id] && Array.isArray(c) && c.length === 4 && c.every(int) && c[0] < STEPS.length) o.cards[id] = c.slice();
-  for (const [d, x] of Object.entries(p.days || {})) if (/^\d{4,6}$/.test(d) && int(x)) o.days[d] = x; o.gates = REGIONS.map(r => r.id).filter(x => p.gates.includes(x)); if ([50, 100, 200].includes(p.goal)) o.goal = p.goal; o.typing = p.typing !== false; o.sound = p.sound !== false; return o;
+  for (const [d, x] of Object.entries(p.days || {})) if (/^\d{4,6}$/.test(d) && int(x)) o.days[d] = x; o.gates = REGIONS.map(r => r.id).filter(x => p.gates.includes(x)); if ([50, 100, 200].includes(p.goal)) o.goal = p.goal; o.typing = p.typing !== false; o.sound = p.sound !== false; if (Array.isArray(p.scenes)) o.scenes = p.scenes.filter(x => /^[dp]:[a-z]+$/.test(x)); return o;
 }
 const api = { NAMES, REGIONS, STEPS, KNOWN, makeDeck, toKana, hira, loose, dayOf, fresh, answer, earn, total, streak, due, learned, here, nextCards, mastered, passGate, question, check, gateQuiz, pack, unpack, alike, isHan };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Tokaido = api;

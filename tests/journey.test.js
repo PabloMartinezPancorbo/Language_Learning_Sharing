@@ -45,3 +45,9 @@ test('example sentences really contain the word', () => {
   assert.ok(!at('いつ', 'いつも')); assert.ok(at('いつ', 'いつ日本')); assert.ok(at('飲む', '飲')); assert.ok(at('着く', '着')); assert.ok(!at('着る', '着きました')); assert.ok(!at('白い', '面白')); assert.ok(!at('一日', '一月一日')); assert.ok(at('並ぶ', '並んで')); assert.ok(!at('並ぶ', '並べて')); assert.ok(!at('もう', '休もう')); assert.ok(!at('休み', '休みましょう')); assert.ok(!at('終わり', '終わります')); assert.ok(!at('近く', '近いです')); assert.ok(D.byId['w:優しい'] && D.byId['w:易しい']); assert.ok(!D.byId['w:綺麗']);
   const n5 = D.cards.filter(c => c.type === 'word' && c.region === 'n5'); assert.ok(n5.filter(c => c.seen.length).length / n5.length > .8);
 });
+
+test('every word has a sentence and a memory hook', () => { for (const c of D.cards) if (c.type === 'word') { assert.ok(c.seen.length, c.jp); assert.ok(c.hook && !/undefined/.test(c.hook), c.jp) } });
+test('scenes have one right answer, and finished ones survive a backup', () => {
+  const s = require('../jlpt/data.js').scenes; for (const d of s.docs) for (const q of d.qs) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a]) } for (const p of s.polite) assert.equal(new Set(p.say.map(x => x[0])).size, 3);
+  const p = J.fresh(); p.scenes = ['d:menu']; assert.deepEqual(J.unpack(J.pack(p), D).scenes, ['d:menu']); delete p.scenes; assert.deepEqual(J.unpack(J.pack(p), D).scenes, []);
+});
