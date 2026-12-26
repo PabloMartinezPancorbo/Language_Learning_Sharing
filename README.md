@@ -19,4 +19,6 @@ Progress is saved in the browser only. Settings has a backup you can copy.
 - `jlpt/visual.js`: kanji that come apart, word pictures and sentence tiles. `tools/strokes.py` builds the stroke files.
 - `jlpt/listen.js` and `jlpt/sheets.js`: listening practice and the exam-day cheat sheets.
 
+- `jlpt/source/exam-n4.txt` and `exam-n3.txt`: the full mock exams. The right answer comes first in each line; `tools/build.py` mixes the options.
+
 There is no build step. Run the checks with `node --test tests/*.test.js`.

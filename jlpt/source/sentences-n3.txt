@@ -572,7 +572,7 @@
 蚊に刺された。|かにさされた。|I was bitten by a mosquito.|蚊
 赤ちゃんを見て微笑む。|あかちゃんをみてほほえむ。|I smile at the baby.
 次の課を読んでください。|つぎのかをよんでください。|Please read the next lesson.
-スポーツカーに乗りたい。カーを借りる。|スポーツカーにのりたい。カーをかりる。|I want to ride in a sports car. I hire a car.|カー
+レンタカーを借りる。|レンタカーをかりる。|I rent a car.|カー
 海で貝を拾った。|うみでかいをひろった。|I picked up shells at the sea.
 バスの停留所で待つ。|バスのていりゅうじょでまつ。|I wait at the bus stop.
 髪をピンで留める。|かみをピンでとめる。|I fasten my hair with a pin.
@@ -767,7 +767,7 @@
 友人を信頼している。|ゆうじんをしんらいしている。|I trust my friend.
 仕事を依頼する。|しごとをいらいする。|I ask someone to do a job.
 困った時は親に頼る。|こまったときはおやにたよる。|I rely on my parents when I’m in trouble.
-髪を触るのが彼女の癖だ。|かみをさわるのがかのじょのくせだ。|Touching her hair is a habit of hers.
+髪を触るのが彼女の癖だ。|かみをさわるのがかのじょのくせだ。|Touching her hair is a habit of hers.|癖
 水の管が壊れた。|みずのくだがこわれた。|The water pipe broke.
 具体的な例をください。具体の話です。|ぐたいてきなれいをください。ぐたいのはなしです。|Give me a concrete example.|具体
 下りの電車に乗る。|くだりのでんしゃにのる。|I take the train out of the city.
@@ -991,7 +991,7 @@
 この仕事は彼に任せる。|このしごとはかれにまかせる。|I’ll leave this job to him.
 彼が怒るのも尤もだ。|かれがおこるのももっともだ。|It’s natural that he’s angry.
 事実を基に小説を書く。|じじつをもとにしょうせつをかく。|I write a novel based on facts.
-ガスコンロの火の素を調べる。|ガスコンロのひのもとをしらべる。|I check the source of the flame.|素
+スープの素を買う。|スープのもとをかう。|I buy soup stock.|素
 人を責めるな。|ひとをせめるな。|Don’t blame people.
 事実に基づく映画だ。|じじつにもとづくえいがだ。|It’s a film based on facts.
 夜中に物音がした。|よなかにものおとがした。|There was a noise in the middle of the night.
@@ -1071,3 +1071,575 @@
 我々の未来は明るい。|われわれのみらいはあかるい。|Our future is bright.
 湾に船が入る。|わんにふねがはいる。|A ship enters the bay.
 木の椀で飲み、碗でご飯を食べる。|きのわんでのみ、わんでごはんをたべる。|We drink from a wooden bowl and eat rice from a china one.|椀,碗
+手段を選ばず、普段通りにやる。|しゅだんをえらばず、ふだんどおりにやる。|I do it as usual, by whatever means.|手段,普段
+給料がアップした。|きゅうりょうがアップした。|My pay went up.
+友人に宛てた手紙を書く。|ゆうじんにあてたてがみをかく。|I write a letter addressed to a friend.|宛てる
+アンケートに答える。|アンケートにこたえる。|I answer a questionnaire.
+異なる意見に異を唱える。|ことなるいけんにいをとなえる。|I object to a different opinion.|異
+睡眠が足りず、授業中に居眠りをした。|すいみんがたりず、じゅぎょうちゅうにいねむりをした。|I hadn’t slept enough and dozed off in class.|睡眠,居眠り
+近所の医院で薬をもらった。|きんじょのいいんでくすりをもらった。|I got medicine from the local clinic.
+祖父の着物姿は粋だ。|そふのきものすがたはいきだ。|My grandfather looks stylish in a kimono.|粋
+彼は意地になって謝らない。|かれはいじになってあやまらない。|He’s being stubborn and won’t apologise.
+重い荷物で腰を傷める。|おもいにもつでこしをいためる。|A heavy load hurts my back.
+絶対に負けたくない。|ぜったいにまけたくない。|I absolutely don’t want to lose.|絶対
+この動物は絶滅した。|このどうぶつはぜつめつした。|This animal is extinct.
+野菜を油で炒める。|やさいをあぶらでいためる。|I stir-fry vegetables in oil.
+この一帯は昔、海だった。|このいったいはむかし、うみだった。|This whole area used to be sea.|一帯
+四月に大阪へ異動になる。|しがつにおおさかへいどうになる。|I’m being transferred to Osaka in April.
+冬の衣料を買う。|ふゆのいりょうをかう。|I buy winter clothing.
+二人は婚約したが、離婚の話はしない。|ふたりはこんやくしたが、りこんのはなしはしない。|They got engaged, and don’t talk of divorce.|婚約,離婚
+川の水が渦を巻く。|かわのみずがうずをまく。|The river water swirls.|渦,巻く
+雪で道が埋まる。|ゆきでみちがうまる。|The road gets buried in snow.
+彼とは縁がある。|かれとはえんがある。|There’s a bond between him and me.|縁
+犬が尾を振る。|いぬがおをふる。|The dog wags its tail.|尾,振る
+雨が更に強くなった。|あめがさらにつよくなった。|The rain got even heavier.|更に
+予定を変更する。|よていをへんこうする。|I change the schedule.
+驚きで声が出なかった。|おどろきでこえがでなかった。|I was speechless with surprise.|驚き
+祖母は布を織る。|そぼはぬのをおる。|My grandmother weaves cloth.|織る,布
+核のない世界を望む。|かくのないせかいをのぞむ。|I hope for a world without nuclear weapons.
+部屋に紙を散らす。|へやにかみをちらす。|I scatter paper around the room.
+桜の花が散る。|さくらのはながちる。|The cherry blossoms fall.
+学歴より経験が大切だ。|がくれきよりけいけんがたいせつだ。|Experience matters more than schooling.
+馬が草原を駆ける。|うまがそうげんをかける。|A horse gallops across the plain.
+お金を賭けるゲームは嫌いだ。|おかねをかけるゲームはきらいだ。|I dislike games played for money.
+会社の課題を考える。|かいしゃのかだいをかんがえる。|I think about the company’s challenges.
+その帽子はよく似合う。|そのぼうしはよくにあう。|That hat really suits you.
+弟は先生の真似が上手だ。|おとうとはせんせいのまねがじょうずだ。|My little brother does a good impression of the teacher.
+彼に借りがある。|かれにかりがある。|I owe him one.|借り
+昔の人は山で狩りをした。|むかしのひとはやまでかりをした。|People of old hunted in the mountains.|狩り
+癌は早く見つければ治る。|がんははやくみつければなおる。|Cancer can be cured if found early.
+雑誌を刊行する。|ざっしをかんこうする。|We publish a magazine.
+新入生を歓迎する。|しんにゅうせいをかんげいする。|We welcome the new students.
+これは季刊の雑誌です。|これはきかんのざっしです。|This is a quarterly magazine.
+言葉の起源を調べる。|ことばのきげんをしらべる。|I look into the origin of words.
+いい関係を築く。|いいかんけいをきずく。|We build a good relationship.
+丘陵に茶の畑が広がる。|きゅうりょうにちゃのはたけがひろがる。|Tea fields spread across the hills.|丘陵,広がる,畑
+旅行に申し込む。|りょこうにもうしこむ。|I sign up for the trip.
+人込みが苦手だ。|ひとごみがにがてだ。|I’m not good with crowds.
+自由を享受する。|じゆうをきょうじゅする。|We enjoy freedom.
+この仕事は切りがない。|このしごとはきりがない。|There’s no end to this work.|切り
+手には菌がたくさんいる。|てにはきんがたくさんいる。|There are lots of germs on your hands.
+子供の近視が増えている。|こどものきんしがふえている。|Short sight is increasing among children.
+文の誤りを直す。|ぶんのあやまりをなおす。|I correct errors in the text.
+彼は私を誤解している。|かれはわたしをごかいしている。|He misunderstands me.
+彼は群を抜いて足が速い。|かれはぐんをぬいてあしがはやい。|He’s by far the fastest runner of the group.|群
+重い刑を受けた。|おもいけいをうけた。|He received a heavy sentence.
+飛行機の計器を見る。|ひこうきのけいきをみる。|I look at the plane’s instruments.
+車から荷物を降ろす。|くるまからにもつをおろす。|I unload luggage from the car.
+敵が降伏した。|てきがこうふくした。|The enemy surrendered.|降伏,敵
+年を取ると血管が弱まる。|としをとるとけっかんがよわまる。|Blood vessels weaken with age.
+雨でも試合を決行する。|あめでもしあいをけっこうする。|The match will go ahead even in rain.
+子供の数が減少している。|こどものかずがげんしょうしている。|The number of children is decreasing.
+言ったことを後悔する。|いったことをこうかいする。|I regret what I said.
+バスで通勤しています。|バスでつうきんしています。|I commute by bus.
+船で世界を航海する。|ふねでせかいをこうかいする。|I sail the world by ship.
+戦争で町が荒廃した。|せんそうでまちがこうはいした。|The town was devastated by war.
+試合を見て興奮した。|しあいをみてこうふんした。|I got excited watching the match.
+難しい語句を調べる。|むずかしいごくをしらべる。|I look up difficult phrases.
+個々の意見を聞く。|ここのいけんをきく。|We hear each individual opinion.
+故人の写真を飾る。|こじんのしゃしんをかざる。|We display a photo of the deceased.
+小銭がなくて困った。|こぜにがなくてこまった。|I was stuck without small change.
+ことによると、来ないかもしれない。|ことによると、こないかもしれない。|He may possibly not come.
+お互いに助け合う。互いの家へ行く。|おたがいにたすけあう。たがいのいえへいく。|We help each other. We visit each other’s homes.|お互い,互い
+スピーチのコンテストに出る。|スピーチのコンテストにでる。|I enter a speech contest.
+夏に虫を採集する。|なつにむしをさいしゅうする。|I collect insects in summer.
+いい策が思い付かない。|いいさくがおもいつかない。|I can’t think of a good plan.
+敵の城を攻める。|てきのしろをせめる。|We attack the enemy castle.
+支払は現金でお願いします。|しはらいはげんきんでおねがいします。|Please pay in cash.
+カードで支払う。|カードでしはらう。|I pay by card.
+善と悪を区別する。|ぜんとあくをくべつする。|I tell good from evil.
+大学で歴史を専攻した。|だいがくでれきしをせんこうした。|I majored in history at university.
+先日はありがとうございました。|せんじつはありがとうございました。|Thank you for the other day.
+舞台に上がって歌う。|ぶたいにあがってうたう。|I go on stage and sing.
+一歩ずつ前進する。|いっぽずつぜんしんする。|I move forward step by step.
+文化センターで料理を習う。|ぶんかセンターでりょうりをならう。|I learn cooking at the culture centre.|センター
+車の騒音で眠れない。|くるまのそうおんでねむれない。|I can’t sleep for the traffic noise.
+大きな夢を抱く。|おおきなゆめをいだく。|I have a big dream.
+機械の操作を覚える。|きかいのそうさをおぼえる。|I learn to operate the machine.
+道に迷った。そこで、警官に聞いた。|みちにまよった。そこで、けいかんにきいた。|I got lost. So I asked a policeman.|そこで
+手を洗った。そして、食べ始めた。|てをあらった。そして、たべはじめた。|I washed my hands. And then I started eating.|そして
+駅で偶然、先生に会った。偶々同じ電車だった。|えきでぐうぜん、せんせいにあった。たまたまおなじでんしゃだった。|I met my teacher by chance at the station. We happened to be on the same train.|偶然,偶々
+娘は母親にそっくりだ。|むすめはははおやにそっくりだ。|The daughter looks just like her mother.|そっくり,母親
+赤ちゃんをそっと寝かせる。|あかちゃんをそっとねかせる。|I gently lay the baby down.
+シャツの袖が長い。|シャツのそでがながい。|The shirt’s sleeves are long.
+消火の器具を具える。|しょうかのきぐをそなえる。|We are equipped with fire-fighting gear.
+彼女には音楽の才能がある。|かのじょにはおんがくのさいのうがある。|She has a talent for music.
+安くて、そのうえ美味しい。|やすくて、そのうえおいしい。|It’s cheap, and tasty on top of that.
+そのうち雨も止むだろう。|そのうちあめもやむだろう。|The rain will stop before long.
+靴のまま入らず、そのまま待って。|くつのままはいらず、そのまままって。|Don’t come in with your shoes on; wait there as you are.|そのまま
+昼に蕎麦を食べた。|ひるにそばをたべた。|I had buckwheat noodles for lunch.
+本の内容を話す。|ほんのないようをはなす。|I describe the contents of the book.
+ソファーで寝てしまった。|ソファーでねてしまった。|I fell asleep on the sofa.
+人にはそれぞれの考えがある。|ひとにはそれぞれのかんがえがある。|Everyone has their own ideas.
+難しい。それでも、続けたい。|むずかしい。それでも、つづけたい。|It’s hard. Even so, I want to keep going.
+パンをください。それと、牛乳も。|パンをください。それと、ぎゅうにゅうも。|Some bread, please. And some milk.|それと
+コーヒーにしますか、それともお茶にしますか。|コーヒーにしますか、それともおちゃにしますか。|Will you have coffee, or tea?|それとも
+必要な道具が揃う。|ひつようなどうぐがそろう。|All the tools we need are there.
+靴を揃えて脱ぐ。|くつをそろえてぬぐ。|I take off my shoes and line them up.
+他人のことは気にするな。|たにんのことはきにするな。|Don’t worry about other people.
+祖父を尊敬している。|そふをそんけいしている。|I respect my grandfather.
+相手の意見を尊重する。|あいてのいけんをそんちょうする。|I respect the other person’s opinion.
+体温を計る。|たいおんをはかる。|I take my temperature.|体温,計る
+大気の汚染が進む。|たいきのおせんがすすむ。|Air pollution is getting worse.
+代金は先に払ってください。|だいきんはさきにはらってください。|Please pay the charge first.
+仕事の形態が変わってきた。|しごとのけいたいがかわってきた。|The form of work has been changing.
+大したけがではない。|たいしたけがではない。|It’s not a serious injury.
+大臣が辞めた。|だいじんがやめた。|The minister resigned.
+銀行で両替をする。|ぎんこうでりょうがえをする。|I change money at the bank.
+大統領が日本に来る。|だいとうりょうがにほんにくる。|The president is coming to Japan.
+客の大半は女性だ。|きゃくのたいはんはじょせいだ。|Most of the customers are women.
+昔はタイプライターで書いた。|むかしはタイプライターでかいた。|People used to write on typewriters.
+映画の題名を忘れた。|えいがのだいめいをわすれた。|I forgot the film’s title.
+雪で電車のダイヤが乱れる。|ゆきででんしゃのダイヤがみだれる。|Snow disrupts the train timetable.
+部長の代理で出席する。|ぶちょうのだいりでしゅっせきする。|I attend on the manager’s behalf.
+大陸から冷たい風が来る。|たいりくからつめたいかぜがくる。|Cold wind comes from the continent.
+食べ物を粗末にするな。|たべものをそまつにするな。|Don’t waste food.
+約束した。だが、彼は来なかった。|やくそくした。だが、かれはこなかった。|He promised. But he didn’t come.|だが
+商品の質を高める。|しょうひんのしつをたかめる。|We raise the quality of the product.
+子供は私の宝だ。|こどもはわたしのたからだ。|My child is my treasure.|宝
+ご飯を炊く。|ごはんをたく。|I cook rice.
+庭で落ち葉を焚く。|にわでおちばをたく。|I burn fallen leaves in the garden.
+自分の役割を果たす。|じぶんのやくわりをはたす。|I play my part.
+行きたい。だけど、時間がない。|いきたい。だけど、じかんがない。|I want to go. But I have no time.|だけど
+多少のお金なら貸せる。|たしょうのおかねならかせる。|I can lend you a little money.
+手伝ってくれて助かる。|てつだってくれてたすかる。|Your help is a great relief.
+選挙で投票する。|せんきょでとうひょうする。|I vote in the election.
+この水はただです。只で配っています。|このみずはただです。ただでくばっています。|This water is free. They’re handing it out for nothing.|ただ,只
+唯、見ているだけだ。|ただ、みているだけだ。|I’m only looking.|唯
+馬鹿なことを言うな。|ばかなことをいうな。|Don’t say silly things.
+ドアを叩く音がした。|ドアをたたくおとがした。|There was a knock at the door.
+急に立ち上がると危ない。|きゅうにたちあがるとあぶない。|It’s dangerous to stand up suddenly.
+相手の立場で考える。|あいてのたちばでかんがえる。|I think from the other person’s position.
+絵画の展覧会に行く。|かいがのてんらんかいにいく。|I go to an exhibition of paintings.
+行かないよ。だって、眠いから。|いかないよ。だって、ねむいから。|I’m not going. Because I’m sleepy. (casual)|だって
+時間はたっぷりある。|じかんはたっぷりある。|There’s plenty of time.
+たとえ雨でも行く。|たとえあめでもいく。|I’ll go even if it rains.|たとえ
+指で数を数える。|ゆびでかずをかぞえる。|I count on my fingers.
+深い谷に橋がかかる。|ふかいたににはしがかかる。|A bridge spans the deep valley.
+着物を着る時は足袋をはく。|きものをきるときはたびをはく。|You wear split-toed socks with a kimono.
+彼はたびたび京都へ行く。|かれはたびたびきょうとへいく。|He often goes to Kyoto.
+赤い玉を転がす。|あかいたまをころがす。|I roll a red ball.|玉
+銃の弾が当たる。|じゅうのたまがあたる。|The bullet hits.|弾
+友達を騙すのはよくない。|ともだちをだますのはよくない。|It’s not right to deceive a friend.
+仕事が溜まる。|しごとがたまる。|Work piles up.
+町で一番の美人だ。|まちでいちばんのびじんだ。|She’s the most beautiful woman in town.
+都合が悪くなると黙る。|つごうがわるくなるとだまる。|He goes quiet when it doesn’t suit him.
+試しに食べてみて。|ためしにたべてみて。|Try some and see.|試し
+雨の水を溜める。|あめのみずをためる。|I collect rainwater.
+男子は体育館に集まる。|だんしはたいいくかんにあつまる。|The boys gather in the gym.
+冗談を言って笑わせる。|じょうだんをいってわらわせる。|I make people laugh with a joke.
+姉はダンスを習っている。|あねはダンスをならっている。|My older sister takes dance lessons.
+団体だと料金が安い。|だんたいだとりょうきんがやすい。|It’s cheaper for groups.
+地域の祭りに参加する。|ちいきのまつりにさんかする。|I take part in the local festival.
+今日はお洒落をして出かける。|きょうはおしゃれをしてでかける。|I dress up to go out today.
+パンにチーズをのせる。|パンにチーズをのせる。|I put cheese on bread.
+近頃、よく眠れない。|ちかごろ、よくねむれない。|I haven’t been sleeping well lately.
+この地区は学校が多い。|このちくはがっこうがおおい。|There are many schools in this district.
+ベルを鳴らす。|ベルをならす。|I ring the bell.
+知事が選挙で選ばれた。|ちじがせんきょでえらばれた。|The governor was elected.
+父親と釣に行く。|ちちおやとつりにいく。|I go fishing with my father.|父親,釣
+東北地方は雪が多い。|とうほくちほうはゆきがおおい。|The Tohoku region gets a lot of snow.|地方
+これは大きなチャンスだ。|これはおおきなチャンスだ。|This is a big chance.
+頭痛がひどい。|ずつうがひどい。|I have a terrible headache.
+ちゃんと宿題をしなさい。|ちゃんとしゅくだいをしなさい。|Do your homework properly.
+町の中央に広場がある。|まちのちゅうおうにひろばがある。|There’s a square in the centre of town.
+弟は中学に通っている。|おとうとはちゅうがくにかよっている。|My little brother goes to middle school.|中学
+中古の車を買う。|ちゅうこのくるまをかう。|I buy a used car.
+笑顔で挨拶する。|えがおであいさつする。|I greet people with a smile.
+みんながその選手に注目した。|みんながそのせんしゅにちゅうもくした。|Everyone had their eye on that athlete.
+長期の休みを取る。|ちょうきのやすみをとる。|I take a long holiday.
+お水をちょうだい。|おみずをちょうだい。|Give me some water. (casual)
+休息も大切だ。|きゅうそくもたいせつだ。|Rest is important too.
+本の著者に会った。|ほんのちょしゃにあった。|I met the book’s author.
+遂に夢が実現した。|ついにゆめがじつげんした。|At last the dream came true.|遂に
+国によって通貨が違う。|くにによってつうかがちがう。|Currencies differ from country to country.
+自転車で通学する。|じてんしゃでつうがくする。|I cycle to school.
+この道は通行できない。|このみちはつうこうできない。|You can’t go along this road.
+会議で通訳をする。|かいぎでつうやくをする。|I interpret at the meeting.
+同じ失敗を繰り返す。|おなじしっぱいをくりかえす。|I repeat the same mistake.
+木の枝を掴む。|きのえだをつかむ。|I grab a branch.
+客が次々に来る。|きゃくがつぎつぎにくる。|Customers come one after another.|次々
+東京に次ぐ大きな都市だ。|とうきょうにつぐおおきなとしだ。|It’s the biggest city after Tokyo.
+胸に名札を着ける。|むねになふだをつける。|I wear a name badge on my chest.
+包みを開ける。|つつみをあける。|I open the package.|包み
+電話が繋がるまで待つ。|でんわがつながるまでまつ。|I wait until the call connects.
+手を繋ぐ。|てをつなぐ。|We hold hands.
+二本の糸を繋げる。|にほんのいとをつなげる。|I join two threads.
+鳥が翼を広げる。|とりがつばさをひろげる。|The bird spreads its wings.|翼,広げる
+つまり、行けないということです。|つまり、いけないということです。|In other words, I can’t go.
+箱に本を詰める。|はこにほんをつめる。|I pack books into a box.
+卒業の記念に写真を撮る。|そつぎょうのきねんにしゃしんをとる。|We take a photo to mark graduation.
+出会いは大切だ。いい人に出会う。|であいはたいせつだ。いいひとにであう。|Encounters matter. I meet a good person.|出会い,出会う
+スキーで骨折した。|スキーでこっせつした。|I broke a bone skiing.
+新しい計画を提案する。|あたらしいけいかくをていあんする。|I propose a new plan.
+強い力に抵抗する。|つよいちからにていこうする。|I resist a strong force.
+レポートを提出する。|レポートをていしゅつする。|I hand in the report.
+嵐で停電した。|あらしでていでんした。|The storm caused a power cut.
+警察に拘束される。|けいさつにこうそくされる。|He is detained by the police.
+土曜日にデートをする。|どようびにデートをする。|I have a date on Saturday.
+今日の出来事を日記に書く。|きょうのできごとをにっきにかく。|I write the day’s events in my diary.
+できれば明日までにお願いします。|できればあしたまでにおねがいします。|By tomorrow, if possible, please.
+芸術を愛する町だ。|げいじゅつをあいするまちだ。|It’s a town that loves art.
+手品で子供を喜ばせる。|てじなでこどもをよろこばせる。|I delight children with magic tricks.
+鉄は熱いうちに打て。|てつはあついうちにうて。|Strike while the iron is hot. (proverb)
+列車が遅れて到着した。|れっしゃがおくれてとうちゃくした。|The train arrived late.|列車,到着
+哲学の本は難しい。|てつがくのほんはむずかしい。|Philosophy books are difficult.
+徹底して掃除をする。|てっていしてそうじをする。|I clean thoroughly.
+弟は鉄道が好きだ。|おとうとはてつどうがすきだ。|My little brother loves railways.
+徹夜で勉強した。|てつやでべんきょうした。|I studied all night.
+永遠の愛を誓う。|えいえんのあいをちかう。|We vow eternal love.
+手間のかかる料理だ。|てまのかかるりょうりだ。|It’s a dish that takes a lot of work.
+学生がデモに参加した。|がくせいがデモにさんかした。|Students joined the demonstration.
+これは典型的な例だ。夏の典型です。|これはてんけいてきなれいだ。なつのてんけいです。|This is a typical example. It’s the very picture of summer.|典型
+電子の辞書を使う。|でんしのじしょをつかう。|I use an electronic dictionary.
+合格の喜びを伝える。|ごうかくのよろこびをつたえる。|I share the joy of passing.
+川のそばにテントを張る。|かわのそばにテントをはる。|We put up a tent by the river.
+次の問いに答えなさい。|つぎのといにこたえなさい。|Answer the following questions.|問い
+新しい党ができた。|あたらしいとうができた。|A new party was formed.
+高い塔が見える。|たかいとうがみえる。|I can see a tall tower.
+答案を集める。|とうあんをあつめる。|I collect the answer papers.
+二人は同一人物だ。サイズは同一です。|ふたりはどういつじんぶつだ。サイズはどういつです。|They are the same person. The sizes are identical.|同一
+十円は銅貨です。|じゅうえんはどうかです。|The ten-yen piece is a copper coin.
+「走る」は動詞です。|「はしる」はどうしです。|“Run” is a verb.
+冒険の物語を読む。|ぼうけんのものがたりをよむ。|I read an adventure story.
+二人が同時に話した。|ふたりがどうじにはなした。|Both spoke at the same time.
+どうしても行きたい。|どうしてもいきたい。|I want to go no matter what.
+田中です。どうぞよろしく。|たなかです。どうぞよろしく。|I’m Tanaka. Pleased to meet you.
+学校で道徳を学ぶ。|がっこうでどうとくをまなぶ。|We study ethics at school.
+一勝二敗で終わった。|いっしょうにはいでおわった。|It ended with one win and two losses.|～敗
+東洋の文化を研究する。|とうようのぶんかをけんきゅうする。|I study Eastern culture.
+母が童謡を歌う。|ははがどうようをうたう。|My mother sings a nursery rhyme.
+同僚と昼食を食べる。|どうりょうとちゅうしょくをたべる。|I have lunch with a colleague.
+針に糸を通す。|はりにいとをとおす。|I thread a needle.|針,通す
+火事は不注意に因るものだ。|かじはふちゅういによるものだ。|The fire was due to carelessness.
+卵を溶く。|たまごをとく。|I beat an egg.
+この花には毒がある。|このはなにはどくがある。|This flower is poisonous.
+兄はまだ独身だ。|あにはまだどくしんだ。|My older brother is still single.
+星を観察する。|ほしをかんさつする。|I observe the stars.
+この鳥の特徴は長い尾だ。|このとりのとくちょうはながいおだ。|This bird’s feature is its long tail.
+軽いのがこの靴の特長だ。|かるいのがこのくつのとくちょうだ。|Lightness is this shoe’s strong point.
+独特な匂いがする。|どくとくなにおいがする。|It has a distinctive smell.
+親から独立する。|おやからどくりつする。|I become independent of my parents.
+医者が警告する。|いしゃがけいこくする。|The doctor gives a warning.
+氷が溶ける。|こおりがとける。|The ice melts.
+どこかで会いましたか。|どこかであいましたか。|Have we met somewhere?|どこか
+急いで行った。ところが、店は閉まっていた。|いそいでいった。ところが、みせはしまっていた。|I hurried there. However, the shop was shut.|ところが
+座席を予約する。|ざせきをよやくする。|I reserve a seat.
+彼はクラスのトップだ。|かれはクラスのトップだ。|He’s top of the class.
+とにかくやってみよう。|とにかくやってみよう。|Anyway, let’s give it a try.
+友達を家に泊める。|ともだちをいえにとめる。|I put a friend up for the night.
+動物園で虎を見た。|どうぶつえんでとらをみた。|I saw a tiger at the zoo.
+この席は禁煙です。|このせきはきんえんです。|This is a no-smoking seat.
+休みの日にドライブをする。|やすみのひにドライブをする。|I go for a drive on my day off.
+みんなでトランプをする。|みんなでトランプをする。|We all play cards.
+この作業は容易ではない。|このさぎょうはよういではない。|This work isn’t easy.
+新聞が事件を取り上げる。|しんぶんがじけんをとりあげる。|The papers cover the incident.
+毎朝トレーニングをする。|まいあさトレーニングをする。|I train every morning.
+白いドレスを着る。|しろいドレスをきる。|I wear a white dress.
+シャツのボタンが取れる。|シャツのボタンがとれる。|A button comes off my shirt.
+財産を子供に残す。|ざいさんをこどもにのこす。|I leave my property to my children.
+靴に泥がついた。|くつにどろがついた。|I got mud on my shoes.
+このトラックは二トンある。|このトラックはにトンある。|This lorry weighs two tons.|トン
+とんでもない間違いだ。|とんでもないまちがいだ。|It’s a terrible mistake.
+どんなに忙しくても、連絡する。|どんなにいそがしくても、れんらくする。|However busy I am, I’ll be in touch.
+長いトンネルを出ると雪だった。|ながいトンネルをでるとゆきだった。|Beyond the long tunnel there was snow.
+雨の後、なお寒くなった。|あめのあと、なおさむくなった。|After the rain it got colder still.|なお
+困難に負けない。|こんなんにまけない。|I won’t give in to difficulty.
+八月の半ばに帰る。|はちがつのなかばにかえる。|I go home in the middle of August.
+仲間と飲みに行く。|なかまとのみにいく。|I go drinking with my mates.
+箱の中身は何ですか。瓶の中味を見る。|はこのなかみはなんですか。びんのなかみをみる。|What’s in the box? I look at what’s in the bottle.|中身,中味,瓶
+彼はゲームに夢中だ。|かれはゲームにむちゅうだ。|He’s absorbed in his game.
+部屋からの眺めがいい。|へやからのながめがいい。|The view from the room is good.
+窓から海を眺める。|まどからうみをながめる。|I gaze at the sea from the window.
+人を殴るな。|ひとをなぐるな。|Don’t hit people.
+問題は無しです。|もんだいはなしです。|There’s no problem.
+犯罪が減った。|はんざいがへった。|Crime has fallen.|犯罪,減る
+行かない。なぜなら、危険だからだ。|いかない。なぜなら、きけんだからだ。|I won’t go. The reason is that it’s dangerous.
+宇宙の謎を解く。|うちゅうのなぞをとく。|I solve the mysteries of space.
+まだなにも食べていない。|まだなにもたべていない。|I haven’t eaten anything yet.|なにも
+昼食をパンで済ませる。|ちゅうしょくをパンですませる。|I make do with bread for lunch.
+鍋でスープを作る。|なべでスープをつくる。|I make soup in a pot.
+仕事を怠けるな。|しごとをなまけるな。|Don’t slack off at work.
+今日は波が高い。|きょうはなみがたかい。|The waves are high today.
+涙が止まらない。|なみだがとまらない。|I can’t stop crying.
+誰にでも生きる権利がある。|だれにでもいきるけんりがある。|Everyone has the right to live.
+木に実が生る。|きにみがなる。|Fruit grows on the tree.
+犬が人に馴れる。|いぬがひとになれる。|The dog gets used to people.
+縄で箱を結ぶ。|なわではこをむすぶ。|I tie the box with rope.
+彼は何でも知っている。|かれはなんでもしっている。|He knows everything.
+何とか間に合った。|なんとかまにあった。|I somehow made it in time.
+豆が煮える。|まめがにえる。|The beans are cooked.|煮える,豆
+この絵は価値がある。|このえはかちがある。|This picture is valuable.
+子供の手を握る。|こどものてをにぎる。|I hold the child’s hand.
+日中は暖かい。|にっちゅうはあたたかい。|It’s warm during the day.
+彼女はにっこり笑った。|かのじょはにっこりわらった。|She smiled sweetly.
+深く呼吸をする。|ふかくこきゅうをする。|I breathe deeply.
+頑張れ、日本。|がんばれ、にっぽん。|Go, Japan!|日本
+魚を醤油で煮る。|さかなをしょうゆでにる。|I simmer fish in soy sauce.
+人間は考える動物だ。|にんげんはかんがえるどうぶつだ。|Humans are thinking animals.
+雨で服を濡らす。|あめでふくをぬらす。|I get my clothes wet in the rain.
+台所に鼠が出た。|だいどころにねずみがでた。|There was a mouse in the kitchen.
+水を町に供給する。|みずをまちにきょうきゅうする。|We supply the town with water.
+年間の計画を立てる。|ねんかんのけいかくをたてる。|I make a plan for the year.
+店は年中休みなしだ。|みせはねんじゅうやすみなしだ。|The shop is open all year round.
+八十年代の音楽が好きだ。|はちじゅうねんだいのおんがくがすきだ。|I like music from the eighties.|年代
+犬に水を与える。|いぬにみずをあたえる。|I give the dog water.
+農家の人が農業について話す。|のうかのひとがのうぎょうについてはなす。|A farmer talks about farming.
+答えはノーだ。|こたえはノーだ。|The answer is no.
+家の軒に鳥が来る。|いえののきにとりがくる。|Birds come to the eaves of the house.
+子供を車に乗せる。|こどもをくるまにのせる。|I give the child a ride.
+新聞に広告を載せる。|しんぶんにこうこくをのせる。|I put an advert in the paper.
+窓から中を覗く。|まどからなかをのぞく。|I peek in through the window.
+入る前にノックしてください。|はいるまえにノックしてください。|Please knock before entering.
+先生の家を訪問する。|せんせいのいえをほうもんする。|I visit my teacher’s house.
+髪を長く伸ばす。|かみをながくのばす。|I grow my hair long.
+出発を一日延ばす。|しゅっぱつをいちにちのばす。|I put off leaving by a day.|延ばす
+会議が三十分延びる。|かいぎがさんじゅっぷんのびる。|The meeting runs over by thirty minutes.|延びる
+意見を述べる。|いけんをのべる。|I state my opinion.
+坂を上る。|さかをのぼる。|I go up the slope.
+東から日が昇る。|ひがしからひがのぼる。|The sun rises in the east.
+私の写真が雑誌に載る。|わたしのしゃしんがざっしにのる。|My photo appears in a magazine.
+家を出た途端、雨が降った。|いえをでたとたん、あめがふった。|The moment I left home, it rained.
+休みの日はのんびりする。|やすみのひはのんびりする。|I take it easy on my days off.
+はあ、疲れた。|はあ、つかれた。|Phew, I’m tired.|はあ
+八十パーセントが賛成した。|はちじゅっパーセントがさんせいした。|Eighty per cent agreed.|パーセント,賛成
+紙が燃えて灰になる。|かみがもえてはいになる。|The paper burns to ash.
+ごみを処理する。|ごみをしょりする。|We process the rubbish.
+バイオリンを弾く。|バイオリンをひく。|I play the violin.
+山へハイキングに行く。|やまへハイキングにいく。|I go hiking in the mountains.
+水道のパイプを直す。|すいどうのパイプをなおす。|I fix the water pipe.
+兄はパイロットです。|あにはパイロットです。|My older brother is a pilot.
+恐怖で動けない。|きょうふでうごけない。|I can’t move for fear.
+庭に草が生える。|にわにくさがはえる。|Grass grows in the garden.
+祖父の墓に花を置く。|そふのはかにはなをおく。|I lay flowers on my grandfather’s grave.
+彼は動物の博士だ。|かれはどうぶつのはかせだ。|He’s an expert on animals.
+体重を量る。|たいじゅうをはかる。|I weigh myself.
+部屋の床を掃く。|へやのゆかをはく。|I sweep the floor of the room.
+気分が悪くて吐く。|きぶんがわるくてはく。|I feel ill and vomit.
+ドアを手で押える。|ドアをてでおさえる。|I hold the door with my hand.
+莫大なお金がかかる。|ばくだいなおかねがかかる。|It costs a huge amount of money.
+工場で爆発が起きた。|こうじょうでばくはつがおきた。|There was an explosion at the factory.
+博物館で古い刀を見る。|はくぶつかんでふるいかたなをみる。|I see old swords at the museum.
+はさみで紙を切る。|はさみでかみをきる。|I cut paper with scissors.|はさみ
+日曜日を除く毎日、開いている。|にちようびをのぞくまいにち、あいている。|It’s open every day except Sunday.
+試験にパスする。|しけんにパスする。|I pass the exam.
+壁から絵を外す。|かべからえをはずす。|I take the picture off the wall.
+旅行にパスポートが必要だ。|りょこうにパスポートがひつようだ。|You need a passport to travel.
+予報が外れる。|よほうがはずれる。|The forecast is wrong.
+この店は種類が豊富だ。|このみせはしゅるいがほうふだ。|This shop has a wide variety.
+国の旗を立てる。|くにのはたをたてる。|I put up the national flag.
+赤ちゃんの肌は柔らかい。|あかちゃんのはだはやわらかい。|A baby’s skin is soft.
+子供が裸で水遊びをする。|こどもがはだかでみずあそびをする。|The little child splashes about in the water.|裸
+新しいバッグを買う。|あたらしいバッグをかう。|I buy a new bag.
+新しい星を発見した。|あたらしいほしをはっけんした。|A new star was discovered.
+この新聞は毎日発行される。|このしんぶんはまいにちはっこうされる。|This newspaper is published daily.|発行
+バスが発車する。|バスがはっしゃする。|The bus departs.|発車
+ロケットを発射する。|ロケットをはっしゃする。|They launch a rocket.
+法律で罰する。|ほうりつでばっする。|It is punished by law.
+駅でばったり友達に会った。|えきでばったりともだちにあった。|I bumped into a friend at the station.
+町が大きく発展した。|まちがおおきくはってんした。|The town developed greatly.
+本を閉じる。|ほんをとじる。|I close the book.
+電話を発明した人は誰ですか。|でんわをはつめいしたひとはだれですか。|Who invented the telephone?
+机を壁から離す。|つくえをかべからはなす。|I move the desk away from the wall.
+故郷を離れる。|こきょうをはなれる。|I leave my home town.
+彼は噂を否定した。|かれはうわさをひていした。|He denied the rumour.|否定,噂
+鳥の羽は軽い。羽根のペンで書く。|とりのはねはかるい。はねのペンでかく。|Bird feathers are light. I write with a quill pen.|羽,羽根
+道の幅が狭い。|みちのはばがせまい。|The road is narrow.
+本を棚に戻す。|ほんをたなにもどす。|I put the book back on the shelf.
+説明を省く。|せつめいをはぶく。|I leave out the explanation.
+食事のバランスを考える。|しょくじのバランスをかんがえる。|I think about a balanced diet.
+試験の範囲を教える。|しけんのはんいをおしえる。|I tell them what the exam covers.
+彼はハンサムだ。|かれはハンサムだ。|He’s handsome.
+切符は駅で販売しています。|きっぷはえきではんばいしています。|Tickets are sold at the station.
+町の灯が見える。|まちのひがみえる。|I can see the lights of the town.|灯
+二つの商品を比較する。|ふたつのしょうひんをひかくする。|I compare the two products.
+公園でピクニックをする。|こうえんでピクニックをする。|We have a picnic in the park.
+転んで膝を打った。|ころんでひざをうった。|I fell and hit my knee.
+この靴は足にぴったりだ。|このくつはあしにぴったりだ。|These shoes fit perfectly.
+結婚式のビデオを見る。|けっこんしきのビデオをみる。|I watch the wedding video.
+一言お礼を言いたい。|ひとことおれいをいいたい。|I’d like to say a word of thanks.|一言
+独りで考えたい。|ひとりでかんがえたい。|I want to think alone.|独り
+一人一人に手紙を書く。|ひとりひとりにてがみをかく。|I write a letter to each person.|一人一人
+彼は偉大な科学者だ。|かれはいだいなかがくしゃだ。|He is a great scientist.
+映画の批評を読む。|えいがのひひょうをよむ。|I read film reviews.
+これは二人の秘密だ。|これはふたりのひみつだ。|This is our secret.
+味が微妙に違う。|あじがびみょうにちがう。|The taste is subtly different.|微妙
+靴の紐を結ぶ。|くつのひもをむすぶ。|I tie my shoelaces.
+山の頂上に着いた。|やまのちょうじょうについた。|We reached the top of the mountain.
+あと十秒で始まる。秒を数える。|あとじゅうびょうではじまる。びょうをかぞえる。|It starts in ten seconds. I count the seconds.|秒
+彼の仕事は評価が高い。|かれのしごとはひょうかがたかい。|His work is highly rated.
+日本文化を世界に広める。|にほんぶんかをせかいにひろめる。|I spread Japanese culture around the world.
+将来が不安だ。|しょうらいがふあんだ。|I’m anxious about the future.
+笛を吹く。|ふえをふく。|I play the flute.
+ここでの飲食は不可です。|ここでのいんしょくはふかです。|Eating and drinking are not allowed here.|不可
+友情が深まる。|ゆうじょうがふかまる。|The friendship deepens.
+武器を捨てろ。|ぶきをすてろ。|Drop your weapons!
+テーブルを布で拭く。|テーブルをぬのでふく。|I wipe the table with a cloth.
+楽な服装で来てください。|らくなふくそうできてください。|Please come in comfortable clothes.
+値段に税金を含む。|ねだんにぜいきんをふくむ。|The price includes tax.
+子供も含めて十人だ。|こどももふくめてじゅうにんだ。|There are ten of us, including children.|含める
+不幸な事故だった。|ふこうなじこだった。|It was an unhappy accident.
+木の節が見える。|きのふしがみえる。|You can see the knots in the wood.|節
+無事に着きました。|ぶじにつきました。|I arrived safely.|無事
+試験で不正をした。|しけんでふせいをした。|He cheated in the exam.
+事故を防ぐ。|じこをふせぐ。|We prevent accidents.
+双子の兄弟は似ている。|ふたごのきょうだいはにている。|The twin brothers look alike.
+再び日本へ行きたい。|ふたたびにほんへいきたい。|I want to go to Japan again.|再び
+雪で電車が不通だ。|ゆきででんしゃがふつうだ。|Trains aren’t running because of snow.
+東京は物価が高い。|とうきょうはぶっかがたかい。|Prices are high in Tokyo.
+車が壁にぶつかる。|くるまがかべにぶつかる。|The car hits the wall.
+頭をドアにぶつける。|あたまをドアにぶつける。|I bang my head on the door.
+水は大切な物質だ。|みずはたいせつなぶっしつだ。|Water is an important substance.
+大学で物理を学ぶ。|だいがくでぶつりをまなぶ。|I study physics at university.
+ふと母の顔を思い出した。|ふとははのかおをおもいだした。|My mother’s face suddenly came to mind.|ふと
+財産を殖やす。|ざいさんをふやす。|I increase my wealth.
+この経験はプラスになる。|このけいけんはプラスになる。|This experience will be a plus.
+プラスチックのごみを減らす。|プラスチックのごみをへらす。|We cut plastic waste.|プラスチック,減らす
+旅行のプランを作る。|りょこうのプランをつくる。|I make a travel plan.
+急にブレーキをかけた。|きゅうにブレーキをかけた。|I braked suddenly.
+絵に手を触れるな。|えにてをふれるな。|Don’t touch the paintings.
+彼はプロの選手だ。|かれはプロのせんしゅだ。|He’s a professional player.
+店の雰囲気がいい。|みせのふんいきがいい。|The shop has a nice atmosphere.
+結果を分析する。|けっかをぶんせきする。|I analyse the results.
+古い文明を研究する。|ふるいぶんめいをけんきゅうする。|I study ancient civilisations.
+私の専門の分野です。|わたしのせんもんのぶんやです。|It’s my field of expertise.
+高い塀に囲まれた家だ。|たかいへいにかこまれたいえだ。|It’s a house surrounded by a high wall.
+別に用はない。|べつにようはない。|I don’t need anything in particular.
+ベルトを締める。|ベルトをしめる。|I fasten my belt.
+壁にペンキを塗る。|かべにペンキをぬる。|I paint the wall.
+公園のベンチで休む。|こうえんのベンチでやすむ。|I rest on a park bench.
+長い棒で叩く。|ながいぼうでたたく。|I hit it with a long stick.
+プレゼントを包装する。|プレゼントをほうそうする。|I wrap the present.
+犬が大きな声で吠える。|いぬがおおきなこえでほえる。|The dog barks loudly.
+ホテルのボーイが荷物を運ぶ。|ホテルのボーイがにもつをはこぶ。|The hotel porter carries the luggage.
+池でボートに乗る。|いけでボートにのる。|We go boating on the pond.
+駅のホームで待つ。|えきのホームでまつ。|I wait on the station platform.
+自分の仕事に誇りを持つ。|じぶんのしごとにほこりをもつ。|I take pride in my work.|誇り
+棚の上に埃がある。|たなのうえにほこりがある。|There’s dust on the shelf.
+時計の保証は一年です。|とけいのほしょうはいちねんです。|The watch has a one-year guarantee.
+歩道を歩く。|ほどうをあるく。|I walk on the pavement.
+仏に手を合わせる。|ほとけにてをあわせる。|I pray to the Buddha.
+赤い炎が上がる。|あかいほのおがあがる。|Red flames rise.
+頬が赤くなる。|ほほがあかくなる。|My cheeks turn red.
+仕事はほぼ終わった。|しごとはほぼおわった。|The work is almost done.
+城の周りに堀がある。深い濠を渡る。|しろのまわりにほりがある。ふかいほりをわたる。|There’s a moat around the castle. We cross the deep moat.|堀,濠
+これは本物のダイヤだ。|これはほんもののダイヤだ。|This is a real diamond.
+窓の外をぼんやり見る。|まどのそとをぼんやりみる。|I gaze absently out of the window.
+まあ、いいでしょう。|まあ、いいでしょう。|Well, all right then.
+マーケットで果物を買う。|マーケットでくだものをかう。|I buy fruit at the market.
+マイクで話す。|マイクではなす。|I speak into the microphone.
+気温はマイナス五度だ。|きおんはマイナスごどだ。|It’s minus five degrees.
+畑に種を蒔く。|はたけにたねをまく。|I sow seeds in the field.
+庭に水を撒く。|にわにみずをまく。|I water the garden.
+舞台の幕が上がる。|ぶたいのまくがあがる。|The curtain rises.
+祖母は孫が大好きだ。|そぼはまごがだいすきだ。|My grandmother adores her grandchild.
+まさか彼が来るとは思わなかった。|まさかかれがくるとはおもわなかった。|I never dreamed he would come.|まさか
+まさに君の言う通りだ。|まさにきみのいうとおりだ。|It’s exactly as you say.|まさに
+酒に水が混ざる。人込みに混じる。|さけにみずがまざる。ひとごみにまじる。|Water gets into the sake. I blend into the crowd.|混ざる,混じる
+喫茶店のマスターと話す。|きっさてんのマスターとはなす。|I chat with the café owner.
+雨がますます強くなる。|あめがますますつよくなる。|The rain gets heavier and heavier.
+卵と牛乳を混ぜる。|たまごとぎゅうにゅうをまぜる。|I mix eggs and milk.
+夜の街を歩く。|よるのまちをあるく。|I walk through the city at night.
+庭に松の木がある。|にわにまつのきがある。|There’s a pine tree in the garden.
+彼の顔が真っ赤になった。|かれのかおがまっかになった。|His face went bright red.
+話がまとまる。|はなしがまとまる。|We reach an agreement.|まとまる
+太陽がまぶしい。|たいようがまぶしい。|The sun is dazzling.
+庭の周りに柵を作る。|にわのまわりにさくをつくる。|I put a fence around the garden.
+袋が裂ける。|ふくろがさける。|The bag splits.|裂ける,袋
+法律で人を裁く。|ほうりつでひとをさばく。|People are judged by law.
+鉄は酸化すると赤くなる。|てつはさんかするとあかくなる。|Iron turns red when it oxidises.
+音楽会で指揮をする。|おんがくかいでしきをする。|I conduct at the concert.
+磁気のカードを使う。|じきのカードをつかう。|I use a magnetic card.
+白い磁器の皿を飾る。|しろいじきのさらをかざる。|I display a white porcelain plate.
+自己の責任で行動する。|じこのせきにんでこうどうする。|I act on my own responsibility.
+字体を大きくする。|じたいをおおきくする。|I make the font bigger.
+脂肪の多い食事は体に悪い。|しぼうのおおいしょくじはからだにわるい。|Fatty food is bad for you.
+大勢の衆が集まった。|おおぜいのしゅうがあつまった。|A crowd of people gathered.
+名詞を修飾する。|めいしをしゅうしょくする。|It modifies the noun.
+私用の電話は禁止だ。|しようのでんわはきんしだ。|Private calls are not allowed.
+生涯、独身だった。|しょうがい、どくしんだった。|He was single all his life.
+上司に相談する。|じょうしにそうだんする。|I consult my boss.
+男の正体が分かった。|おとこのしょうたいがわかった。|The man’s true identity came out.
+部屋の照明を暗くする。|へやのしょうめいをくらくする。|I dim the lights in the room.
+作家の山田女史が話した。|さっかのやまだじょしがはなした。|The writer Ms Yamada spoke.|女史
+助詞の使い方を習う。|じょしのつかいかたをならう。|I learn how to use particles.
+その知らせはショックだった。|そのしらせはショックだった。|The news was a shock.
+会議の進行をする。|かいぎのしんこうをする。|I run the meeting.
+新興の国が成長する。|しんこうのくにがせいちょうする。|Emerging countries grow.
+町の産業を振興する。|まちのさんぎょうをしんこうする。|We promote the town’s industry.
+真理を求める。|しんりをもとめる。|I seek the truth.
+仕事のストレスが溜まる。|しごとのストレスがたまる。|Stress from work builds up.
+マッチを擦る。|マッチをする。|I strike a match.
+姓名を書いてください。|せいめいをかいてください。|Please write your full name.
+眠いのは生理の現象だ。|ねむいのはせいりのげんしょうだ。|Sleepiness is a physiological phenomenon.
+膳に箸を並べる。|ぜんにはしをならべる。|I lay chopsticks on the tray.
+寺で禅を学ぶ。|てらでぜんをまなぶ。|I study Zen at a temple.
+先行の車について行く。|せんこうのくるまについていく。|I follow the car in front.
+川に沿う道を歩く。|かわにそうみちをあるく。|I walk the road along the river.
+妻が病気の夫に添う。|つまがびょうきのおっとにそう。|The wife stays by her sick husband.
+寺の僧が話をする。|てらのそうがはなしをする。|The temple priest gives a talk.
+駅前に犬の像がある。|えきまえにいぬのぞうがある。|There’s a statue of a dog outside the station.
+警察が事件を捜査する。|けいさつがじけんをそうさする。|The police investigate the case.
+飛行機を操縦する。|ひこうきをそうじゅうする。|I fly a plane.
+新しい文化を創造する。|あたらしいぶんかをそうぞうする。|We create a new culture.
+救助の隊が山に入る。|きゅうじょのたいがやまにはいる。|A rescue team goes into the mountains.
+本のタイトルを決める。|ほんのタイトルをきめる。|I decide on the book’s title.
+成績がダウンした。|せいせきがダウンした。|My grades went down.
+人々の関心が高まる。|ひとびとのかんしんがたかまる。|People’s interest grows.
+盾で体を守る。|たてでからだをまもる。|I protect myself with a shield.
+授業のチャイムが鳴る。|じゅぎょうのチャイムがなる。|The class bell rings.
+折れた骨を接ぐ。|おれたほねをつぐ。|They set the broken bone.|接ぐ,骨
+父の店を継ぐ。|ちちのみせをつぐ。|I take over my father’s shop.
+花を摘む。|はなをつむ。|I pick flowers.
+朝の草に露が光る。|あさのくさにつゆがひかる。|Dew shines on the morning grass.
+風が強まる。|かぜがつよまる。|The wind gets stronger.
+火を強める。|ひをつよめる。|I turn up the heat.
+データを集める。|データをあつめる。|I collect data.
+この服はデザインがいい。|このふくはデザインがいい。|These clothes are well designed.
+デザートは何がいいですか。|デザートはなにがいいですか。|What would you like for dessert?
+父の仕事で転校した。|ちちのしごとでてんこうした。|I changed schools because of my father’s job.
+ドアを開けると、猫がいた。|ドアをあけると、ねこがいた。|When I opened the door, there was a cat.|と
+責任を問う。|せきにんをとう。|We question who is responsible.
+あの棟は新しい病院です。|あのとうはあたらしいびょういんです。|That block is the new hospital.
+友達同士で旅行する。|ともだちどうしでりょこうする。|We travel among friends.|同士
+同志を集めて党を作る。|どうしをあつめてとうをつくる。|We gather like-minded people and form a party.
+知らせを聞いて動揺した。|しらせをきいてどうようした。|I was shaken by the news.
+書類を綴じる。|しょるいをとじる。|I bind the papers.
+並の人にはできない。|なみのひとにはできない。|An ordinary person couldn’t do it.
+馬を人に馴らす。|うまをひとにならす。|I tame a horse.
+年鑑で人口を調べる。|ねんかんでじんこうをしらべる。|I look up the population in a yearbook.
+脳の働きを調べる。|のうのはたらきをしらべる。|We study how the brain works.
+試合に臨む。|しあいにのぞむ。|I go into the match.
+たばこは肺に悪い。|たばこははいにわるい。|Smoking is bad for the lungs.
+白い服に赤い花が映える。|しろいふくにあかいはながはえる。|The red flower stands out on white clothes.
+委員会に案を諮る。|いいんかいにあんをはかる。|I put the plan to the committee.
+問題の解決を図る。|もんだいのかいけつをはかる。|We try to solve the problem.
+髭を生やす。|ひげをはやす。|I grow a beard.
+班に分かれて作業する。|はんにわかれてさぎょうする。|We split into groups to work.
+新しい版の辞書を買う。|あたらしいはんのじしょをかう。|I buy the new edition of the dictionary.
+丘に石の碑が立っている。|おかにいしのひがたっている。|A stone monument stands on the hill.
+彼に票を入れる。|かれにひょうをいれる。|I vote for him.
+噂が町に広まる。|うわさがまちにひろまる。|The rumour spreads through town.
+理解を深める。|りかいをふかめる。|I deepen my understanding.
+寝た振りをする。|ねたふりをする。|I pretend to be asleep.|振り
+自然を保護する。|しぜんをほごする。|We protect nature.
+自由を保障する。|じゆうをほしょうする。|It guarantees freedom.
+国が損害を補償する。|くにがそんがいをほしょうする。|The state compensates for the damage.
+試験が終わって、ほっとした。|しけんがおわって、ほっとした。|I was relieved when the exam was over.|ほっと
+前もって電話する。|まえもってでんわする。|I phone in advance.
+牛乳の表面に膜ができる。|ぎゅうにゅうのひょうめんにまくができる。|A skin forms on the milk.
+マスコミが事件を伝える。|マスコミがじけんをつたえる。|The media report the incident.
+道が二股に分かれる。股を開く。|みちがふたまたにわかれる。またをひらく。|The road forks. I open my legs.|股
+肩をマッサージする。|かたをマッサージする。|I massage my shoulders.
+本のページを捲る。|ほんのページをめくる。|I turn the pages of a book.
+母からメッセージが届く。|ははからメッセージがとどく。|A message arrives from my mother.|メッセージ,届く
+野党が反対した。|やとうがはんたいした。|The opposition party objected.
+火を弱める。|ひをよわめる。|I turn down the heat.
+瓶にラベルを貼る。|びんにラベルをはる。|I stick a label on the bottle.
+ルールを守る。|ルールをまもる。|I follow the rules.
+枠の中に書く。|わくのなかにかく。|I write inside the box.
+人口が密です。|じんこうがみつです。|The population is dense.|密
+それは妙です。|それはみょうです。|That is odd.|妙
+彼の人生観が変わった。|かれのじんせいかんがかわった。|His view of life changed.|～観
+世話好きな人だ。好みに合う。|せわずきなひとだ。このみにあう。|She likes looking after people. It suits my taste.|好み
+自殺を防ぐための電話相談がある。|じさつをふせぐためのでんわそうだんがある。|There are phone lines to help prevent suicide.|自殺
