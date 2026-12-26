@@ -48,7 +48,7 @@ test('example sentences really contain the word', () => {
 
 test('every word from N5 to N3 has a sentence and a memory hook', () => { for (const c of D.cards) if (c.type === 'word') { assert.ok(c.seen.length, c.jp); assert.ok(c.hook && !/undefined/.test(c.hook), c.jp) } });
 test('scenes have one right answer, and finished ones survive a backup', () => {
-  const s = require('../jlpt/data.js').scenes; for (const d of s.docs) for (const q of d.qs) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a]) } for (const p of s.polite) assert.equal(new Set(p.say.map(x => x[0])).size, 3);
+  const s = require('../jlpt/data.js').scenes; for (const d of s.docs) { assert.equal(d.parts.length, d.lines.length, d.id); d.lines.forEach((l, i) => assert.equal(!!l, !!d.parts[i], d.id)) } for (const lv of ['n5', 'n4', 'n3']) assert.ok(s.docs.some(d => d.lv === lv) && s.polite.some(p => p.lv === lv)); assert.equal(new Set([...s.docs, ...s.polite].map(x => x.id)).size, s.docs.length + s.polite.length); for (const d of s.docs) for (const q of d.qs) { assert.equal(new Set(q.o).size, 3); assert.ok(q.o[q.a]) } for (const p of s.polite) assert.equal(new Set(p.say.map(x => x[0])).size, 3);
   const p = J.fresh(); p.scenes = ['d:menu']; assert.deepEqual(J.unpack(J.pack(p), D).scenes, ['d:menu']); delete p.scenes; assert.deepEqual(J.unpack(J.pack(p), D).scenes, []);
 });
 
