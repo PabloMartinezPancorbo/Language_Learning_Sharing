@@ -499,7 +499,7 @@
 私が説明を致します。|わたしがせつめいをいたします。|I will explain. (humble)|致す
 週末は音楽を楽しみます。|しゅうまつはおんがくをたのしみます。|I enjoy music at weekends.|楽む
 来年の旅行が楽しみです。|らいねんのりょこうがたのしみです。|I’m looking forward to next year’s trip.|楽しみ
-十階建てのビルが見えます。|じゅっかいだてのビルがみえます。|You can see a ten-storey building.|建て,建てる
+十階建てのビルが見えます。|じゅっかいだてのビルがみえます。|You can see a ten-storey building.|建て
 弟とけんかする。|おとうととけんかする。|I fight with my little brother.|けんかする
 新宿区に住んでいます。|しんじゅくくにすんでいます。|I live in Shinjuku ward.|～区
 山田君、ちょっと来て。|やまだくん、ちょっときて。|Yamada, come here a moment. (to a younger man)|～君
