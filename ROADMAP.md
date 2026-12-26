@@ -12,6 +12,7 @@ The goal: everything a learner needs for each JLPT level, taught in context, wit
 | Documents to read, with questions | 4 | 4 | 10 |
 | The same message at three levels of politeness | 5 | 5 | 10 |
 | Full papers, timed and scored | 2 | 3 | 3 |
+| Side-by-side comparisons, grammar and kanji | 7 + 8 | 20 + 11 | 12 + 4 |
 | Older, shorter papers | 6 | 2 | |
 | Listening scenes with pictures | 12 | 30 | 20 |
 | Kanji to take apart, build and write | all | all | all |
@@ -24,4 +25,4 @@ Next, in this order:
 
 Practice comes from Pablo’s own app, Japanese Level Up: six full papers, the drills, eight listening stories and their recordings (`tools/levelup.js`). The official JLPT recordings, the papers built on them and the anime lessons stay out of this public site.
 
-Still to bring over: recorded voices for every word and sentence (about 500 MB, so they need somewhere else to live), pitch accent, the grammar comparison pages and the 13 tracks beyond the JLPT.
+Still to bring over: recorded voices for every word and sentence (about 500 MB, so they need somewhere else to live) and the 13 tracks beyond the JLPT.

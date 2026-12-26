@@ -23,4 +23,6 @@ Progress is saved in the browser only. Settings has a backup you can copy.
 
 - `jlpt/games.js`, `jlpt/exam.js` and `jlpt/play.js`: the eight games, the exam hall, and the sound and sparks they share. Their content is `jlpt/practice.json` and `jlpt/audio`, made by `tools/levelup.js`.
 
+- `jlpt/pitch.js` and `jlpt/compare.js`: pitch accent (`jlpt/pitch.json`) and the side-by-side pages. Edit the comparisons in `jlpt/source/compare.json`.
+
 There is no build step. Run the checks with `node --test tests/*.test.js`.
