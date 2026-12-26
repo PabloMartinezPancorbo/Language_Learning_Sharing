@@ -6,7 +6,17 @@
     <title>JLPT N5 to N3: walk the old roads of Japan</title>
     <meta name="description" content="Learn Japanese from kana to N3 on a 3D walk from Edo to Kyoto and back, with spaced review, linked cards, games and mock exams.">
     <meta name="theme-color" content="#3a44a8">
-    <link rel="stylesheet" href="jlpt/journey.css?v=4">
+    <!-- Opening screen: covers the page until the journey is ready. If it can't start, the plain study guide appears instead. -->
+    <style>
+        html.jj-boot,html.jj-boot body{overflow:hidden;background:#3a44a8}html.jj-boot body>*{visibility:hidden}#jj-splash{display:none}
+        html.jj-boot #jj-splash{visibility:visible;display:block;position:fixed;inset:0;z-index:99999;overflow:hidden;background:linear-gradient(#2b3187,#8b72d8 48%,#f3b7a8 72%,#f7cdb4 74%,#4a5a9c 74.200%);color:#fff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;transition:opacity .45s}
+        #jj-splash.out{opacity:0!important}#jj-splash svg{position:absolute;left:50%;bottom:25.500%;width:max(100%,620px);transform:translateX(-50%)}#jj-splash div{position:absolute;inset:17% 20px auto}#jj-splash b{display:block;font:700 76px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.08em}#jj-splash span{display:block;margin-top:12px;font-size:18px;font-weight:600}
+        #jj-splash i{position:absolute;left:50%;bottom:12%;width:180px;height:6px;margin-left:-90px;border-radius:3px;background:#ffffff33;overflow:hidden}#jj-splash i:after{content:"";position:absolute;inset:0;width:40%;border-radius:3px;background:#ffd36b;animation:jjgo 1.3s ease-in-out infinite alternate}@keyframes jjgo{to{left:60%}}
+    </style>
+    <script>document.documentElement.classList.add('jj-boot'); window.jjGiveUp = setTimeout(function () { document.documentElement.classList.remove('jj-boot') }, 25000)</script>
+    <link rel="stylesheet" href="jlpt/journey.css?v=5">
+    <link rel="preload" as="script" href="jlpt/data.js?v=4"><link rel="preload" as="script" href="jlpt/engine.js?v=6">
+    <link rel="modulepreload" href="jlpt/journey.js?v=7"><link rel="modulepreload" href="jlpt/visual.js?v=1"><link rel="modulepreload" href="jlpt/listen.js?v=1"><link rel="modulepreload" href="jlpt/sheets.js?v=1">
     <style>
         * {
             margin: 0;
@@ -958,6 +968,7 @@
     </style>
 </head>
 <body>
+<div id="jj-splash" role="status"><svg viewBox="0 0 620 230" aria-hidden="true"><circle cx="150" cy="86" r="50" fill="#ee6a5e"/><path d="M190 230 300 64q16-14 32 0L470 230z" fill="#5a55b0"/><path d="M262 121 300 64q16-14 32 0l46 58-19-9-15 19-17-21-19 22-15-20z" fill="#fff6f2"/></svg><div><b lang="ja">日本語</b><span>Opening the road…</span></div><i></i></div>
     <div class="container">
         <header>
             <h1>JLPT Complete Study Guide</h1>
@@ -13114,6 +13125,6 @@ renderDojoTurn = function(){ originalRenderDojoTurnV3(); var arena=document.getE
 
 <script src="jlpt/data.js?v=4"></script>
 <script src="jlpt/engine.js?v=6"></script>
-<script type="module" src="jlpt/journey.js?v=6"></script>
+<script type="module" src="jlpt/journey.js?v=7" onerror="clearTimeout(jjGiveUp);document.documentElement.classList.remove('jj-boot')"></script>
 </body>
 </html>
